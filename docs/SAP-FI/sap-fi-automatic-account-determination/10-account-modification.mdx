@@ -1,0 +1,56 @@
+---
+title: Account Modification
+description: Further differentiation of account determination
+---
+
+# Account Modification
+
+## Concept
+**Account modification** adds a further criterion to a transaction key, so that one key can lead to different accounts depending on the business event. The best-known case is **GBB**, which posts offsetting entries for many types of stock movements.
+
+## Modifiers of GBB (examples)
+| Modifier | Event |
+|---|---|
+| VBR | Consumption, issue to cost center |
+| VNG | Scrapping |
+| BSA | Initial stock entry |
+| AUF | Goods receipt for production order |
+| VAX and VAY | Cost of goods sold from sales deliveries |
+| INV | Inventory differences |
+
+## How a modifier is chosen
+```mermaid
+flowchart LR
+    A["Movement type 201"] --> B["Account modification VBR"]
+    B --> C["GBB key with VBR"]
+    C --> D["Consumption account"]
+    E["Movement type 551"] --> F["Account modification VNG"]
+    F --> G["GBB key with VNG"]
+    G --> H["Scrapping account"]
+```
+
+## Other types of modification
+| Type | Use |
+|---|---|
+| Valuation modification | Valuation grouping code, different accounts by plant group |
+| Movement type modification | Modifier from the movement type |
+| General modification | Further criteria such as order type or sales order stock |
+| Debit and credit flags | Separate account for debit and credit |
+
+## Example
+| Key | Modifier | Class | Account |
+|---|---|---|---|
+| GBB | VBR | 3000 | Material consumption |
+| GBB | VNG | 3000 | Scrapping expense |
+| GBB | INV | 3000 | Inventory differences |
+
+## Design rules
+- Create a modifier only when a different account is really needed.
+- Document the movement types that use each modifier.
+- Test each modifier with the movement types in use.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Consumption in the wrong account | Movement type has a different modifier |
+| Account not defined for modifier | Entry missing for the class |

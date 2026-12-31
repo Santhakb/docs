@@ -1,0 +1,57 @@
+---
+title: Tax Calculation
+description: Tax base, rate and amount
+---
+
+# Tax Calculation
+
+## Components
+| Component | Meaning |
+|---|---|
+| Tax base | Amount on which tax is calculated |
+| Tax rate | Percentage from the tax code and validity date |
+| Tax amount | Base multiplied by the rate |
+
+## Net and gross entry
+| Entry mode | Calculation |
+|---|---|
+| Net amount entered, tax added | Tax = base x rate; gross = base + tax |
+| Gross amount entered, tax calculated out | Base = gross divided by (1 + rate); tax = gross - base |
+
+In manual postings the option **Calculate tax** controls whether the system adds or extracts tax.
+
+## Examples (18 percent)
+| Mode | Entered | Base | Tax | Gross |
+|---|---|---|---|---|
+| Net | 100,000 | 100,000 | 18,000 | 118,000 |
+| Gross | 118,000 | 100,000 | 18,000 | 118,000 |
+
+## Cash discount effect
+Cash discount can reduce the tax base. The setting in the payment terms and the tax code decides whether tax is corrected when a discount is taken.
+
+| Item | Amount |
+|---|---|
+| Invoice base | 100,000 |
+| Tax 18 percent | 18,000 |
+| Discount 2 percent on gross | 2,360 |
+| Tax correction on discount | 360 |
+
+## Rounding
+Tax is rounded per document and per tax code according to the currency settings. Small differences between manual and calculated amounts are allowed within a tolerance, and can be set in configuration.
+
+## Validity
+Tax rates have **valid from** dates. The date used is the posting, document or baseline date according to configuration. Rate changes must be maintained before the effective date.
+
+## Tax on several lines
+Tax is calculated by tax code and totaled per code. The tax line shows the base and the tax per code.
+
+## Controls
+- Check the tax base in the document display.
+- Review documents with manual changes to tax amounts.
+- Test rate changes with documents before and after the change date.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Tax is zero | Tax code has no rate, or Calculate tax is off |
+| Tax is wrong by a small amount | Rounding or manual tax amount |

@@ -1,0 +1,44 @@
+---
+title: Vendor Clearing
+description: Clear outstanding invoices
+---
+
+# Vendor Clearing
+
+## Concept
+Clearing matches open items of a vendor (invoices, credit memos, payments) so that they net to zero. A **clearing document** is created and the items are marked as cleared.
+
+## Methods
+| Method | Tool |
+|---|---|
+| Payment run | F110 clears the paid items |
+| Manual payment | F-53 clears while posting the payment |
+| Manual clearing | F-44 clears items without a bank posting |
+| Post with clearing | F-51 posts a document and clears at once |
+| Automatic clearing | F13 clears accounts using criteria |
+| Reset | FBRA removes a wrong clearing |
+
+## Manual clearing steps (F-44)
+1. Enter the vendor, company code and clearing date.
+2. Select the open items to clear.
+3. Assign the items so that the difference becomes zero.
+4. Simulate and post.
+
+## Typical cases
+| Case | Result |
+|---|---|
+| Invoice and credit memo of equal value | Cleared without payment |
+| Payment on account against several invoices | Cleared in one document |
+| Payment difference within tolerance | Cleared with a difference posting |
+| Payment difference above tolerance | Partial or residual item |
+
+## Clearing document
+It contains the clearing date, user and the cleared items. It is shown in line item displays under the cleared items.
+
+## Reset
+Use **FBRA** if the clearing was wrong. The system cancels the clearing, and the items are open again. If the clearing came from a payment run, reverse the payment document first.
+
+## Controls
+- Clear invoices in the same period as the payment where possible.
+- Review old open items and unassigned credit memos.
+- Limit reset authorization.

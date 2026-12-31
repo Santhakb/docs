@@ -1,0 +1,62 @@
+---
+title: Price Control
+description: Standard price and moving average price
+---
+
+# Price Control
+
+## Two methods
+| Method | Key | Description |
+|---|---|---|
+| Standard price | S | Stock is valued at a fixed price. Variances go to price difference accounts |
+| Moving average price | V | The price changes with each receipt based on the total value and quantity |
+
+## Choosing
+```mermaid
+flowchart TD
+    A["Price control for material"] --> B{"Stable price and costing?"}
+    B -->|Yes| C["Standard price S"]
+    B -->|No| D["Moving average V"]
+    C --> E["Variances to price difference account"]
+    D --> F["Price changes with each receipt"]
+```
+
+| Typical use | Method |
+|---|---|
+| Produced materials with costing | S |
+| Purchased materials with stable price | S |
+| Trading goods with changing prices | V |
+| Materials with price fluctuations | V |
+
+## Moving average example
+| Event | Quantity | Value | Price |
+|---|---|---|---|
+| Opening stock | 100 | 1,000 | 10 |
+| Receipt | 100 at 12 | 1,200 | |
+| New stock | 200 | 2,200 | 11 |
+
+## Standard price example
+Standard price 10, receipt of 100 units at PO price 12:
+| Account | Debit | Credit |
+|---|---|---|
+| Inventory at standard | 1,000 | |
+| Price difference | 200 | |
+| GR/IR clearing | | 1,200 |
+
+Stock stays at 10 per unit; the 200 is a purchase price variance in P&L.
+
+## Material Ledger
+In S/4HANA the Material Ledger is active. It keeps the valuation in several currencies and, if actual costing is used, can revalue stock and cost of sales at the period-end price.
+
+## Changing the price
+| Activity | Tool |
+|---|---|
+| Change the standard price | MR21 |
+| Debit or credit a material | MR22 |
+
+A price change posts a revaluation (key UMB) with an offset in the stock and revaluation accounts.
+
+## Controls
+- Restrict price changes.
+- Review price variances each month.
+- Align the method with the costing policy.

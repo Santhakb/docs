@@ -1,0 +1,59 @@
+---
+title: Foreign Currency Valuation
+description: Ledger-specific valuation
+---
+
+# Foreign Currency Valuation
+
+## Concept
+Principles can require different valuation of open foreign currency items. IFRS may require all gains and losses, while a local standard may allow only losses. In S/4HANA the valuation is run for each **valuation area**, which is linked to an **accounting principle** and thus to a ledger group.
+
+## Setup
+| Item | Description |
+|---|---|
+| Valuation area | Linked to an accounting principle and ledger group |
+| Valuation method | For example always valuate, or lowest value principle |
+| Exchange rate type and key date | Closing rate settings |
+| Accounts | Gain, loss and adjustment accounts, which can be separate per area |
+
+Maintain the areas and methods in the IMG for foreign currency valuation (OB59 for methods).
+
+## Same items, different results
+Open payable USD 10,000, posted at 83.00. Closing rate 84.00 gives a loss of 10,000. Open receivable USD 5,000, posted at 83.00, closing rate 84.00 gives a gain of 5,000.
+
+| Valuation area | Method | Loss posted | Gain posted |
+|---|---|---|---|
+| IFRS | Always valuate | 10,000 | 5,000 |
+| Local GAAP | Lowest value principle | 10,000 | 0 |
+
+```mermaid
+flowchart TD
+    A["Open items at key date"] --> B["Valuation area IFRS"]
+    A --> C["Valuation area LGAAP"]
+    B --> D["Method always valuate"]
+    C --> E["Method lowest value principle"]
+    D --> F["Postings to ledger 0L"]
+    E --> G["Postings to ledger L2"]
+```
+
+## Run
+1. Execute FAGL_FCV for each valuation area.
+2. Run in test mode first and compare the results.
+3. Post with the reversal date in the next period.
+4. Review the documents in each ledger.
+
+## Rules
+- Each valuation run posts only to the ledgers of its ledger group.
+- The reversal is posted to the same ledgers.
+- Use the same key date and rate type unless the principles differ.
+
+## Controls
+- Keep a table of valuation methods by principle.
+- Review the difference in results between areas monthly.
+- Reconcile exchange difference accounts for each ledger.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Valuation posted in all ledgers | Area linked to the wrong ledger group |
+| No postings for a ledger | Valuation area missing for the principle |

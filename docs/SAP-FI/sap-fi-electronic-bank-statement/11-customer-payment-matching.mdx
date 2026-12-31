@@ -1,0 +1,55 @@
+---
+title: Customer Payment Matching
+description: Identify incoming customer payments
+---
+
+# Customer Payment Matching
+
+## Aim
+Match each incoming payment to the customer and to the invoices it settles, so that open items are cleared automatically.
+
+## Process
+```mermaid
+flowchart TD
+    A["Credit line in the statement"] --> B["Area 1: Dr Bank, Cr Incoming clearing"]
+    B --> C["Search for invoice numbers in the note to payee"]
+    C --> D{"Invoices found?"}
+    D -->|Yes| E{"Amount equals invoices?"}
+    E -->|Yes| F["Area 2: clear invoices"]
+    E -->|No| G["Partial payment or residual item, or difference posting"]
+    D -->|No| H{"Customer found by bank account or reference?"}
+    H -->|Yes| I["Post on account to the customer"]
+    H -->|No| J["Suspense, post-processing"]
+```
+
+## Identification methods
+| Method | Example |
+|---|---|
+| Invoice or billing document number | Text with the invoice number |
+| Customer reference | Customer number in the text |
+| Customer bank account | Payer account stored in the BP |
+| Amount match | Exactly one open item with this amount |
+| Payment advice | Remittance advice from the customer |
+
+## Payment advice notes
+If the customer sends a remittance advice, the advice can be entered (as a payment advice note) and then matched with the statement line, which helps when the statement text is short.
+
+## Handling differences
+| Case | Treatment |
+|---|---|
+| Within tolerance | Difference posted to the difference account |
+| Short payment | Partial or residual item with reason code |
+| Overpayment | Credit on account |
+| Several invoices, one payment | All found invoices cleared |
+| Cash discount taken | Posted to cash discount account |
+
+## Controls
+- Daily review of unapplied cash and post-processing items.
+- Customer master has correct bank details.
+- Track auto-clearing rate by customer segment.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Payment posted on account although invoice was named | Format of reference differs |
+| Wrong customer | Payer account used by several customers |

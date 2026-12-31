@@ -1,0 +1,466 @@
+
+/* ==============================
+   HERO / PROFESSIONAL PROFILE
+============================== */
+
+.hero {
+  width: 100%;
+  min-height: 300px;
+  background: #16834f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 25px;
+  box-sizing: border-box;
+}
+
+.heroContent {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 55px;
+}
+
+/* PROFILE IMAGE */
+
+.profileImage {
+  display: block;
+  flex-shrink: 0;
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 22px;
+  border: 4px solid #fff;
+}
+
+/* PROFILE INFORMATION */
+
+.profileInfo {
+  flex: 1;
+  min-width: 0;
+  color: #fff;
+}
+
+.greeting {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 0 0 8px;
+  color: #d9f5e5;
+}
+
+.profileInfo h1 {
+  font-size: 38px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: #fff;
+}
+
+.profileInfo h2 {
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: #fff;
+}
+
+.experience {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: #e1f5e9;
+}
+
+.aboutText {
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: 0 0 14px;
+  color: #fff;
+}
+
+.technology {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.8;
+  margin: 0;
+  color: #e1f5e9;
+}
+
+
+/* ==============================
+   CERTIFICATIONS
+============================== */
+
+.certifications {
+  max-width: 1200px;
+  width: calc(100% - 50px);
+  margin: 0 auto;
+  padding: 35px 20px 40px;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+  box-sizing: border-box;
+}
+
+.certGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+  align-items: center;
+  text-align: center;
+}
+
+.certCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.certCard img {
+  display: block;
+  width: 190px !important;
+  height: 180px !important;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0 auto 12px;
+}
+
+.certCard h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.certCard p {
+  font-size: 14px;
+  margin: 0;
+}
+
+
+/* ==============================
+   MINIMAL CONTACT FOOTER
+============================== */
+
+.contactFooter {
+  width: 100%;
+  padding: 30px 20px 35px;
+  margin: 0;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* CENTRE DIVIDER */
+
+.footerLine {
+  width: 320px;
+  max-width: 80%;
+  height: 1.5px;
+  background: var(--ifm-color-emphasis-300);
+  margin: 0 auto 25px;
+}
+
+/* CONTACT ICONS */
+
+.contactIcons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+}
+
+.contactIcons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.contactIcons a:hover {
+  transform: translateY(-4px);
+  opacity: 0.8;
+}
+
+.contactIcons svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  fill: currentColor;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  color: #25D366;
+}
+
+/* TELEGRAM */
+
+.telegram {
+  color: #229ED9;
+}
+
+/* EMAIL */
+
+.email {
+  color: var(--ifm-font-color-base);
+}
+
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media screen and (max-width: 996px) {
+
+  .heroContent {
+    gap: 35px;
+  }
+
+  .profileImage {
+    width: 165px;
+    height: 165px;
+  }
+
+  .profileInfo h1 {
+    font-size: 32px;
+  }
+
+  .certGrid {
+    gap: 20px;
+  }
+
+  .certCard img {
+    width: 150px !important;
+  }
+
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media screen and (max-width: 600px) {
+
+  /* PROFILE */
+
+  .hero {
+    min-height: auto;
+    padding: 30px 20px;
+  }
+
+  .heroContent {
+    flex-direction: column;
+    text-align: center;
+    gap: 22px;
+  }
+
+  .profileImage {
+    width: 145px;
+    height: 145px;
+  }
+
+  .profileInfo {
+    width: 100%;
+  }
+
+  .profileInfo h1 {
+    font-size: 29px;
+  }
+
+  .profileInfo h2 {
+    font-size: 18px;
+  }
+
+  .aboutText {
+    font-size: 13px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .technology {
+    font-size: 12px;
+  }
+
+
+  /* CERTIFICATIONS */
+
+  .certifications {
+    width: calc(100% - 30px);
+    padding: 30px 10px;
+  }
+
+  .certGrid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .certCard img {
+    width: 170px !important;
+    height: 75px !important;
+  }
+
+
+  /* CONTACT FOOTER */
+
+  .contactFooter {
+    padding: 25px 15px 30px;
+  }
+
+  .footerLine {
+    width: 220px;
+    max-width: 80%;
+    margin-bottom: 20px;
+  }
+
+  .contactIcons {
+    gap: 25px;
+  }
+
+  .contactIcons a {
+    width: 44px;
+    height: 44px;
+  }
+
+  .contactIcons svg {
+    width: 30px;
+    height: 30px;
+  }
+
+}
+
+
+
+
+/* ==============================
+   MINIMAL CONTACT FOOTER
+============================== */
+
+.contactFooter {
+  width: 100%;
+  padding: 35px 20px 40px;
+  margin: 0;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* DIVIDER */
+
+.footerLine {
+  width: 360px;
+  max-width: 85%;
+  height: 1.5px;
+  background: var(--ifm-color-emphasis-300);
+  margin: 0 auto 28px;
+}
+
+/* CONTACT ICONS */
+
+.contactIcons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+}
+
+.contactIcons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.contactIcons a:hover {
+  transform: translateY(-5px) scale(1.08);
+}
+
+.contactIcons svg {
+  display: block;
+  width: 42px;
+  height: 42px;
+  fill: currentColor;
+}
+
+/* WHATSAPP */
+.whatsapp {
+  color: #25D366;
+}
+
+/* TELEGRAM */
+.telegram {
+  color: #229ED9;
+}
+
+/* EMAIL */
+.email {
+  color: var(--ifm-font-color-base);
+}
+
+/* MOBILE */
+@media screen and (max-width: 600px) {
+  .footerLine {
+    width: 260px;
+    margin-bottom: 22px;
+  }
+
+  .contactIcons {
+    gap: 30px;
+  }
+
+  .contactIcons a {
+    width: 50px;
+    height: 50px;
+  }
+
+  .contactIcons svg {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+
+.contactIcons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.contactIcons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.contactIcons a:hover {
+  transform: translateY(-5px) scale(1.08);
+}
+
+.contactIcons svg {
+  display: block;
+  width: 42px;
+  height: 42px;
+  fill: currentColor;
+}
+
+@media screen and (max-width: 600px) {
+  .contactIcons {
+    gap: 20px;
+  }
+}

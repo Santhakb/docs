@@ -1,0 +1,41 @@
+---
+title: COA Assignment
+description: Assign chart of accounts to company code
+---
+
+# COA Assignment
+
+## Purpose
+Linking a company code to its chart of accounts makes the chart's accounts available for that company code.
+
+## Assignment steps
+| Step | T-code |
+|---|---|
+| Define chart of accounts | OB13 |
+| Assign chart of accounts to company code | OB62 |
+| Assign chart to controlling area | OKKP |
+| Create G/L accounts at chart level | FS00 |
+| Extend accounts to company code | FS00 (company code data) |
+
+## Rules
+1. A company code has one chart of accounts.
+2. The chart assigned to the company code must be the same as the chart in the controlling area it belongs to.
+3. The assignment cannot be changed after postings exist.
+4. Accounts must be created in the company code before posting.
+
+## Using the assignment
+After assignment:
+- The G/L master data screen offers the chart for that company code.
+- Cost center postings use the cost elements of the same chart.
+- Financial statement versions are based on the chart.
+
+## Checks
+| Check | How |
+|---|---|
+| Is the chart assigned? | OB62 or company code global parameters (OBY6) |
+| Is the account created in the company code? | FS03 / Fiori G/L account master |
+| Is the controlling area chart aligned? | OKKP |
+
+## Common issues
+- "Chart of accounts is not assigned to company code" during master data creation.
+- Controlling area assignment of company code fails because charts differ.

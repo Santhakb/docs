@@ -1,0 +1,62 @@
+---
+title: Subcontracting
+description: Accounting for subcontracting transactions
+---
+
+# Subcontracting
+
+## Concept
+In **subcontracting**, the company sends components to a vendor, who processes them into a finished product and delivers it back. The company pays a **service fee** and keeps ownership of the components.
+
+## Process
+| Step | Transaction | Accounting effect |
+|---|---|---|
+| Subcontracting purchase order | ME21N, item category L | None |
+| Provide components to the vendor | Movement 541 | Stock moves to vendor stock, still on the balance sheet |
+| Goods receipt of the product | MIGO 101 | Product in stock, components consumed, fee to GR/IR |
+| Invoice for the service | MIRO | Dr GR/IR, Cr Vendor |
+
+## Sequence
+```mermaid
+sequenceDiagram
+    participant P as Plant
+    participant V as Vendor
+    participant F as FI
+    P->>V: Provide components 541
+    Note over P,V: Stock still owned, no expense
+    V->>P: Deliver finished product
+    P->>F: GR 101 posts product, components consumed
+    V->>P: Invoice for service
+    P->>F: Invoice posts GR/IR clearing to vendor
+```
+
+## Accounting example
+Components of 800 provided, service fee 200.
+
+Goods receipt of the finished product:
+| Account | Debit | Credit |
+|---|---|---|
+| Inventory finished product | 1,000 | |
+| Inventory components (consumed) | | 800 |
+| GR/IR clearing (service fee) | | 200 |
+
+Invoice receipt for the fee:
+| Account | Debit | Credit |
+|---|---|---|
+| GR/IR clearing | 200 | |
+| Vendor | | 200 |
+
+## Stock reporting
+Components at the vendor are shown as **special stock** with the vendor, and are part of company inventory. They must be included in the inventory reconciliation.
+
+## Controls
+- Reconcile vendor stock with the vendor's records.
+- Review overdue subcontracting orders.
+- Check the component consumption against the bill of materials.
+- Apply tax and legal rules, such as delivery notes for movement of goods.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Component consumption wrong | Bill of materials or quantity differences |
+| Price differences at receipt | Fee changed after order |

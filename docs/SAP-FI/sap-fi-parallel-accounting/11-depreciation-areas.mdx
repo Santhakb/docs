@@ -1,0 +1,60 @@
+---
+title: Depreciation Areas
+description: Maintaining different valuation views
+---
+
+# Depreciation Areas
+
+## Purpose
+Depreciation areas hold the different valuations of an asset. This file covers how the areas are set up and maintained for parallel accounting.
+
+## Setup (OADB)
+| Setting | Meaning |
+|---|---|
+| Area number and name | Key and description |
+| Area type | Posting, statistical or derived |
+| Posting in the G/L | Real-time posting of cost and depreciation, or depreciation only, or no posting |
+| Ledger group | The ledgers that receive the postings |
+| Currency | Company code currency, or a different currency type |
+| Fiscal year variant | If different from the company code |
+| Depreciation key and useful life | Defaults per class |
+
+## Example setup
+| Area | Name | Posts to | Notes |
+|---|---|---|---|
+| 01 | IFRS book depreciation | Ledger group IFRS | Leading area |
+| 02 | Local GAAP depreciation | Ledger group LGAAP | Own useful lives |
+| 15 | Tax depreciation | None | Statistical area |
+| 30 | Group depreciation | Extension ledger | Derived area with delta |
+
+## Area relationships
+```mermaid
+flowchart LR
+    A["Chart of depreciation"] --> B["Area 01"]
+    A --> C["Area 02"]
+    A --> D["Area 15"]
+    B --> E["Ledger group IFRS"]
+    C --> F["Ledger group LGAAP"]
+    D --> G["No ledger posting"]
+    E --> H["Ledger 0L"]
+    F --> I["Ledger L2"]
+```
+
+## Derived areas
+A derived area is calculated from another area with a rule, for example the same cost with a different useful life. It reduces maintenance when most data is identical.
+
+## Asset class defaults
+In each asset class, set defaults per area: depreciation key, useful life and period control. Individual assets can override them.
+
+## Maintenance checklist
+| Check | Why |
+|---|---|
+| Each area has an owner and a purpose | Governance |
+| Posting areas are linked to the right ledger group | Correct posting |
+| Account determination exists for each posting area | Postings need accounts |
+| New areas are tested with an acquisition and a depreciation run | Prevent errors |
+
+## Controls
+- Document the policy for each area.
+- Restrict changes to depreciation key and useful life.
+- Reconcile each area to its ledger at each close.

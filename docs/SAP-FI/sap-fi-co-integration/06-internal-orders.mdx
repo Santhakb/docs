@@ -1,0 +1,72 @@
+---
+title: Internal Orders
+description: Tracking specific activities
+---
+
+# Internal Orders
+
+## Definition
+An **internal order** collects costs (and sometimes revenues) for a specific job, event or project, for example a marketing campaign, repair or small investment.
+
+## Transactions
+| Activity | T-code |
+|---|---|
+| Create, change, display | KO01, KO02, KO03 |
+| Line items | KOB1 |
+| Settlement | KO88 for one order, KO8G collective |
+
+## Order types
+| Type | Use |
+|---|---|
+| Overhead order | Costs of events or activities, settled to cost centers |
+| Investment order | Capital projects, settled to assets under construction or assets |
+| Accrual order | Costs of accruals |
+| Order with revenue | Orders that also record revenue |
+| Statistical order | Only tracks costs, which are already on a cost center |
+
+## Status life cycle
+```mermaid
+stateDiagram-v2
+    [*] --> Created
+    Created --> Released
+    Released --> TechnicallyComplete
+    TechnicallyComplete --> Closed
+    Released --> Locked
+    Locked --> Released
+```
+
+| Status | Meaning |
+|---|---|
+| Created | Master data exists, postings blocked |
+| Released | Postings allowed |
+| Technically complete | No further business, settlement allowed |
+| Closed | No more postings |
+
+## Settlement
+Costs are settled at period-end or at the end of the job:
+| Receiver | Example |
+|---|---|
+| Cost center | Campaign cost to the marketing cost center |
+| Asset | Investment order to an asset under construction |
+| G/L account | Settlement to a P&L account |
+| Profit center | Where applicable |
+
+Settlement posts a secondary cost element on the order and the receiver.
+
+## Budget and control
+| Function | Description |
+|---|---|
+| Budget | Planned limit for the order |
+| Availability control | Warns or blocks when spending exceeds the budget |
+| Commitments | Open purchase orders are shown |
+
+## Controls
+- Release only with approval.
+- Settle orders promptly and close them.
+- Review orders with no postings or long open periods.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Posting rejected | Order not released or locked |
+| Settlement fails | Missing settlement rule |

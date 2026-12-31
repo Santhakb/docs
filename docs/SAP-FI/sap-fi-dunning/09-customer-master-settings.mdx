@@ -1,0 +1,69 @@
+---
+title: Customer Master Settings
+description: Dunning information in BP
+---
+
+# Customer Master Settings
+
+## Where
+In the **Business Partner** (transaction BP), customer role, company code data, **Correspondence** tab. The data is stored in the customer company code table through Customer-Vendor Integration.
+
+## Fields
+| Field | Meaning |
+|---|---|
+| Dunning procedure | Rules that apply to the customer |
+| Dunning block | Stops dunning for the customer |
+| Dunning clerk | Person responsible for the customer's dunning |
+| Dunning area | Organizational grouping, if used |
+| Legal dunning proceedings | Date when legal steps started |
+| Last dunned and dunning level | Display fields from the history |
+| Dunning recipient | Alternative recipient, for example a head office |
+| Correspondence language | Language of the notice |
+
+Also relevant: address and communication data (e-mail, fax) for the output channel.
+
+## Setup flow
+```mermaid
+flowchart TD
+    A["Business Partner customer role"] --> B["Company code data"]
+    B --> C["Correspondence tab"]
+    C --> D["Dunning procedure"]
+    C --> E["Dunning clerk"]
+    C --> F["Dunning block if needed"]
+    A --> G["Address and e-mail for notices"]
+    D --> H["Customer included in dunning runs"]
+```
+
+## Assigning procedures
+| Method | Use |
+|---|---|
+| In each BP | Individual customer settings |
+| Mass maintenance | Large numbers of customers |
+| Default through the account group or template | New customers inherit the value |
+
+## Customer groups
+| Group | Procedure |
+|---|---|
+| Domestic customers | Standard procedure |
+| Key accounts | Special procedure and clerk |
+| Intercompany | No procedure, or a block |
+| Employees | Own procedure or none |
+
+## Data quality
+| Check | Why |
+|---|---|
+| Procedure filled for active customers | Otherwise they are not dunned |
+| Correct language and address | Valid notices |
+| Clerk assigned | Responsibility |
+| Blocks have a reason | Governance |
+
+## Controls
+- Approval for changes to the dunning block and procedure.
+- Report on customers with open items and no procedure.
+- Regular review of legal dunning flags.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Customer not in the run | No procedure |
+| Notice in the wrong language | Language in the BP |

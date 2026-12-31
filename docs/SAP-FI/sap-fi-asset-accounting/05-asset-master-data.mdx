@@ -1,0 +1,56 @@
+---
+title: Asset Master Data
+description: Asset creation and maintenance
+---
+
+# Asset Master Data
+
+## Structure
+An asset is identified by a **main asset number** and a **sub-number**. The sub-number is used for parts or later additions of the same asset.
+
+## Transactions
+| Activity | T-code |
+|---|---|
+| Create asset | AS01 |
+| Change asset | AS02 |
+| Display asset | AS03 |
+| Create sub-number | AS11 |
+| Block asset | AS05 |
+| Mark for deletion | AS06 |
+| Asset Explorer | AW01N |
+| Fiori | Manage Fixed Assets |
+
+## Tabs and data
+| Area | Contents |
+|---|---|
+| General | Description, serial and inventory numbers, quantity, capitalization date |
+| Time-dependent | Cost center, profit center, plant, location, responsible person, with validity dates |
+| Allocations | Evaluation groups and custom fields |
+| Origin | Vendor, manufacturer, acquisition year |
+| Depreciation areas | Depreciation key, useful life, start dates, values for each area |
+| Leasing, insurance | Optional |
+
+## Important dates
+| Date | Meaning |
+|---|---|
+| Capitalization date | Asset is put into use, usually the start of depreciation |
+| Depreciation start | Derived from the capitalization date and period control |
+| Deactivation date | Set when the asset is retired |
+
+## Creation steps
+1. Select the asset class and enter the description.
+2. Fill general data and the capitalization date.
+3. Check the depreciation areas and useful life.
+4. Enter the cost center and other time-dependent data.
+5. Save and note the asset number.
+
+## Creating by copy
+Create assets with reference to another asset to copy settings. Use mass creation for many similar assets.
+
+## Cost center changes
+A change of cost center is a **time-dependent change**, not a transfer. It does not create a posting, but future depreciation goes to the new cost center from the validity date.
+
+## Controls
+- Approval for asset creation and for capitalization dates.
+- Link to the physical inventory with the inventory number.
+- Review blocked assets and assets marked for deletion each year.

@@ -1,0 +1,60 @@
+---
+title: Tax Codes
+description: Tax code creation and maintenance
+---
+
+# Tax Codes
+
+## Definition
+A **tax code** is a two-character key that determines the tax rate, tax type and accounts for a transaction. Tax codes are defined per country.
+
+## Transaction
+| Activity | T-code |
+|---|---|
+| Create, change, display tax code | FTXP |
+| Assign tax accounts | OB40 |
+
+## Key properties
+| Property | Description |
+|---|---|
+| Country and tax code | Unique key |
+| Description | Text that users see |
+| Tax type | Input (V) or output (A) |
+| Tax procedure | Taken from the country |
+| Rate | Percentage with validity date |
+| Calculation method | Net, gross or special |
+| Eligibility | Fully deductible, partly or not |
+| Target tax code | For reverse charge combinations |
+| Checks | Tax code allowed for purchases, sales or both |
+
+## Example tax codes
+| Code | Description | Rate | Type |
+|---|---|---|---|
+| I1 | Input tax 18 percent | 18 | V |
+| I0 | Input tax 0 percent | 0 | V |
+| O1 | Output tax 18 percent | 18 | A |
+| O0 | Output tax 0 percent, export | 0 | A |
+| R1 | Reverse charge 18 percent | 18 | V with target |
+
+Use your own naming convention.
+
+## Creating a tax code
+1. Open FTXP and enter country and tax code.
+2. Maintain the properties and the percentage rate.
+3. Save and assign the tax account in OB40 for the process keys.
+4. Test with a sample posting.
+
+## Defaults
+Tax codes can be defaulted from G/L accounts, partner master data, purchase orders, sales pricing and user defaults.
+
+## Governance
+- Keep a list of tax codes with purpose, rate and owner.
+- Change rates by adding a new validity date, not by overwriting history.
+- Lock obsolete codes in the posting configuration.
+- Review tax codes with the tax team at least once a year.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Tax code not found | Wrong country or code not created |
+| Tax code not allowed on the account | Tax category of the G/L account |

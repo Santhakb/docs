@@ -1,0 +1,44 @@
+---
+title: Account Groups
+description: Account grouping and controls
+---
+
+# Account Groups
+
+## Purpose
+Account groups control how G/L master records are created. They define:
+- The **number range** interval for the account number.
+- Which master data fields are **required, optional, displayed or hidden**.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define account groups | OBD4 |
+| Maintain number ranges | OBAR |
+
+## Typical groups
+| Group | Suggested number range | Field control |
+|---|---|---|
+| Balance sheet accounts | 100000 to 399999 | Open item management optional |
+| Reconciliation accounts | Reserved range | Recon account type required, post automatically only |
+| Bank accounts | Reserved range | House bank fields required |
+| P&L accounts | 400000 to 899999 | Tax category optional |
+| Cost elements | Within P&L range | Cost element type required |
+| Clearing accounts | Reserved range | Open item management required |
+
+## How it affects daily work
+- If a user enters a number outside the group's interval, creation fails.
+- Required fields prevent incomplete master data.
+- Hidden fields keep screens simple for specific account classes.
+
+## Rules
+- One account belongs to exactly one group.
+- A group is assigned to one number range interval.
+- Changing the group is possible only if the new group has a compatible number range and no postings exist.
+
+## Tips
+- Align account groups with how auditors and the business classify accounts.
+- Keep a small number of groups.
+- Test master data creation for every group after any change.
+
+See also the Account Groups topic in the Chart of Accounts section for the design side.

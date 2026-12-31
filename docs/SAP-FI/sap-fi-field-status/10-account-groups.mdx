@@ -1,0 +1,46 @@
+---
+title: Account Groups
+description: Master data field control
+---
+
+# Account Groups
+
+## Concept
+An **account group** controls the fields on master data screens, not on document entry. It decides whether a master data field is required, optional, displayed or hidden when you create or change a master record.
+
+## Where it applies
+| Master data | Account group |
+|---|---|
+| G/L account | G/L account group (OBD4) |
+| Customer | Customer account group or role-based field control in the Business Partner |
+| Vendor | Vendor account group or role-based field control in the Business Partner |
+| Asset | Asset class screen layout |
+
+## G/L account groups (OBD4)
+For each group you define:
+- Number range interval
+- Field status for **chart of accounts level** fields (for example account type, group account number)
+- Field status for **company code level** fields (for example currency, tax category, field status group, open item management)
+
+## Difference from document field status
+| Account group | Field status group |
+|---|---|
+| Controls master data maintenance | Controls document entry |
+| Defined per chart of accounts | Defined per field status variant |
+| Applies when creating or changing the account | Applies when posting |
+
+## Examples
+| Group | Master data rule |
+|---|---|
+| Reconciliation accounts | Reconciliation account type required |
+| Bank accounts | House bank and account ID required |
+| Tax accounts | Tax category required |
+| P&L accounts | P&L statement account type required |
+
+## Interaction with document entry
+A master data field such as **field status group** is set through the account group. Once set, it controls document entry. So the account group indirectly drives the document screen, because it can force users to enter a valid field status group on every account.
+
+## Best practices
+- Make the field status group a required field in master data.
+- Keep master data and document control consistent: if an account group requires a house bank, the field status group should expose the related fields.
+- Review groups when new account classes appear.

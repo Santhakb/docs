@@ -1,0 +1,48 @@
+---
+title: Residual Payments
+description: Create remaining open balance
+---
+
+# Residual Payments
+
+## Concept
+A **residual item** is created when a customer pays an invoice only in part. The original invoice is **cleared** and a **new open item** for the remaining amount is created with the same terms and a link to the invoice.
+
+## Process in F-28
+1. Select the customer and process open items.
+2. Select the invoice and enter the payment amount.
+3. The system shows the difference.
+4. Choose **Residual items** as the way to handle the difference and post.
+
+## Example
+Invoice 100,000, payment received 70,000:
+
+| Item | Status |
+|---|---|
+| Original invoice 100,000 | Cleared |
+| Payment 70,000 | Cleared |
+| Residual item 30,000 | Open, same due date and terms |
+
+## Rules
+- The residual item keeps the reference to the original invoice.
+- Dunning treats the residual item as an overdue item if it is past due.
+- Cash discount applies to the paid part, according to the terms.
+- Differences within tolerance are written off to a difference account instead.
+
+## Tolerances
+The tolerance group (OBA3) for the customer decides if a difference is accepted automatically or leaves a residual item.
+
+## Use cases
+| Case | Example |
+|---|---|
+| Short payment because of a claim | Customer deducts a disputed amount |
+| Installment agreement | Agreed payment plan |
+| Payment at a lower amount | Deductions for freight or returns |
+
+## Linking to dispute management
+When a residual item is created because of a deduction, a reason code and a dispute case can be created so that the open amount is analyzed and resolved.
+
+## Controls
+- Review residual items by age every month.
+- Use clear item text and reason codes.
+- Avoid residual items for small differences; use tolerances.

@@ -1,0 +1,56 @@
+---
+title: Year-End Activities
+description: Fiscal-year change and closing
+---
+
+# Year-End Activities
+
+## Overview
+At the end of the fiscal year Asset Accounting needs special steps so that the new year can be opened and the old year closed.
+
+## Key transactions
+| Task | T-code |
+|---|---|
+| Depreciation run, last period | AFAB |
+| Reconciliation | ABST2 |
+| Fiscal year change | AJRW |
+| Year-end closing | AJAB |
+| Balance carryforward in G/L | FAGLGVTR |
+
+## Sequence
+| Step | Activity |
+|---|---|
+| 1 | Post all acquisitions, retirements and transfers of the year |
+| 2 | Settle assets under construction that are ready for use |
+| 3 | Run depreciation for all periods of the year |
+| 4 | Reconcile with the G/L (ABST2) |
+| 5 | Run the **fiscal year change** (AJRW) so postings in the new year are possible |
+| 6 | Finish adjustments of the old year, including special periods |
+| 7 | Run the **year-end closing** (AJAB) for the old year |
+| 8 | Run the balance carryforward in the G/L |
+
+## Fiscal year change (AJRW)
+Opens the new fiscal year in Asset Accounting. Without it, postings in the new year are rejected. It can be run before the old year is closed, so both years are open at the same time.
+
+## Year-end closing (AJAB)
+Closes the old fiscal year in Asset Accounting. After closing, no postings to that year are allowed. The closing checks that depreciation is posted and values are consistent.
+
+## Checks before closing
+| Check | Reason |
+|---|---|
+| Depreciation posted for all periods | Complete expense |
+| Asset reconciliation successful | Matches G/L |
+| No open AuC settlement that should be done | Correct classification |
+| Retired assets processed | Clean balances |
+
+## Controls
+- Plan year-end with the closing calendar.
+- Get approval before closing the year.
+- Keep reports: history sheet, balances and reconciliation.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| New year posting rejected | Fiscal year change not run |
+| AJAB fails | Depreciation missing or errors in assets |
+| Reopening needed | Reverse closing, correct and close again with approval |

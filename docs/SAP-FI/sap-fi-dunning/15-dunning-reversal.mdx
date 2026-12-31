@@ -1,0 +1,59 @@
+---
+title: Dunning Reversal
+description: Correct incorrect dunning activities
+---
+
+# Dunning Reversal
+
+## When needed
+| Case | Example |
+|---|---|
+| Proposal is wrong | Wrong parameters or customers |
+| Notice should not have been sent | Customer had paid or item was disputed |
+| Wrong level or date in history | Printout run with a wrong date |
+| Customer dunned in error | Wrong procedure |
+
+## Options by stage
+```mermaid
+flowchart TD
+    A["Dunning error found"] --> B{"Printout done?"}
+    B -->|No| C["Delete the proposal and create a new one"]
+    B -->|Yes| D{"Notice already sent?"}
+    D -->|No| E["Stop sending, correct the history"]
+    D -->|Yes| F["Send correction letter, correct the history"]
+    E --> G["Reset level and date in items or customer data"]
+    F --> G
+```
+
+| Stage | Action |
+|---|---|
+| Proposal only | Delete the proposal in F150 and rerun |
+| After printout | Correct the dunning level and dunning date in the items and the customer, with authorization |
+| After sending | Inform the customer, cancel charges and correct the data |
+
+## Correcting history
+- Items: change the dunning level and date in the item (FB02 or from FBL5N), where change rules allow it.
+- Customer: update the dunning data with the proper authorization.
+- Notices already sent stay in the archive as evidence.
+
+## Charges and interest
+If charges were posted, reverse them and communicate with the customer. If they were only printed, no posting is needed, but the customer should be told.
+
+## Prevention
+| Measure | Benefit |
+|---|---|
+| Review proposals before printing | Avoid errors |
+| Blocks on disputed items | No dunning of disputes |
+| Clear payments before the run | Customers who paid are not dunned |
+| Test runs after changes | Safe configuration |
+
+## Controls
+- Limit who can change dunning history.
+- Keep a log of corrections with reason and approval.
+- Review customers with several corrections.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Level stays after correction | Item level not reset |
+| Customer sent several notices | Run repeated without checking history |

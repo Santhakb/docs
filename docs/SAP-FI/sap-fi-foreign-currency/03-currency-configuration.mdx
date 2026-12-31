@@ -1,0 +1,52 @@
+---
+title: Currency Configuration
+description: Currency decimal places and settings
+---
+
+# Currency Configuration
+
+## Basic currency settings
+| Setting | Description | Where |
+|---|---|---|
+| Currency code | ISO code of the currency, text, validity | IMG, General Settings, Currencies |
+| Decimal places | Number of decimals used for the currency | OY04 or the IMG decimal places step |
+| Company code currency | Local currency of the legal entity | OX02, OBY6 |
+| Ledger currencies | Currency types for each ledger | FINSC_LEDGER |
+| Group currency | Defined at client or controlling area level | Client and controlling settings |
+| Translation settings | Rate type and date per currency type | Ledger configuration |
+
+## Decimal places
+Different currencies use different decimals. Examples: INR and USD have 2, JPY has 0, KWD has 3. The decimals are stored in table TCURX. SAP stores amounts with two decimals internally, so interfaces must apply the currency decimals correctly.
+
+| Currency | Decimals | 100 JPY stored internally as |
+|---|---|---|
+| USD | 2 | 100.00 |
+| JPY | 0 | 1.00 |
+| KWD | 3 | 100.000 shown with 3 decimals |
+
+Interfaces and conversions must respect this, or amounts may be wrong by factors of 100.
+
+## Configuration flow
+```mermaid
+flowchart TD
+    A["Define currency codes and decimals"] --> B["Define exchange rate types"]
+    B --> C["Maintain exchange rates"]
+    C --> D["Set company code currency"]
+    D --> E["Define ledger currency types"]
+    E --> F["Assign group currency"]
+    F --> G["Test postings in foreign currency"]
+```
+
+## Checks before go-live
+| Check | Reason |
+|---|---|
+| Currency codes valid and active | Avoid posting errors |
+| Decimals correct | Prevent rounding and interface errors |
+| Rate types defined | Translation needs them |
+| Rates available for all pairs | Postings fail without rates |
+| Ledger currency types aligned with accounting policy | Reporting needs |
+
+## Governance
+- One owner for currency master data.
+- Change control for rate types and ledger currency settings.
+- Document the policy for the source of rates and dates.

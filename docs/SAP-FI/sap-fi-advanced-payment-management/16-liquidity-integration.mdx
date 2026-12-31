@@ -1,0 +1,59 @@
+---
+title: Liquidity Integration
+description: Integration with cash and liquidity management
+---
+
+# Liquidity Integration
+
+## Purpose
+Payment data gives treasury early information on cash movements. Linking payments to **Cash Management** improves the **cash position** and the **liquidity forecast**.
+
+## Data flow
+```mermaid
+flowchart LR
+    A["Open vendor and customer items"] --> E["Liquidity forecast"]
+    B["Payment requests and approved batches"] --> E
+    C["Payments sent but not executed"] --> E
+    D["Bank statements: actual balances"] --> F["Cash position"]
+    E --> G["Treasury decisions"]
+    F --> G
+    G --> H["Funding, investment, routing"]
+```
+
+## Sources by stage
+| Stage | Data | Reliability |
+|---|---|---|
+| Open items | Due dates | Forecast |
+| Payment request | Requested date | Planned |
+| Approved batch | Release for sending | Firm |
+| Sent and accepted | Bank has the instruction | Very firm |
+| Statement line | Booked | Actual |
+
+## Use
+| Use | Example |
+|---|---|
+| Daily cash position | Balances per bank account and currency |
+| Short-term forecast | Expected outflows in the next days |
+| Funding | Transfer cash to accounts that need it |
+| Bank routing | Choose a bank with enough funds |
+
+## In-house cash
+With in-house cash, the payment factory settles intercompany balances with internal accounts. Their balances are part of the group liquidity view.
+
+## Process points
+| Point | Description |
+|---|---|
+| Payment dates | Reliable dates improve the forecast |
+| Cut-off times | Important for same-day cash |
+| Payment status | Updates the forecast as items move to actual |
+
+## Controls
+- Compare forecast with actual cash each week.
+- Document the assumptions behind the forecast.
+- Make sure bank statements arrive on time.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Forecast shows payments twice | Open item and request both included |
+| Balances not current | Statement delayed |

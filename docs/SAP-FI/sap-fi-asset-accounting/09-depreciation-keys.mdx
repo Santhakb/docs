@@ -1,0 +1,53 @@
+---
+title: Depreciation Keys
+description: Depreciation calculation methods
+---
+
+# Depreciation Keys
+
+## Definition
+The **depreciation key** defines how depreciation is calculated for an asset in a depreciation area. It is assigned in the asset class or the asset master.
+
+## Configuration
+Depreciation keys are maintained in the IMG (for example with transaction AFAMA).
+
+## Methods
+| Method | Description |
+|---|---|
+| Straight line | Equal amounts over the useful life |
+| Declining balance | Percentage of the remaining book value each year |
+| Declining balance with switch | Starts declining and switches to straight line when higher |
+| Units of production | Depends on usage |
+| Manual or no depreciation | For land and special cases |
+
+## Parameters in a key
+| Parameter | Meaning |
+|---|---|
+| Base method | How the base value is determined |
+| Declining balance method | Percentage, multiple of straight-line rate |
+| Multilevel method | Different percentages by period |
+| Period control | How start periods are handled |
+| Scrap value | Value left at end of life |
+| Maximum depreciation | Limit on total depreciation |
+
+## Examples
+Asset cost 100,000:
+| Method | Year 1 | Year 2 | Year 3 |
+|---|---|---|---|
+| Straight line, 5 years | 20,000 | 20,000 | 20,000 |
+| Declining balance, 20 percent | 20,000 | 16,000 | 12,800 |
+
+## Assignment
+| Level | Where |
+|---|---|
+| Asset class | Default key per depreciation area |
+| Asset master | Override for an individual asset |
+| Area | Different keys in different areas |
+
+## Local rules
+Rates and methods depend on the country. For example, companies often use straight line for books and declining balance for income tax, with rates set by tax law. Maintain keys with the finance and tax team.
+
+## Controls
+- Restrict changes to keys, because they affect all assets that use them.
+- Document the policy for each class and area.
+- Test the calculation with sample assets before go-live.

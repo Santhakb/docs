@@ -1,0 +1,59 @@
+---
+title: Service Procurement
+description: Service entry and invoice processing
+---
+
+# Service Procurement
+
+## Concept
+Services such as repairs, consulting and maintenance are bought with **service purchase orders**. There is no goods receipt. Instead, a **service entry sheet** records the services performed, and its acceptance posts the accounting entry.
+
+## Process
+| Step | Transaction | Accounting effect |
+|---|---|---|
+| Service purchase order | ME21N, item category D | None |
+| Service entry sheet | ML81N | Created, not yet accepted |
+| Acceptance | ML81N, release or accept | Dr Expense (cost center), Cr GR/IR |
+| Invoice verification | MIRO | Dr GR/IR, Cr Vendor |
+
+## Flow
+```mermaid
+sequenceDiagram
+    participant B as Buyer
+    participant S as Service provider
+    participant R as Requester
+    participant F as FI
+    B->>S: Service order
+    S->>R: Performs service
+    R->>F: Enter and accept service entry sheet
+    F->>F: Dr Expense, Cr GR/IR
+    S->>B: Invoice
+    B->>F: Invoice verification
+    F->>F: Dr GR/IR, Cr Vendor
+```
+
+## Example
+Service of 50,000 plus 18 percent tax, cost center assignment:
+| Event | Debit | Credit |
+|---|---|---|
+| Acceptance of service entry sheet | Expense 50,000 | GR/IR 50,000 |
+| Invoice | GR/IR 50,000, Input tax 9,000 | Vendor 59,000 |
+
+## Special cases
+| Case | Handling |
+|---|---|
+| Limit orders | Services with a value limit and no fixed items |
+| Framework orders | Service contracts called off over time |
+| Unplanned services | Entered in the entry sheet within limits |
+| Asset or project services | Account assignment K, A or P as needed |
+
+## Controls
+- The requester who received the service accepts the entry sheet.
+- The buyer or AP clerk does not accept their own order.
+- Open service entry sheets at period-end show unrecorded cost.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Invoice cannot be posted | Entry sheet not accepted |
+| Cost on wrong cost center | Account assignment in the order |

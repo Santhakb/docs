@@ -1,0 +1,57 @@
+---
+title: WHT Reversal
+description: Correcting incorrect deductions
+---
+
+# WHT Reversal
+
+## When a correction is needed
+| Case | Example |
+|---|---|
+| Wrong rate or code | Deducted at the standard rate while a certificate existed |
+| Wrong base | Tax taken on the gross amount |
+| Wrong supplier | Invoice posted to the wrong supplier |
+| Duplicate invoice | Invoice posted twice |
+| Deduction missing | No WHT taken on a taxable payment |
+| Over-deduction already deposited | Tax paid to the authority |
+
+## Decision flow
+```mermaid
+flowchart TD
+    A["Incorrect WHT found"] --> B{"Invoice or payment cleared?"}
+    B -->|No| C{"WHT data changeable?"}
+    C -->|Yes| D["Correct WHT data in the open item"]
+    C -->|No| E["Reverse the invoice and repost"]
+    B -->|Yes| F["Reset clearing"]
+    F --> E
+    E --> G{"Tax already deposited?"}
+    D --> G
+    G -->|No| H["Done, reconcile"]
+    G -->|Yes| I["Adjust in next deposit or claim refund"]
+```
+
+## Techniques
+| Technique | Description |
+|---|---|
+| Reverse the invoice | FB08 reverses the document and its WHT items together |
+| Reverse the payment | For payment-time WHT, reverse the payment document and the clearing |
+| Change WHT data on an open item | Where allowed, the base or code is changed and the tax recalculated |
+| Adjustment posting | A manual or credit memo posting to correct the net effect when reversal is not possible |
+
+## Effect on reports
+Reversals create WHT items with opposite signs. They reduce the tax of the period in which the reversal is posted, so check the period of the correction.
+
+## Over-deduction
+If the tax was deposited, the company can:
+- Reduce the next deposit by the excess, where the law allows.
+- File a correction return.
+- Refund the supplier through a credit entry, after the authority accepts the correction.
+
+## Under-deduction
+Post the missing deduction as soon as it is found, deposit the tax and, where required, pay interest and file a correction return.
+
+## Controls
+- Approval for reversals of WHT documents.
+- Record the reason and the authority reference.
+- Reconcile the payable account after each correction.
+- Review repeated corrections by supplier or user.

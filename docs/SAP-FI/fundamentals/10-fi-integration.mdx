@@ -1,0 +1,47 @@
+---
+title: FI Integration
+description: How FI integrates with MM, SD and CO
+---
+
+# FI Integration
+
+FI is the central recording module. Other modules post to it automatically, driven by **account determination** configuration.
+
+## FI-MM (Materials Management)
+| MM event | Accounting entry |
+|---|---|
+| Goods receipt (PO) | Dr Inventory (BSX), Cr GR/IR clearing (WRX) |
+| Invoice receipt | Dr GR/IR (WRX), Cr Vendor |
+| Goods issue to cost center | Dr Consumption (GBB), Cr Inventory (BSX) |
+| Price difference | To price difference account (PRD) |
+
+Account determination is based on valuation class, movement type and transaction key (see Automatic Account Determination).
+
+## FI-SD (Sales and Distribution)
+| SD event | Accounting entry |
+|---|---|
+| Goods issue (delivery) | Dr Cost of goods sold, Cr Inventory |
+| Billing document | Dr Customer receivable, Cr Revenue (and tax) |
+| Customer payment | Dr Bank, Cr Customer |
+
+Revenue accounts are found through the account determination procedure (condition table with sales organization, customer account assignment group, material account assignment group and account key such as ERL).
+
+## FI-CO (Controlling)
+- Expense postings carry a **cost center**, **internal order** or **WBS**.
+- In S/4HANA, the same document stores FI and CO data (Universal Journal).
+- **Cost elements** are G/L accounts (primary cost elements) or CO-only elements (secondary, for allocations).
+- Profit centers and segments support internal and segment reporting.
+
+## FI-AA (Assets)
+- Asset acquisition from MM or directly in FI updates asset values and G/L through asset class account determination.
+- Depreciation run posts expense and accumulated depreciation.
+
+## Other integrations
+- **HR / Payroll**: posts salary expense and liabilities.
+- **PS / PP / PM**: settlement of orders and projects.
+- **Treasury / Cash Management**: liquidity from bank and payment data.
+
+## Troubleshooting tips
+- Check account determination first (OBYC for MM, VKOA for SD).
+- Review document flow and accounting document link from the originating document.
+- Ensure period is open in both MM and FI.

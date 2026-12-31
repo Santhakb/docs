@@ -1,0 +1,67 @@
+---
+title: Activity Types
+description: Measuring internal activities
+---
+
+# Activity Types
+
+## Definition
+An **activity type** classifies the services that a cost center provides to others, such as machine hours, labor hours or maintenance hours. It lets costs be charged by quantity at a **price per unit**.
+
+## Transactions
+| Activity | T-code |
+|---|---|
+| Create, change, display | KL01, KL02, KL03 |
+| Plan activity quantity and price | KP26 |
+| Calculate planned price | KSPI and related transactions |
+| Post actual activity | KB21N |
+
+## Master data
+| Field | Meaning |
+|---|---|
+| Activity type | Key such as MACH for machine hours |
+| Unit of measure | Hours, kilograms |
+| Cost element | Secondary cost element for the allocation (category 43) |
+| Price indicator | Manual or calculated price |
+| Allocation method | Direct, indirect or by cycle |
+
+## Flow
+```mermaid
+flowchart TD
+    A["Plan costs of sender cost center 600,000"] --> B["Plan activity 6,000 hours"]
+    B --> C["Plan price 100 per hour"]
+    C --> D["Actual activity posted 200 hours"]
+    D --> E["Receiver charged 20,000"]
+    E --> F["Sender credited 20,000"]
+```
+
+## Example
+| Item | Value |
+|---|---|
+| Planned costs of machine cost center | 600,000 |
+| Planned machine hours | 6,000 |
+| Plan price | 100 per hour |
+| Production order uses | 200 hours |
+| Charge to the order | 20,000 |
+
+## Use
+| Receiver | Example |
+|---|---|
+| Production order | Machine and labor time |
+| Internal order | Maintenance activity |
+| Cost center | Service activity such as IT support |
+| Product costing | Basis of cost estimates |
+
+## Over and under absorption
+If actual activity differs from plan, the sender shows a variance, that is, costs not fully allocated. Analyze it each period.
+
+## Controls
+- Plan prices are approved and documented.
+- Activity quantities are confirmed by operations.
+- Review the sender variance monthly.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Price is zero | Plan activity or price missing |
+| Receiver not charged | Activity type not allowed for the receiver |

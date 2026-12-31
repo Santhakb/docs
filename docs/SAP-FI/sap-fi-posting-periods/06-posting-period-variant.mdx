@@ -1,0 +1,45 @@
+---
+title: Posting Period Variant
+description: Purpose and configuration
+---
+
+# Posting Period Variant
+
+## Purpose
+The **posting period variant (PPV)** controls which periods are open. It is independent of the fiscal year variant, which only defines the structure of the year.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define posting period variant | OBBO |
+| Assign to company code | OBBP |
+| Maintain open periods | OB52 |
+| Fiori | Manage Posting Periods |
+
+Intervals are stored in table T001B.
+
+## Design options
+| Design | When to use |
+|---|---|
+| One variant for all company codes | Same closing calendar everywhere, easiest to maintain |
+| One variant per region or business | Different closing dates by country |
+| One variant per company code | Only when the entity has unique rules |
+
+## Process
+1. Create the variant (key and description).
+2. Assign it to each company code.
+3. Maintain intervals by account type for the periods that should be open.
+4. Test with a posting date inside and outside the open interval.
+
+## Variant and company code
+Many company codes can share one variant. A change in OB52 then affects all of them at once, which is efficient but needs care. Use separate variants where the legal entities close on different calendars.
+
+## Rules
+- A company code has exactly one posting period variant.
+- Changing the variant assignment is possible at any time but should be coordinated with the closing calendar.
+- The variant does not affect MM, CO or asset period control.
+
+## Best practices
+- Name variants by purpose (for example a code for the group calendar).
+- Document who may change OB52.
+- Log changes for audit and include the opening and closing in the closing checklist.

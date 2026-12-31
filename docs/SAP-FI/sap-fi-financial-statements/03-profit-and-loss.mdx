@@ -1,0 +1,55 @@
+---
+title: Profit and Loss
+description: Income and expenses
+---
+
+# Profit and Loss
+
+## Purpose
+The profit and loss statement (income statement) shows revenue, expenses and the resulting profit or loss for a period.
+
+## Two formats
+| Format | Grouping | SAP support |
+|---|---|---|
+| Nature of expense (period accounting) | By type: materials, personnel, depreciation | Based on G/L accounts |
+| Function (cost of sales) | By function: production, sales, administration | Based on the functional area |
+
+## Typical layout (nature of expense)
+| Line | Amount |
+|---|---|
+| Revenue | 10,000,000 |
+| Other operating income | 200,000 |
+| Materials and goods | -4,500,000 |
+| Personnel costs | -2,300,000 |
+| Depreciation | -600,000 |
+| Other operating expenses | -1,200,000 |
+| Operating profit | 1,600,000 |
+| Finance income and cost | -300,000 |
+| Profit before tax | 1,300,000 |
+| Income tax | -400,000 |
+| **Net profit** | **900,000** |
+
+## Cost of sales layout
+Revenue, cost of goods sold, gross profit, selling costs, administration costs, research costs, other items and result. Each expense is assigned a **functional area**, so the same G/L account can appear under different functions.
+
+## G/L settings
+| Setting | Description |
+|---|---|
+| Account type | Primary costs or revenue, or non-operating |
+| P&L statement account type | Used for the carryforward |
+| Functional area | Derived from cost center or order |
+| Account assignment | Cost center, profit center, segment |
+
+## Reports
+- F.01 with the P&L nodes of the financial statement version.
+- Fiori apps for income statement by period, ledger and dimension.
+- Cost center and profit center reports for drill-down.
+
+## Review points
+| Check | Why |
+|---|---|
+| Large variances to prior period | Errors or one-offs |
+| Revenue cut-off | Billing and goods issue timing |
+| Accrual completeness | Expenses for services received |
+| Depreciation and valuation entries | Posted for all periods |
+| Tax calculation | Matches provision |

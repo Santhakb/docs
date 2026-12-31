@@ -1,0 +1,61 @@
+---
+title: Movement Types
+description: Inventory movement and accounting impact
+---
+
+# Movement Types
+
+## Definition
+A **movement type** is a three-digit code that classifies a goods movement. It controls whether quantity and value are updated, which fields are required and which accounts are posted.
+
+## Common movement types
+| Type | Meaning | Accounting effect |
+|---|---|---|
+| 101 | Goods receipt for purchase order | Dr Inventory, Cr GR/IR |
+| 102 | Reversal of 101 | Opposite entry |
+| 122 | Return to vendor | Dr GR/IR, Cr Inventory |
+| 201 | Issue to cost center | Dr Consumption, Cr Inventory |
+| 261 | Issue to production order | Dr Order costs, Cr Inventory |
+| 301 | Transfer between plants | Inventory moves between valuation areas |
+| 311 | Transfer between storage locations | No accounting effect if same valuation |
+| 501 | Receipt without purchase order | Dr Inventory, Cr offsetting account (GBB) |
+| 551 | Scrapping | Dr Scrapping expense, Cr Inventory |
+| 561 | Initial stock entry | Dr Inventory, Cr Initial stock offset (BSA) |
+| 601 | Delivery to customer | Dr Cost of goods sold, Cr Inventory |
+| 701 and 702 | Inventory differences | Dr or Cr Inventory differences account |
+
+## Grouping
+```mermaid
+flowchart TD
+    A["Movement types"] --> B["Receipts"]
+    A --> C["Issues"]
+    A --> D["Transfers"]
+    A --> E["Adjustments"]
+    B --> B1["101, 501, 561"]
+    C --> C1["201, 261, 551, 601"]
+    D --> D1["301, 311"]
+    E --> E1["701, 702"]
+```
+
+## Key properties
+| Property | Meaning |
+|---|---|
+| Quantity update | Whether stock quantity changes |
+| Value update | Whether stock value changes and FI is posted |
+| Account modification | Selects the modifier for GBB and other keys |
+| Reversal movement type | For corrections |
+| Reason for movement | Optional reason code |
+
+## Configuration
+Movement types are maintained in the IMG for inventory management (OMJJ). Always copy a standard type to a customer type (Z or Y name) instead of changing the standard.
+
+## Controls
+- Restrict who can use manual movement types such as 501, 551 and 701.
+- Review scrapping and inventory difference postings every month.
+- Check that custom types have account determination.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No accounting document | Movement type without value update, or material not valuated |
+| Wrong expense account | Account modifier assigned to the movement type |

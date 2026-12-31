@@ -1,0 +1,62 @@
+---
+title: Financial Processes
+description: P2P, O2C and Record-to-Report
+---
+
+# Financial Processes
+
+## Procure-to-Pay (P2P)
+1. Purchase requisition
+2. Purchase order
+3. Goods receipt: Dr Inventory / Cr GR/IR
+4. Invoice verification: Dr GR/IR / Cr Vendor
+5. Payment (F110): Dr Vendor / Cr Bank
+
+**Key FI items:** Business Partner (supplier), payment terms, GR/IR clearing, tax codes, withholding tax, payment run.
+
+## Order-to-Cash (O2C)
+1. Customer inquiry and quotation
+2. Sales order
+3. Delivery and goods issue: Dr COGS / Cr Inventory
+4. Billing: Dr Customer / Cr Revenue and Tax
+5. Incoming payment: Dr Bank / Cr Customer
+6. Dunning if overdue
+
+**Key FI items:** Business Partner (customer), revenue account determination, credit management, dunning, bank statement clearing.
+
+## Record-to-Report (R2R)
+The process from recording transactions to publishing financial statements.
+1. Post journal entries and subledger transactions
+2. Accruals and deferrals
+3. Foreign currency valuation
+4. Asset depreciation
+5. Reconciliation (subledger to G/L, intercompany, bank, GR/IR)
+6. Allocations in CO
+7. Close periods
+8. Financial statements and consolidation
+9. Year-end carry forward
+
+## Other related processes
+| Process | Description |
+|---|---|
+| Acquire-to-Retire | Asset lifecycle |
+| Hire-to-Retire | Payroll posting to FI |
+| Plan-to-Produce | Production costs to inventory and COGS |
+| Treasury / Cash | Liquidity and bank management |
+
+## Process view of the FI documents
+| Process step | FI document type (typical) |
+|---|---|
+| Vendor invoice | KR |
+| Vendor payment | KZ |
+| Customer invoice | DR |
+| Customer payment | DZ |
+| G/L journal | SA |
+| Asset posting | AA |
+| Goods receipt | WE |
+| Depreciation | AF |
+
+## Controls
+- Segregation of duties between requester, approver, receiver and payer.
+- Workflow approval and payment blocks.
+- Period locking and authorization checks.

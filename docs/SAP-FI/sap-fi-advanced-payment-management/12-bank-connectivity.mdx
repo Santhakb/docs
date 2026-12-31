@@ -1,0 +1,69 @@
+---
+title: Bank Connectivity
+description: Connect SAP with banks
+---
+
+# Bank Connectivity
+
+## Options
+| Option | Description |
+|---|---|
+| Manual upload | File downloaded from SAP and uploaded to the bank portal |
+| Host-to-host (SFTP) | Direct secure file transfer with the bank |
+| SWIFT | Through a SWIFT service bureau or a company connection |
+| EBICS | Protocol used by banks in several European countries |
+| SAP Multi-Bank Connectivity | A cloud service to connect to many banks using one channel |
+| Bank APIs | Direct API connections to some banks |
+
+The choice depends on the banks, countries and company policy.
+
+## Architecture
+```mermaid
+flowchart LR
+    A["S/4HANA payment files"] --> B["Integration layer"]
+    B --> C["Multi-bank connectivity or middleware"]
+    C --> D["SWIFT"]
+    C --> E["EBICS"]
+    C --> F["SFTP host to host"]
+    C --> G["Bank API"]
+    D --> H["Bank 1"]
+    E --> I["Bank 2"]
+    F --> J["Bank 3"]
+    G --> K["Bank 4"]
+    H --> L["Status and statements back"]
+    I --> L
+    J --> L
+    K --> L
+```
+
+## Directions of data
+| Direction | Content |
+|---|---|
+| Outgoing | Payment instructions (pain.001) |
+| Incoming | Status reports (pain.002), statements (camt.053, MT940), notifications |
+
+## Setup steps
+1. Agree the channel, formats and contacts with each bank.
+2. Set up certificates, keys or credentials.
+3. Configure the connection and the file transfer.
+4. Test with the bank in a test environment.
+5. Move to production with a small payment first.
+
+## Monitoring
+| Item | Check |
+|---|---|
+| Transfer status | Delivered, failed, pending |
+| Acknowledgements | Receipt confirmed by the bank |
+| Certificate expiry | Renew in advance |
+| Error logs | Daily check |
+
+## Controls
+- Segregation of duties between those who set up channels and those who release payments.
+- Secure storage of keys and certificates.
+- Business continuity plan with an alternative channel.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| File not delivered | Network, credentials or certificate problems |
+| No status returned | Return channel not set up |

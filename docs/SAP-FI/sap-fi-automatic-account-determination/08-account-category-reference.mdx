@@ -1,0 +1,51 @@
+---
+title: Account Category Reference
+description: Material and valuation class relationship
+---
+
+# Account Category Reference
+
+## Role
+The **account category reference** groups valuation classes and is assigned to **material types**. It controls which valuation classes a material of that type may have.
+
+## Relationship
+```mermaid
+flowchart TD
+    A["Material type ROH"] --> B["Account category reference 0001"]
+    B --> C["Valuation class 3000"]
+    B --> D["Valuation class 3040"]
+    E["Material type FERT"] --> F["Account category reference 0003"]
+    F --> G["Valuation class 7920"]
+```
+
+## Setup
+| Step | Where |
+|---|---|
+| Define references and assign valuation classes | IMG, Valuation and Account Assignment, Account Determination (OMSK) |
+| Assign the reference to the material type | Material type configuration (OMS2) |
+| Check in the material master | The valuation class field accepts only allowed values |
+
+## Example
+| Reference | Valuation classes | Material types |
+|---|---|---|
+| Raw materials | 3000, 3040 | ROH, HIBE |
+| Finished goods | 7900, 7920 | HALB, FERT |
+| Trading goods | 3100 | HAWA |
+
+Use your own references.
+
+## Why it matters
+- Prevents wrong class assignment, which would send postings to the wrong account.
+- Keeps the number of valuation classes manageable.
+- Changes apply to all material types of the reference.
+
+## Design rules
+- Create a reference for each group of material types with the same accounting.
+- Add a new class to the reference before creating materials with it.
+- Do not change the reference of a material type with stock without a plan.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Class not accepted | Not in the reference |
+| New class has no accounts | OBYC not extended |

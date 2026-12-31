@@ -1,0 +1,40 @@
+---
+title: Suppressed Fields
+description: Hidden fields
+---
+
+# Suppressed Fields
+
+## Definition
+A **suppressed** field is hidden from the entry screen. The user cannot see or fill it.
+
+## Typical use
+| Field | Account class | Reason |
+|---|---|---|
+| Cost center | Balance sheet accounts | Not allowed for these accounts |
+| Value date | Expense accounts | Needed only on bank accounts |
+| Payment terms | G/L lines | Applies only to subledger lines |
+| Tax code | Bank accounts | No tax on bank postings |
+| Asset fields | Non-asset accounts | Irrelevant |
+| Quantity | Financial accounts | Irrelevant |
+
+## Priority
+**Suppress has the highest priority.** If any source suppresses a field, it is hidden even when another source marks it required. This produces the classic situation where posting fails because a required field cannot be filled.
+
+## Setting it
+| Level | How |
+|---|---|
+| Account | Field status group (OBC4) |
+| Posting key | OB41 |
+| Master data | Account group (OBD4 for G/L, customer and vendor groups for BP) |
+| Screen | Transaction or screen variants |
+
+## Risks
+- Hiding fields can block postings when another source requires the value.
+- Hidden fields cannot be corrected by the user; fill them through default, substitution or derivation.
+- Suppressing a field the business needs for reporting leads to missing dimensions.
+
+## Good practices
+- Suppress only fields that have no purpose for the account class.
+- After changing a group, test with typical documents and with batch input or interface postings, which can still set the value programmatically.
+- Document the logic so that support teams can explain why a field is missing.

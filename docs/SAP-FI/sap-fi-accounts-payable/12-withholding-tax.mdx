@@ -1,0 +1,54 @@
+---
+title: Withholding Tax
+description: Applicable tax deductions
+---
+
+# Withholding Tax
+
+## Concept
+Withholding tax (WHT) is tax that the payer deducts from a supplier payment and pays directly to the tax authority. Examples include TDS in India and similar deductions in other countries.
+
+## Extended withholding tax
+SAP uses **extended withholding tax**, which allows several WHT types per invoice and flexible rules.
+
+## Master data
+In the BP company code data, tab Withholding Tax:
+| Field | Purpose |
+|---|---|
+| WHT country | Applicable country |
+| WHT type | Type of tax (for example by section) |
+| Subject to WHT | Switch on for the type |
+| WHT code | Rate and rules |
+| Exemption number and period | Reduced or zero rate |
+| Recipient type | Legal form of the supplier |
+
+## Invoice-time WHT
+Tax is calculated when the invoice is posted.
+
+Invoice 100,000, WHT rate 2 percent:
+
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Expense | 100,000 | |
+| 2 | Vendor | | 98,000 |
+| 3 | WHT payable | | 2,000 |
+
+## Payment-time WHT
+Tax is calculated when the payment is posted, so the vendor balance stays at the gross amount until payment.
+
+## Settlement
+The WHT payable account is cleared when the tax is paid to the authority, normally through a separate payment to the tax vendor.
+
+## Reports and certificates
+| Output | Use |
+|---|---|
+| WHT reports | Deduction by vendor and section |
+| Certificates | Given to the supplier as proof |
+| Returns | Basis for the periodic tax return |
+
+## Controls
+- Check the supplier's WHT data before posting.
+- Reconcile the WHT payable account to returns.
+- Control exemption certificates and expiry dates.
+
+The Withholding Tax section of the course covers configuration in depth.

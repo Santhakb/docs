@@ -1,0 +1,67 @@
+---
+title: Bank Account Management
+description: Central bank account administration
+---
+
+# Bank Account Management
+
+## Purpose
+**Bank Account Management (BAM)** keeps bank account master data in one central place, with workflows for opening, changing and closing accounts and control of signatories.
+
+## Tools
+| Tool | Use |
+|---|---|
+| Manage Bank Accounts (Fiori) | Create and maintain accounts |
+| Workflow | Approval of requests |
+| House bank link | Account is linked to the house bank and G/L account |
+
+Check the apps available in your release.
+
+## Account life cycle
+```mermaid
+stateDiagram-v2
+    [*] --> Requested
+    Requested --> InApproval
+    InApproval --> Open: Approved
+    InApproval --> Rejected: Not approved
+    Open --> Changed: Change request
+    Changed --> Open: Approved
+    Open --> ClosureRequested
+    ClosureRequested --> Closed: Approved
+    Rejected --> [*]
+    Closed --> [*]
+```
+
+## Data kept
+| Data | Examples |
+|---|---|
+| Account identification | Bank, number, IBAN, currency |
+| Ownership | Company code and legal entity |
+| Type and purpose | Current, collection, payroll |
+| Signatories | Names and limits |
+| Connectivity | Channel and format |
+| G/L assignment | Bank main and clearing accounts |
+| Documents | Opening letters and mandates |
+
+## Benefits
+| Benefit | Description |
+|---|---|
+| Control | Complete list of accounts and owners |
+| Audit | History of changes |
+| Security | Controlled signatory changes |
+| Efficiency | Less manual data maintenance |
+
+## Link to payment processes
+Payments use only accounts that are **open** and assigned to the paying entity. Closing an account stops routing to it.
+
+## Controls
+- Approval by two people for opening and closing accounts.
+- Periodic confirmation of the list of accounts with the banks.
+- Review of dormant accounts.
+- Remove signatories promptly when staff leave.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not selectable in routing | Not open or no G/L assignment |
+| Different data in BAM and house bank | Not synchronized |

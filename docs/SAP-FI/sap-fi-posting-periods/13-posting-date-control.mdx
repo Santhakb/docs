@@ -1,0 +1,56 @@
+---
+title: Posting Date Control
+description: How posting date determines the financial period
+---
+
+# Posting Date Control
+
+## The logic
+The posting date decides the fiscal year and period through a fixed chain of checks.
+
+| Step | What happens |
+|---|---|
+| 1 | The user (or interface) supplies a posting date |
+| 2 | The system reads the company code's fiscal year variant |
+| 3 | It converts the date to fiscal year and period using month, day and year shift |
+| 4 | It reads the posting period variant of the company code |
+| 5 | It checks the intervals for each account type in the document |
+| 6 | It checks the authorization group if the period is only open in interval 2 |
+| 7 | The document is posted or rejected |
+
+## Examples
+For a company with an April to March fiscal year named by start year:
+
+| Posting date | Fiscal year | Period |
+|---|---|---|
+| 10 April 2026 | 2026 | 1 |
+| 31 December 2026 | 2026 | 9 |
+| 15 February 2027 | 2026 | 11 |
+| 31 March 2027 | 2026 | 12 |
+
+Special period 13 uses a posting date of 31 March 2027 and the period entered in the header.
+
+## Other dates in the document
+| Date | Role |
+|---|---|
+| Posting date | Period determination |
+| Document date | Payment terms baseline and tax reporting |
+| Entry date | Audit only, system generated |
+| Translation date | Exchange rate date; defaults to posting date in standard setup |
+
+## Posting date in other processes
+| Process | Date used |
+|---|---|
+| MM goods movements | Posting date of the movement and the MM period |
+| Billing | Billing date or posting date according to configuration |
+| Clearing | Clearing posting date and the clearing date |
+| Reversal | Posting date chosen at reversal |
+| Interfaces and jobs | Date set by the program, often the system date |
+
+## Ledger-specific effects
+If the leading and non-leading ledgers use different fiscal year variants, the same posting date can fall into different periods per ledger. The posting must pass the checks of each ledger.
+
+## Controls
+- Reject or warn on posting dates far from the document date using validation.
+- Configure interfaces to use a date inside an open period.
+- Review documents with posting dates in prior periods after closing.

@@ -1,0 +1,66 @@
+---
+title: Cost Center Accounting
+description: Cost tracking and reporting
+---
+
+# Cost Center Accounting
+
+## Purpose
+Cost center accounting records costs where they arise, compares them with plan, and supports cost control and allocation.
+
+## Cycle
+```mermaid
+flowchart LR
+    A["Plan costs and activities"] --> B["Actual postings"]
+    B --> C["Period-end allocations"]
+    C --> D["Plan versus actual reports"]
+    D --> E["Variance analysis and action"]
+    E --> A
+```
+
+## Planning
+| Activity | T-code |
+|---|---|
+| Plan costs | KP06 |
+| Plan activity | KP26 |
+| Plan versions | Versions in the controlling area |
+
+Planning gives targets per cost center, cost element and period.
+
+## Actual postings
+| Source | Example |
+|---|---|
+| FI | Vendor invoices, G/L postings |
+| MM | Goods issues to cost center |
+| HR | Payroll |
+| Assets | Depreciation |
+| CO | Allocations and repostings |
+
+## Reports
+| Report | Use |
+|---|---|
+| Cost centers: actual and plan (S_ALR_87013611) | Plan versus actual |
+| KSB1 | Line items |
+| Fiori cost center reports | Interactive analysis |
+| Cost center hierarchy reports | Totals by group |
+
+## Variance analysis
+| Step | Description |
+|---|---|
+| 1 | Compare actual with plan by cost element |
+| 2 | Identify large variances |
+| 3 | Drill down to line items |
+| 4 | Explain cause: price, volume, timing |
+| 5 | Agree action with the cost center manager |
+
+## Example
+| Cost element | Plan | Actual | Variance |
+|---|---|---|---|
+| Salaries | 400,000 | 410,000 | 10,000 |
+| Travel | 45,000 | 50,000 | 5,000 |
+| Maintenance | 30,000 | 22,000 | -8,000 |
+
+## Controls
+- Plan and actual use the same version and period.
+- Responsible managers review monthly.
+- Lock periods after reporting.

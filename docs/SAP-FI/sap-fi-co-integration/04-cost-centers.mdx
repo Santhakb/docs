@@ -1,0 +1,62 @@
+---
+title: Cost Centers
+description: Responsibility areas for costs
+---
+
+# Cost Centers
+
+## Definition
+A **cost center** is an organizational unit where costs arise and for which a manager is responsible, for example a department, a plant area or a service function.
+
+## Transactions and apps
+| Activity | T-code | Fiori |
+|---|---|---|
+| Create, change, display | KS01, KS02, KS03 | Manage Cost Centers |
+| Cost center groups | KSH1 | Cost center hierarchy apps |
+| Line items | KSB1 | Cost center reports |
+| Planning | KP06 | Planning apps |
+
+## Master data
+| Field | Meaning |
+|---|---|
+| Cost center and validity | Key and valid-from and valid-to dates |
+| Company code and controlling area | Organizational assignment |
+| Hierarchy node | Place in the standard hierarchy |
+| Cost center category | Type, for example production, administration |
+| Person responsible | Manager of the cost center |
+| Profit center | Derived for postings |
+| Lock indicators | Block actual or plan postings |
+
+## How costs flow
+```mermaid
+flowchart TD
+    A["Vendor invoice"] --> B["Expense with cost center 1100"]
+    C["Payroll"] --> B
+    D["Goods issue 201"] --> B
+    B --> E["Cost center report"]
+    B --> F["Allocation to other cost centers"]
+```
+
+## Example
+Cost center 1100 Sales department, March:
+| Cost element | Amount |
+|---|---|
+| Salaries | 400,000 |
+| Travel | 50,000 |
+| Rent allocation | 30,000 |
+| Total | 480,000 |
+
+## Hierarchy
+Cost centers are grouped in the **standard hierarchy** and in alternative groups for reporting, for example by region or function.
+
+## Controls
+- Cost center master data under change control.
+- Block cost centers that are no longer used, instead of deleting.
+- Review the responsible person yearly.
+- Align the cost center structure with profit centers.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Posting rejected | Cost center locked or not valid on the posting date |
+| Wrong profit center derived | Cost center master data |

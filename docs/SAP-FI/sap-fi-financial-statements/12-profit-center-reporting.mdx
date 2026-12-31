@@ -1,0 +1,51 @@
+---
+title: Profit Center Reporting
+description: Profitability by business unit
+---
+
+# Profit Center Reporting
+
+## Purpose
+Profit center reporting measures the results of internal business units, such as product lines, plants or regions. It supports responsibility accounting.
+
+## Data basis
+In S/4HANA the profit center is a field on each line of the Universal Journal. Reports read it directly, together with account, cost center, segment and period.
+
+## Report content
+| Report area | Content |
+|---|---|
+| Profit and loss | Revenue, cost of sales, operating costs by profit center |
+| Balance sheet | Possible with document splitting |
+| Margin | Revenue minus costs, with ratios |
+| Cost allocations | Overheads allocated through CO cycles |
+| Drill-down | From profit center to account, cost center and document |
+
+## Profit center hierarchy
+Profit centers are grouped in a **standard hierarchy** (for example by business unit and region). Reports can be run for a profit center, a group or the whole hierarchy.
+
+## Tools
+| Tool | Use |
+|---|---|
+| Trial Balance and Display Line Items in General Ledger | Profit center filter and layout |
+| Financial statement apps | By profit center |
+| Profit center reports in Fiori | Interactive analysis, where available |
+| Hierarchy maintenance | Profit center groups |
+
+## Example
+| Profit center | Revenue | Direct costs | Allocated overhead | Result |
+|---|---|---|---|---|
+| Retail | 6,000,000 | 4,000,000 | 500,000 | 1,500,000 |
+| Online | 4,000,000 | 2,500,000 | 300,000 | 1,200,000 |
+
+## Quality checks
+| Check | Why |
+|---|---|
+| Postings on the dummy profit center | Missing assignment |
+| Profit center with no segment | Segment reporting gaps |
+| Changed master data | Comparability of periods |
+| Balance sheet by profit center | Needs document splitting |
+
+## Controls
+- Define clear responsibility for each profit center.
+- Reconcile profit center totals to the company code statements.
+- Review allocation rules with controlling.

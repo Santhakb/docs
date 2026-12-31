@@ -1,0 +1,65 @@
+---
+title: Dunning Charges
+description: Fees for overdue payments
+---
+
+# Dunning Charges
+
+## Concept
+**Dunning charges** are fees that the company adds to dunning notices for overdue payments. They are defined for each dunning level and currency in the dunning procedure.
+
+## Types
+| Type | Description |
+|---|---|
+| Fixed charge | A fixed amount per notice |
+| Percentage charge | Percentage of the dunned amount, with minimum and maximum |
+| Interest | Interest on overdue amounts, from the interest indicator |
+
+## Sample setup
+| Level | Charge |
+|---|---|
+| 1 | None |
+| 2 | Fixed 100 |
+| 3 | Fixed 250 |
+
+## Where they appear
+```mermaid
+flowchart LR
+    A["Dunning run"] --> B["Level reached"]
+    B --> C["Charge for level and currency"]
+    C --> D["Printed on dunning notice"]
+    D --> E{"Post charges?"}
+    E -->|Yes| F["Charge posted to customer by posting step"]
+    E -->|No| G["Customer pays as per letter, post on receipt"]
+```
+
+## Posting
+Charges and interest are printed on the notice. Whether they are **posted** as documents depends on the company's process and the settings. Many companies post them with a separate program or when the customer pays.
+
+## Legal and policy rules
+| Point | Check |
+|---|---|
+| Legal limits on fees | Local law may limit fees |
+| Contract terms | Fees must be agreed in the contract or by law |
+| Tax treatment | Fees can be taxable or outside the tax scope |
+| Customer groups | Consumers and businesses may be treated differently |
+
+Confirm each point with legal and tax advisers.
+
+## Example notice amounts
+| Item | Amount |
+|---|---|
+| Overdue invoices | 10,000 |
+| Level 2 charge | 100 |
+| Total demanded | 10,100 |
+
+## Controls
+- Approval of the fee schedule by finance and legal.
+- Waive charges only with authorization.
+- Report on charges billed and collected.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No charges on the notice | No amount defined for the level and currency |
+| Charges not in accounts | Posting step not run |

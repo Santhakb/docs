@@ -1,0 +1,67 @@
+---
+title: WHT Exemptions
+description: Exemption certificates and limits
+---
+
+# WHT Exemptions
+
+## Concept
+A supplier may be exempt from WHT or may qualify for a lower rate, for example with a **lower deduction certificate** issued by the tax authority. The system uses the certificate data in the supplier master.
+
+## Decision flow
+```mermaid
+flowchart TD
+    A["Invoice or payment posted"] --> B{"Certificate on file?"}
+    B -->|No| C["Standard rate of WHT code"]
+    B -->|Yes| D{"Certificate valid on date?"}
+    D -->|No| C
+    D -->|Yes| E{"Certificate limit available?"}
+    E -->|No| C
+    E -->|Yes| F["Use certificate rate or zero"]
+```
+
+## Data in the supplier master
+| Field | Meaning |
+|---|---|
+| Exemption certificate number | Reference of the document |
+| Exemption rate | Reduced rate, or zero |
+| Exemption reason | Why the exemption applies |
+| Valid from and to | Period of the certificate |
+| Limit amount | Maximum base covered, where the certificate states one |
+
+## Process
+1. Receive the certificate from the supplier and check it against the authority's records.
+2. Enter the number, rate, reason and dates in the WHT tab.
+3. Track the amount used against the limit.
+4. Remove or replace the certificate when it expires.
+
+## Example
+| Item | Value |
+|---|---|
+| Standard rate | 2 percent |
+| Certificate rate | 0.5 percent |
+| Certificate period | 1 April to 31 March |
+| Certificate limit | 5,000,000 |
+| Payments in the period | 3,200,000 |
+
+Payments up to the limit use the reduced rate; payments above the limit use the standard rate.
+
+## Types of exemption
+| Type | Examples |
+|---|---|
+| Lower or nil rate by certificate | Supplier certificate from the authority |
+| Statutory exemption | Payments exempt by law to certain recipients |
+| Threshold exemption | Below minimum amounts, see WHT Thresholds |
+| Treaty rates | Reduced rate for foreign suppliers under tax treaties |
+
+## Controls
+- Verify the authenticity of each certificate.
+- Alert the team before expiry.
+- Report on payments made under certificates and the usage of limits.
+- Keep a copy of every certificate for audit.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Reduced rate still used after expiry | Dates not maintained |
+| Standard rate used by mistake | Certificate data missing or wrong code |

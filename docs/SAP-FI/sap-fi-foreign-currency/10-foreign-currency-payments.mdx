@@ -1,0 +1,60 @@
+---
+title: Foreign Currency Payments
+description: Settling foreign currency invoices
+---
+
+# Foreign Currency Payments
+
+## Principle
+A payment settles open items in their own currency. The payment is translated at the rate of its date, and the difference between invoice and payment rates is posted as a **realized exchange difference**.
+
+## Payment routes
+| Route | Tool |
+|---|---|
+| Payment run | F110 with foreign currency payment methods |
+| Manual payment | F-53 for vendors, F-28 for customers |
+| Bank statement | Electronic bank statement clears items in the statement currency |
+
+## Bank accounts
+| Case | Treatment |
+|---|---|
+| Local currency bank pays foreign invoice | Bank is debited or credited in local currency, the invoice amount is converted |
+| Foreign currency bank account | Payment in the same currency, no conversion difference at payment |
+
+## Example: vendor payment
+Invoice USD 1,000 at 83.00 (INR 83,000). Payment on a day with rate 83.60 (INR 83,600).
+| Account | Debit INR | Credit INR |
+|---|---|---|
+| Vendor | 83,000 | |
+| Exchange loss | 600 | |
+| Bank | | 83,600 |
+
+## Flow
+```mermaid
+flowchart TD
+    A["Open item USD 1,000 at 83.00 equals INR 83,000"] --> B["Payment day rate 83.60"]
+    B --> C["Bank pays INR 83,600"]
+    C --> D{"Compare 83,600 with 83,000"}
+    D -->|"Payment higher"| E["Realized loss for payable"]
+    D -->|"Payment lower"| F["Realized gain for payable"]
+```
+
+## Customer receipts
+For a customer invoice of USD 1,000 at 83.00 and a receipt at 83.60, the company receives INR 83,600 and posts a **gain** of 600.
+
+## Partial payments
+The difference is calculated for the paid portion of the item.
+
+## Cash discount
+The discount is calculated in the document currency and then translated.
+
+## Controls
+- Use the same rate source for bank and payment postings.
+- Check large payments for the exchange rate used.
+- Reconcile the exchange difference accounts monthly.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Unexpected difference | Payment rate differs from invoice rate, as designed |
+| Payment amount mismatch with bank | Bank used another rate |

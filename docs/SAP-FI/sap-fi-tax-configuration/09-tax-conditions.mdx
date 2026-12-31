@@ -1,0 +1,54 @@
+---
+title: Tax Conditions
+description: Tax calculation conditions
+---
+
+# Tax Conditions
+
+## Concept
+A **tax condition** is a component of the tax calculation. A condition type has a calculation rule, for example a percentage of a base. Condition types are the building blocks of the tax procedure.
+
+## Typical condition types
+| Condition | Use |
+|---|---|
+| Base amount | The base on which tax is calculated |
+| Output tax | Tax on sales |
+| Input tax | Tax on purchases |
+| Non-deductible input tax | Portion not recoverable |
+| Jurisdiction conditions | State, county and city tax |
+| Reverse charge conditions | Input and output components for recipient accounted tax |
+
+Names of condition types differ by country and procedure.
+
+## Condition records
+A condition record stores the rate for a combination of keys, for example country and tax code. In FI they are maintained in FTXP together with the tax code. In SD pricing, condition records for tax are maintained with the pricing conditions.
+
+## Elements of a condition type
+| Element | Description |
+|---|---|
+| Calculation type | Percentage, fixed amount or quantity |
+| Condition class | Tax |
+| Access sequence | Order of condition tables to search (sales) |
+| Process key | Account determination key |
+| Statistical flag | Shown but not posted, where needed |
+
+## Example procedure with conditions
+| Step | Condition | Description |
+|---|---|---|
+| 100 | Base | Base amount |
+| 110 | Output tax | 18 percent of step 100 |
+| 120 | Input tax | 18 percent of step 100 |
+
+## Conditions in sales
+Pricing procedures in SD include a tax condition. The system finds the rate by country, customer tax classification and material tax classification, using the access sequence.
+
+## Maintenance rules
+- Add conditions only through controlled changes.
+- Keep the link between condition type and process key complete.
+- Test all combinations of tax code and scenario.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Rate not found | Missing condition record |
+| Tax not posted | Condition is statistical |

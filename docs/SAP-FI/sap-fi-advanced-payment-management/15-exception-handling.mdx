@@ -1,0 +1,58 @@
+---
+title: Exception Handling
+description: Handle rejected payments
+---
+
+# Exception Handling
+
+## Types of exceptions
+| Exception | Example |
+|---|---|
+| Technical rejection | File format error, invalid schema |
+| Business rejection | Invalid beneficiary account, closed account |
+| Compliance hold | Sanctions screening hit |
+| Funds | Insufficient balance on the paying account |
+| Timeout | No acknowledgement from the bank |
+| Return | Payment returned after execution |
+
+## Handling process
+```mermaid
+flowchart TD
+    A["Rejection or return received"] --> B["Status updated and alert raised"]
+    B --> C{"Cause"}
+    C -->|"Format or technical"| D["Fix mapping or file, resend"]
+    C -->|"Beneficiary data"| E["Correct supplier bank data with verification"]
+    C -->|"Funds"| F["Fund account or reroute to another bank"]
+    C -->|"Compliance"| G["Compliance review"]
+    D --> H["Resubmit payment"]
+    E --> H
+    F --> H
+    G --> I{"Cleared?"}
+    I -->|Yes| H
+    I -->|No| J["Cancel and reverse"]
+    J --> K["Reopen invoice"]
+```
+
+## Accounting
+| Case | Action |
+|---|---|
+| Rejected before execution | Reset or reverse the payment document, reopen the invoice |
+| Returned after booking | Post the return from the statement and reopen the invoice |
+| Resubmission | New payment or corrected payment with a new identification |
+
+## Cancellation
+To stop a payment already sent, send a **cancellation request** (camt.056) where the bank supports it. The bank may refuse if the payment has been executed.
+
+## Documentation
+For every exception, record the cause, the action, the person and the date.
+
+## Controls
+- Rejected payments are reviewed the same day.
+- Supplier master data changes after a rejection need verification.
+- Repeated rejections trigger root cause analysis.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Invoice remains cleared after rejection | Payment document not reversed |
+| Duplicate payment after resubmission | Original payment still processed |

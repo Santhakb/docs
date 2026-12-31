@@ -1,0 +1,58 @@
+---
+title: Universal Journal
+description: Integration through ACDOCA
+---
+
+# Universal Journal
+
+## Integration point
+The **Universal Journal** stores financial and controlling line items in one table, **ACDOCA**. This is the technical basis of FI-CO integration in S/4HANA.
+
+## What a line item contains
+```mermaid
+flowchart LR
+    A["ACDOCA line"] --> B["G/L account"]
+    A --> C["Cost center"]
+    A --> D["Order or WBS"]
+    A --> E["Profit center and segment"]
+    A --> F["Profitability segment"]
+    A --> G["Ledger and currencies"]
+```
+
+| Field | Meaning |
+|---|---|
+| RACCT | G/L account or cost element |
+| RCNTR | Cost center |
+| AUFNR | Order |
+| PS_POSID | WBS element |
+| PRCTR | Profit center |
+| SEGMENT | Segment |
+| PAOBJNR | Profitability segment |
+| RLDNR | Ledger |
+| HSL, KSL, WSL | Amounts in company code, group and transaction currency |
+
+## Consequences
+| Aspect | Effect |
+|---|---|
+| Single source | FI and CO reports use the same lines |
+| No reconciliation ledger | No separate FI-CO reconciliation program is needed |
+| Real time | Allocations and settlements appear at once |
+| Flexible dimensions | Any field can be used for reports |
+
+## Document types
+| Origin | Document |
+|---|---|
+| FI posting with cost center | One accounting document, CO assignment included |
+| CO allocation | CO document, stored in the journal |
+| Settlement | CO document that posts to FI accounts |
+
+## Reporting
+Use Fiori and analytical queries on the journal for cost center, order, profit center and margin reports.
+
+## Controls
+- Use journal-based reports for reconciliation.
+- Reconcile CO line items with G/L line items by cost center.
+- Document custom fields added to the journal.
+
+## Related files
+See the Universal Journal topic in the G/L and Fundamentals sections for the data model.

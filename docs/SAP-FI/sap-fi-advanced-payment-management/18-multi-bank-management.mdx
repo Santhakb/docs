@@ -1,0 +1,68 @@
+---
+title: Multi-Bank Management
+description: Manage several banking relationships
+---
+
+# Multi-Bank Management
+
+## Why several banks
+| Reason | Example |
+|---|---|
+| Local presence | Domestic banks for local payments |
+| Risk spreading | Not relying on one bank |
+| Credit lines | Different lenders |
+| Services | Specialized cash or trade services |
+| Regulation | Some payments must go through local banks |
+
+## Landscape
+```mermaid
+flowchart TD
+    A["Central payment hub"] --> B["Routing rules"]
+    B --> C["Bank 1: domestic INR"]
+    B --> D["Bank 2: USD and cross-border"]
+    B --> E["Bank 3: EUR"]
+    B --> F["Bank 4: backup"]
+    C --> G["One format and status model"]
+    D --> G
+    E --> G
+    F --> G
+    G --> H["Common reconciliation and reporting"]
+```
+
+## Standardization
+| Area | Approach |
+|---|---|
+| Formats | Standard ISO 20022 messages with bank-specific variants |
+| Connectivity | One channel such as multi-bank connectivity, or limited set of channels |
+| Account structure | Naming rules for bank accounts and G/L accounts |
+| Status handling | Same status model for all banks |
+| Reporting | Statements in a standard format |
+
+## Management tasks
+| Task | Description |
+|---|---|
+| Account list | Bank account management for all banks |
+| Fee analysis | Compare charges and conditions |
+| Performance | Execution times and error rates by bank |
+| Limits and funding | Available funds by bank |
+| Contracts and signatories | Up-to-date mandates |
+| Onboarding | Process to add a new bank |
+
+## Onboarding steps
+1. Agree services, formats and channel with the bank.
+2. Create the bank account in bank account management.
+3. Set up the house bank, G/L accounts and clearing accounts.
+4. Configure connectivity and formats, and test.
+5. Add routing rules and approval limits.
+6. Start with a pilot payment.
+
+## Controls
+- Regular review of banks, accounts and counterparty risk.
+- Same security standards for all banks.
+- Contingency plan if one bank or channel fails.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Different results across banks | Different format versions |
+| Reconciliation gaps | Banks use different references |

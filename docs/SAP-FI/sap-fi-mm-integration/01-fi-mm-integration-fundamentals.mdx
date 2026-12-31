@@ -1,0 +1,58 @@
+---
+title: FI-MM Integration Fundamentals
+description: Relationship between FI and MM
+---
+
+# FI-MM Integration Fundamentals
+
+## Idea
+Materials Management (MM) handles purchasing, goods movements and invoice verification. Every MM event that changes **stock value** or creates a **liability** also creates an **accounting document** in FI. The link is **automatic account determination**: the system selects the G/L accounts from configuration and master data, so users do not enter accounts.
+
+## What connects the two modules
+| Link | Role |
+|---|---|
+| Material master (accounting view) | Valuation class, price control, prices |
+| Plant (valuation area) | Assigned to a company code and chart of accounts |
+| Movement type | Classifies each goods movement and its accounting effect |
+| Transaction keys | Keys such as BSX and WRX that find the accounts |
+| Account determination (OBYC) | Table that maps keys and classes to G/L accounts |
+| Vendor and tax data | Used in invoice verification |
+
+## Overall flow
+```mermaid
+flowchart LR
+    A["Purchase order"] --> B["Goods receipt"]
+    B --> C["Material document and accounting document"]
+    C --> D["Stock and GR/IR accounts"]
+    B --> E["Invoice verification"]
+    E --> F["Vendor, GR/IR and tax accounts"]
+    F --> G["Payment"]
+    G --> H["Bank and vendor cleared"]
+```
+
+## Documents created
+| MM event | MM document | FI document |
+|---|---|---|
+| Goods receipt | Material document | Accounting document, type WE |
+| Goods issue | Material document | Accounting document, type WA |
+| Invoice receipt | Logistics invoice document | Accounting document, type RE |
+| Price change | Price change document | Accounting document |
+
+Each accounting document shows the material document number as its reference, and the document flow links them.
+
+## S/4HANA notes
+- Material documents are stored in a new structure (MATDOC), with accounting data in the Universal Journal.
+- The **Material Ledger** is active for material valuation and supports parallel currencies.
+- Inventory and GR/IR postings are available in all ledgers.
+
+## Main topics of this section
+| Topic | Files |
+|---|---|
+| Process and postings | Procurement Process, Goods Receipt, Invoice Receipt |
+| Clearing and differences | GR/IR Clearing, Price Differences |
+| Account determination | Valuation Classes, Transaction Keys, Movement Types |
+| Special procurement | Subcontracting, Consignment, Service Procurement |
+| Control | Invoice Verification, GR/IR Reconciliation, Troubleshooting |
+
+## Key rule
+MM and FI must have **open periods** at the same time, and the plant must be correctly assigned to a company code, or postings fail.

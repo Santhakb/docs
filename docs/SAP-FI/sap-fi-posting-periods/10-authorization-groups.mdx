@@ -1,0 +1,47 @@
+---
+title: Authorization Groups
+description: Restrict access to posting periods
+---
+
+# Authorization Groups
+
+## Concept
+An **authorization group** is a key entered with the second interval in OB52. Only users whose role includes the matching group may post into that interval.
+
+## Technical setup
+| Element | Detail |
+|---|---|
+| OB52 | Enter the authorization group with interval 2 for the account types |
+| Authorization object | F_BKPF_BUP |
+| Object fields | Company code (BUKRS), authorization group (BRGRU), activity (ACTVT) |
+| Activity | 01 to create or post into the interval |
+| Role | Maintained in PFCG and assigned to users |
+
+## Design examples
+| Group | Purpose | Users |
+|---|---|---|
+| CLS | Month-end close postings in the previous period | Closing accountants |
+| ADT | Audit adjustments in special periods | Controller and chief accountant |
+| SUB | Subledger corrections | AP and AR leads |
+
+## Steps
+1. Decide the groups and the periods they cover.
+2. Enter the group and period range in interval 2 of OB52.
+3. Add F_BKPF_BUP to the roles with the group and company code.
+4. Assign roles through the normal request process.
+5. Test with an authorized and a non-authorized user.
+
+## Monitoring
+- Review user lists for each group every quarter.
+- Search for documents posted into closed periods by users in the group (use entry date versus posting date).
+- Remove temporary access after the close.
+
+## Troubleshooting
+| Symptom | Check |
+|---|---|
+| User still cannot post | SU53 after the failure to see the missing authorization |
+| Everyone can post | Interval 1 includes the period, or the group is blank in interval 2 |
+| Wrong company code | Role has the object for a different company code |
+
+## Related authorization objects
+F_BKPF_BUK (company code), F_BKPF_BLA (document type), F_BKPF_KOA (account type), F_SKA1_BUK (G/L master by company code).

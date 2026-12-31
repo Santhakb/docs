@@ -1,0 +1,63 @@
+---
+title: Invoice Receipt
+description: Accounting impact of supplier invoice
+---
+
+# Invoice Receipt
+
+## Transaction
+**MIRO** posts a supplier invoice with reference to a purchase order or goods receipt. It clears the **GR/IR account** and creates the vendor liability.
+
+## Accounting entry
+Invoice for the goods received (10 units at 100) plus 18 percent tax:
+| Account | Debit | Credit |
+|---|---|---|
+| GR/IR clearing | 1,000 | |
+| Input tax | 180 | |
+| Vendor | | 1,180 |
+
+## With a price difference
+Invoice price 108 instead of PO price 100, 10 units:
+| Account | Debit | Credit |
+|---|---|---|
+| GR/IR clearing | 1,000 | |
+| Price difference | 80 | |
+| Input tax | 194.40 | |
+| Vendor | | 1,274.40 |
+
+For moving average materials, the difference can instead go to the stock account when enough stock remains.
+
+## Sequence
+```mermaid
+sequenceDiagram
+    participant A as AP clerk
+    participant M as MIRO
+    participant G as GR/IR account
+    participant V as Vendor account
+    A->>M: Enter invoice with PO reference
+    M->>M: Match order, receipt and invoice
+    M->>G: Debit GR/IR for received value
+    M->>V: Credit vendor for invoice value
+    M-->>A: Accounting document
+```
+
+## What is checked
+| Check | Result if outside tolerance |
+|---|---|
+| Quantity versus goods received | Invoice blocked or error |
+| Price versus order price | Variance posted or invoice blocked |
+| Tax code | Taken from the order, can be changed |
+| Duplicate invoice | Warning or error |
+
+## Special cases
+| Case | Handling |
+|---|---|
+| Invoice before goods receipt | Debit balance on GR/IR until receipt |
+| Delivery costs | Planned or unplanned delivery costs |
+| Foreign currency | Exchange rate differences with GR value |
+| Credit memo | Same transaction with credit memo option |
+
+## Controls
+- Separation of duties between receipt and invoice posting.
+- Blocked invoices released only after review.
+- Reconcile GR/IR and vendor accounts monthly.

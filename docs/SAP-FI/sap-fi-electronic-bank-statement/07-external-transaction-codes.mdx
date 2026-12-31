@@ -1,0 +1,64 @@
+---
+title: External Transaction Codes
+description: Interpret bank transaction codes
+---
+
+# External Transaction Codes
+
+## Concept
+Banks classify each statement line with a **transaction code**. SAP calls it the **external transaction code**. You map each code and its **sign** (credit or debit) to a **posting rule**.
+
+## Code sources
+| Format | Where the code is |
+|---|---|
+| MT940 | Transaction type identification code in the statement line (tag 61), and bank specific codes in tag 86 |
+| CAMT.053 | Bank transaction code in the entry (domain, family and subfamily) |
+| BAI2 | Type code in the transaction detail record |
+
+## Examples
+| Code (example) | Meaning | Sign | Posting rule idea |
+|---|---|---|---|
+| Transfer code | Incoming transfer | Credit | Customer receipt |
+| Transfer code | Outgoing transfer | Debit | Vendor payment |
+| Charges code | Bank fees | Debit | Bank charges |
+| Interest code | Interest credited | Credit | Interest income |
+| Cheque code | Cheque paid | Debit | Cheque clearing |
+| Miscellaneous | Unknown | Both | Suspense or manual |
+
+Use the real codes from your bank's specification.
+
+## Mapping
+```mermaid
+flowchart TD
+    A["Statement line with code and sign"] --> B{"Code in mapping table?"}
+    B -->|Yes| C["Posting rule found"]
+    C --> D["Interpretation algorithm"]
+    D --> E["Postings"]
+    B -->|No| F["Item not posted, goes to post-processing"]
+```
+
+## Plus and minus sign
+The same code can occur on both sides (for example transfers). The mapping therefore has a **plus or minus** indicator: credit (+) and debit (-) are mapped separately.
+
+## Maintaining the list
+| Step | Description |
+|---|---|
+| 1 | Obtain the bank's code list |
+| 2 | Decide the posting rule for each code |
+| 3 | Maintain the table for the transaction type |
+| 4 | Test with sample lines |
+| 5 | Review after bank format changes |
+
+## Default and unknown codes
+Define a rule for **unknown** codes that posts to a suspense account or leaves the line for manual processing, so that nothing is lost.
+
+## Controls
+- Review unknown codes every month.
+- Keep the code list under version control.
+- Reconcile counts of lines by code with the bank summary.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Line not posted | Code not mapped |
+| Wrong posting | Rule assigned to a different meaning |

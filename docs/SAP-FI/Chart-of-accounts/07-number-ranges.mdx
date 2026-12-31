@@ -1,0 +1,37 @@
+---
+title: Number Ranges
+description: Account numbering controls
+---
+
+# Number Ranges
+
+## Concept
+Each G/L account number is taken from a **number range interval** that is assigned to its account group. G/L account numbers are **external** (the user enters them); they are not generated automatically in standard processing.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define number range intervals | OBAR |
+| Assign interval to account group | OBD4 |
+
+Maintain intervals per chart of accounts, for example:
+
+| Interval | From | To | Use |
+|---|---|---|---|
+| 01 | 100000 | 199999 | Assets |
+| 02 | 200000 | 299999 | Liabilities |
+| 03 | 400000 | 499999 | Revenue |
+| 04 | 600000 | 699999 | Expenses |
+
+## Rules
+- Intervals must not overlap within a chart.
+- The interval must fit the account number length defined in OB13.
+- An account group can be assigned to only one interval.
+- Account number is unique within the chart of accounts.
+
+## Document number ranges (different topic)
+Do not confuse this with **accounting document number ranges**, which are defined per company code and fiscal year with transaction **FBN1** and assigned to document types.
+
+## Common issues
+- "Account number is not within the number range of the group": the number lies outside the interval of the chosen account group.
+- A new group was created but not given an interval.

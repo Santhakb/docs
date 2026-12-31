@@ -1,0 +1,49 @@
+---
+title: Bank G/L Accounts
+description: Main and clearing accounts
+---
+
+# Bank G/L Accounts
+
+## Account set per bank account
+| Account | Purpose |
+|---|---|
+| Bank main account | Balance equals the bank statement |
+| Incoming payments clearing | Receipts not yet confirmed by the bank |
+| Outgoing payments clearing | Payments not yet confirmed by the bank |
+| Bank charges | Fees as expense |
+| Interest income and expense | Interest from the bank |
+| Transit or transfer account | Transfers between own banks |
+| Cheques issued and received | If cheque clearing is used |
+
+## Master data settings
+| Setting | Main account | Clearing account |
+|---|---|---|
+| Type | Balance sheet | Balance sheet |
+| Currency | Bank account currency | Usually local currency |
+| Open item management | Optional | On |
+| Line item display | On | On |
+| House bank and account ID | Filled | Not filled |
+| Tax category | None | None |
+| Field status | Assignment required, value date optional | Assignment required |
+| Sort key | By value date or assignment | By assignment |
+
+## Posting flow
+| Step | Entry |
+|---|---|
+| Customer receipt booked from payment | Dr Incoming clearing / Cr Customer |
+| Vendor payment from payment run | Dr Vendor / Cr Outgoing clearing |
+| Bank statement | Dr Bank main / Cr Incoming clearing, and Dr Outgoing clearing / Cr Bank main |
+
+## Naming and number ranges
+Use a dedicated range for bank accounts, with the bank, purpose and currency visible in the name, for example "HDFC INR Main", "HDFC INR Outgoing clearing".
+
+## Design guidelines
+- One main account and two clearing accounts per bank account.
+- Separate clearing accounts by currency if the volume is high.
+- Keep clearing accounts open item managed, so that unmatched items are visible.
+
+## Controls
+- Monthly review of clearing account balances and aged items.
+- No manual posting to bank accounts without approval and supporting documents.
+- Reconcile the main account to the bank statement at each close.

@@ -1,0 +1,56 @@
+---
+title: Duplicate Invoice Checks
+description: Duplicate prevention
+---
+
+# Duplicate Invoice Checks
+
+## Purpose
+Prevent paying the same supplier invoice twice, which is a common source of financial loss.
+
+## How the check works
+The system compares the new invoice with posted invoices of the same supplier. The fields compared typically include:
+| Field | Role |
+|---|---|
+| Company code | Same legal entity |
+| Vendor | Same supplier |
+| Currency | Same document currency |
+| Reference | Supplier invoice number |
+| Invoice date | Document date |
+| Amount | Gross amount |
+
+If all the compared fields match, the system warns or blocks.
+
+## Activation
+| Place | Setting |
+|---|---|
+| BP company code data | Check double invoice (payment transactions) |
+| FI configuration | Rules for the duplicate check in the FI invoice |
+| MM configuration | Duplicate invoice check in invoice verification (MIRO) |
+| Document type | Reference required |
+
+## Message behavior
+| Setting | Result |
+|---|---|
+| Warning | User can confirm and post |
+| Error | Posting is stopped |
+
+## Limitations
+- If the reference is empty, the check cannot detect a duplicate.
+- Differences in the reference format (spaces, leading zeros) can hide duplicates.
+- One-time vendors weaken the check, since each invoice may have a different master record.
+- Invoices entered under different suppliers (for example two vendor records for the same supplier) are not detected.
+
+## Additional controls
+| Control | Description |
+|---|---|
+| Duplicate vendor check | Name, tax number, bank account |
+| Reports | Search for same amount, date and vendor |
+| Payment run checks | Review of similar amounts in the proposal |
+| Workflow | Approval before posting |
+
+## Good practices
+- Make the reference mandatory.
+- Use a standard format for entering supplier invoice numbers.
+- Review duplicate warnings and keep a log of overrides.
+- Run periodic duplicate analysis on posted documents.

@@ -1,0 +1,53 @@
+---
+title: Tax Reconciliation
+description: Comparing tax accounts and returns
+---
+
+# Tax Reconciliation
+
+## Aim
+Confirm that the tax accounts in the G/L agree with the tax reports and with the amounts declared in the return.
+
+## Reconciliation steps
+1. Run the trial balance for the tax accounts at period end.
+2. Run the tax report for the same period and company code.
+3. Compare totals by tax account and by tax code.
+4. Investigate differences and post corrections.
+5. Compare the final amounts with the return.
+6. Post the settlement and the payment, and check that the clearing account is zero.
+
+## Example
+| Item | G/L account | Tax report | Return | Difference |
+|---|---|---|---|---|
+| Output tax | 1,800,000 | 1,800,000 | 1,800,000 | 0 |
+| Input tax | 1,200,000 | 1,190,000 | 1,190,000 | 10,000 |
+| Reverse charge | 0 | 0 | 0 | 0 |
+
+The input tax difference of 10,000 needs investigation, for example a manual posting or an ineligible credit.
+
+## Common causes of differences
+| Cause | Action |
+|---|---|
+| Manual postings to tax accounts | Reverse and post through a tax code |
+| Postings without a tax code | Correct the document |
+| Wrong tax code | Reclassify |
+| Timing between document date and tax point | Align the reporting date |
+| Cash discount tax corrections | Check settings |
+| Credit memos in a later period | Include in the right period |
+| Non-recoverable tax | Exclude from the claim |
+
+## Checks beyond the return
+| Check | Purpose |
+|---|---|
+| Output tax compared to revenue | Rate analytics |
+| Input tax compared to purchases | Reasonableness |
+| Reverse charge accounts | Balanced |
+| Tax clearing account | Zero after settlement |
+
+## Evidence
+Keep the reconciliation, the reports, the return and the payment proof together for each period.
+
+## Controls
+- Preparer and reviewer are different people.
+- Differences above a threshold are explained before filing.
+- Corrections of past returns follow the amendment procedure of the tax authority.

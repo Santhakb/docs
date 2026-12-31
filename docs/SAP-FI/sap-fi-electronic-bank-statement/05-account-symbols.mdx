@@ -1,0 +1,72 @@
+---
+title: Account Symbols
+description: Map posting rules to G/L accounts
+---
+
+# Account Symbols
+
+## Concept
+An **account symbol** is a placeholder (a short name) for a G/L account in a posting rule. The posting rule says "debit BANK, credit INCLR". The system replaces the symbols with real G/L accounts for each bank account.
+
+This lets one set of posting rules serve many bank accounts.
+
+## Configuration
+| Step | Common T-code |
+|---|---|
+| Create account symbols | OT83 |
+| Assign accounts to account symbols | OT84 |
+
+The IMG path is in Bank Accounting, Business Transactions, Payment Transactions, Electronic Bank Statement.
+
+## Idea
+```mermaid
+flowchart LR
+    A["Posting rule: debit BANK, credit INCLR"] --> B["Account symbol BANK"]
+    A --> C["Account symbol INCLR"]
+    B --> D["Bank account HDFC1 MAIN: G/L 113100"]
+    C --> E["Bank account HDFC1 MAIN: G/L 113190"]
+    B --> F["Bank account ICICI1 MAIN: G/L 113200"]
+    C --> G["Bank account ICICI1 MAIN: G/L 113290"]
+```
+
+## Typical symbols (examples)
+| Symbol | Use |
+|---|---|
+| BANK | Bank main account |
+| INCLR | Incoming payments clearing |
+| OUTCLR | Outgoing payments clearing |
+| CHARGES | Bank charges |
+| INTINC | Interest income |
+| INTEXP | Interest expense |
+| TRANSIT | Transfers between own banks |
+| DIFF | Payment differences |
+
+Names are project specific.
+
+## Assignment by account
+The assignment table uses:
+| Key | Meaning |
+|---|---|
+| Chart of accounts | The G/L chart |
+| House bank and account ID (account selection) | The bank account |
+| Currency | Account currency |
+| Account symbol | The placeholder |
+| G/L account | The real account |
+
+## Rules
+- Every symbol used in a posting rule must be assigned for each bank account that uses the rule.
+- Use symbols for clearing accounts, charges, interest and exchange differences.
+- Keep naming consistent for support.
+
+## Checks
+| Check | Reason |
+|---|---|
+| Symbol list matches the posting rules | Avoid missing accounts |
+| Test import for each bank account | Catches assignment gaps |
+| Review after new accounts or rules | Config changes break assignments |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not found for symbol | Assignment missing for this bank account |
+| Posting to the wrong G/L | Wrong account assigned to the symbol |

@@ -1,0 +1,60 @@
+---
+title: Dunning Levels
+description: Different reminder stages
+---
+
+# Dunning Levels
+
+## Concept
+A **dunning level** is the stage of the reminder process. The customer's level goes up when the customer stays unpaid, and is stored in the dunning history.
+
+## Typical levels
+| Level | Days in arrears | Tone | Content |
+|---|---|---|---|
+| 1 | 5 | Friendly | Reminder, may have been overlooked |
+| 2 | 15 | Firm | Second reminder, possible charges |
+| 3 | 30 | Final | Last notice, warning of further action |
+| 4 (optional) | 45 | Legal | Transfer to collection or legal step |
+
+## Escalation
+```mermaid
+stateDiagram-v2
+    [*] --> NotDunned
+    NotDunned --> Level1: 5 days in arrears
+    Level1 --> Level2: 15 days in arrears and interval passed
+    Level2 --> Level3: 30 days in arrears and interval passed
+    Level3 --> Legal: Legal dunning
+    Level1 --> NotDunned: All items paid
+    Level2 --> NotDunned: All items paid
+    Level3 --> NotDunned: All items paid
+```
+
+## How the level is determined
+The system looks at the item with the **most days in arrears** (after grace periods) and takes the highest level for which the minimum days in arrears is met. It then checks the interval and the last dunning level.
+
+## Level settings
+| Setting | Meaning |
+|---|---|
+| Days in arrears | Minimum arrears for the level |
+| Always dun | Dun again even if the level did not change |
+| Print all items | Include all open items or only overdue ones |
+| Charges | Fee for the level |
+| Form | Letter or e-mail text for the level |
+| Legal dunning | Flag for legal proceedings |
+
+## Example
+Customer with an invoice 20 days overdue and last dunned at level 1, 14 days ago: the account moves to level 2.
+
+## Reset
+When all dunned items are cleared, the level returns to zero for new items.
+
+## Controls
+- Align levels with the credit policy.
+- Review the text of each level with legal.
+- Report on customers at level 3 and above.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Customer stays at level 1 | Interval not passed, or arrears too short |
+| Level jumps too fast | Arrears settings too low |

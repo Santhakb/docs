@@ -1,0 +1,56 @@
+---
+title: G/L Account Classification
+description: Balance sheet vs P&L accounts
+---
+
+# G/L Account Classification
+
+## Main classification
+Every G/L account is either a **balance sheet account** or a **P&L account**. The classification is set at chart of accounts level.
+
+| Property | Balance sheet account | P&L account |
+|---|---|---|
+| Content | Assets, liabilities, equity | Revenue and expense |
+| Year-end | Balance carried forward | Balance transferred to retained earnings |
+| Account assignment (cost center) | Not allowed | Required for primary costs |
+| Open item management | Often used | Not used |
+
+## G/L account type in S/4HANA
+| Type | Use |
+|---|---|
+| Balance Sheet Account | Appears in the balance sheet |
+| Primary Costs or Revenue | P&L accounts that act as cost elements |
+| Secondary Costs | CO-only accounts for allocations |
+| Non-Operating Expense or Income | P&L accounts outside CO |
+| Cash Account | Identifies cash and bank accounts for reporting |
+
+## Additional classifications
+| Classification | Purpose |
+|---|---|
+| Account group | Master data control and number ranges |
+| P&L statement account type | Links P&L accounts to the retained earnings account |
+| Reconciliation account type | Customers, vendors, assets |
+| Functional area | P&L by function |
+| Document splitting category | Classifies accounts for document splitting |
+| Group account number | Mapping to a group chart |
+| Alternative account number | Country chart |
+
+## Importance
+Classification drives:
+- The financial statement structure
+- Year-end carryforward
+- Account assignment checks
+- Document splitting
+- Cash flow and consolidation mapping
+
+## Rules
+- The type cannot be changed once postings exist.
+- Mix-ups cause wrong statements and carryforward errors.
+- Review new accounts for classification before first posting.
+
+## Checks
+| Check | How |
+|---|---|
+| Accounts without P&L statement account type | Master data report or table check |
+| Balance sheet accounts with cost center required | Field status review |
+| Accounts not in the financial statement version | Unassigned items node |

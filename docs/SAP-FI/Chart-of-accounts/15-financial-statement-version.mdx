@@ -1,0 +1,57 @@
+---
+title: Financial Statement Version
+description: Map accounts to financial statements
+---
+
+# Financial Statement Version
+
+## Definition
+A **financial statement version (FSV)** is a hierarchical structure that groups G/L accounts into the lines of the Balance Sheet and Profit and Loss statement.
+
+## Structure
+```text
+Financial Statement Version
+ ├── Assets
+ │    ├── Fixed assets
+ │    ├── Current assets
+ │    │    ├── Inventory
+ │    │    ├── Receivables
+ │    │    └── Cash and bank
+ ├── Liabilities and Equity
+ │    ├── Equity
+ │    ├── Provisions
+ │    └── Liabilities
+ ├── Profit and Loss
+ │    ├── Revenue
+ │    ├── Cost of goods sold
+ │    └── Operating expenses
+ └── Unassigned items
+```
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define financial statement version (nodes and accounts) | OB58 |
+| Assign accounts to nodes | OB58 (select node, assign account ranges) |
+| Display the statement | F.01 or Fiori reports |
+
+Key settings in OB58:
+- Version key and name, chart of accounts, maintenance language.
+- Group account number option where the group chart should be used.
+- Item for P&L result (profit or loss) and for retained earnings.
+- **Unassigned items** node to catch accounts without a node.
+
+## Assigning accounts
+- Select a node and assign account number ranges (from and to).
+- Mark whether the node is for debit or credit balances, so that negative balances appear on the opposite side (for example overdrawn bank accounts as liabilities).
+
+## Use
+- Standard statutory statements
+- Management reports and comparisons
+- Cash flow statements (using cash account types)
+- Statements by ledger, profit center or segment
+
+## Best practices
+- Create separate versions for IFRS, local statutory and management views.
+- Review the "Unassigned items" node after creating new accounts.
+- Validate against the trial balance: totals of both sides must be equal.

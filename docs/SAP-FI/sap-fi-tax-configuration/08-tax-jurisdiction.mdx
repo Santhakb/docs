@@ -1,0 +1,51 @@
+---
+title: Tax Jurisdiction
+description: Location-based tax determination
+---
+
+# Tax Jurisdiction
+
+## Concept
+In some countries, especially the United States, tax depends on the **location** of the transaction. A **tax jurisdiction code** identifies the combination of state, county, city and other districts, each with its own rate.
+
+## Jurisdiction code structure
+| Level | Example |
+|---|---|
+| State | Two-letter state code |
+| County | County number |
+| City | City number |
+| District | Special tax districts |
+
+The structure of the code is defined for the country and decides how many characters each level uses.
+
+## How determination works
+1. The ship-to address of the customer (or the delivery location for purchases) provides the jurisdiction code.
+2. The tax procedure reads **condition records** for each level (state, county, city).
+3. The system calculates the tax for each level and sums them.
+4. Taxes are posted to separate accounts per level, if configured.
+
+## Setup
+| Item | Description |
+|---|---|
+| Tax procedure | Jurisdiction-based procedure for the country (for example the US procedure) |
+| Jurisdiction code structure | Levels and lengths |
+| Condition records | Rates for each jurisdiction and tax code |
+| Tax codes | Taxable, exempt and use tax codes |
+| Master data | Jurisdiction code in customer, plant and vendor data |
+
+## External tax systems
+Rates change often and vary by product and location. Companies commonly connect an **external tax engine** that returns the tax by jurisdiction. The system then posts the result using the same accounts.
+
+## Reports
+Tax reports show amounts by jurisdiction and tax code so returns can be filed for each state and local authority.
+
+## Exemptions
+Exemption certificates are maintained per customer and jurisdiction. The tax code for exempt sales is determined by the certificate.
+
+## Other countries
+Many countries do not use jurisdiction codes. For example, India uses tax codes based on place of supply and the relationship of supplier and recipient states (the same state or different states).
+
+## Controls
+- Validate addresses and jurisdiction codes.
+- Review tax rate updates every period.
+- Keep exemption certificates up to date.

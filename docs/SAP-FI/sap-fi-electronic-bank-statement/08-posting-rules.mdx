@@ -1,0 +1,68 @@
+---
+title: Posting Rules
+description: Determine accounting postings
+---
+
+# Posting Rules
+
+## Definition
+A **posting rule** describes the accounting entries created for a statement line type. Each rule has up to two **posting areas**.
+
+| Area | Posts to |
+|---|---|
+| Area 1 | G/L accounts, using account symbols |
+| Area 2 | Subledger accounts (customers or vendors), clearing open items |
+
+## Elements of a rule
+| Element | Meaning |
+|---|---|
+| Rule key and name | Identification |
+| Posting area and type | General ledger or subledger |
+| Debit and credit posting keys | Direction and account type |
+| Account symbols | For G/L postings |
+| Document type | For the generated documents |
+| Interpretation algorithm | For area 2, how to find items |
+| Reversal rule | For returns and corrections |
+
+## Example rules
+| Rule | Area 1 | Area 2 |
+|---|---|---|
+| Incoming customer payment | Dr BANK / Cr INCLR | Dr INCLR / Cr Customer, clear items |
+| Outgoing vendor payment | Dr OUTCLR / Cr BANK | Dr Vendor / Cr OUTCLR, clear items |
+| Bank charges | Dr CHARGES / Cr BANK | None |
+| Interest credited | Dr BANK / Cr INTINC | None |
+| Transfer between banks | Dr BANK / Cr TRANSIT | None |
+
+## Two-step sequence
+```mermaid
+sequenceDiagram
+    participant S as Statement line 118,000 credit
+    participant G as Area 1 G/L
+    participant L as Area 2 subledger
+    S->>G: Dr Bank 113100 118,000
+    G->>G: Cr Incoming clearing 113190 118,000
+    S->>L: Dr Incoming clearing 113190 118,000
+    L->>L: Cr Customer 118,000, clear invoice
+```
+
+## Configuration
+Rules are created in the IMG (create keys for posting rules, define posting rules). Standard rules are delivered and can be copied.
+
+## Document types and posting keys
+| Posting | Typical key |
+|---|---|
+| G/L debit | 40 |
+| G/L credit | 50 |
+| Customer credit (payment) | 15 |
+| Vendor debit (payment) | 25 |
+
+## Controls
+- Every rule is documented with its accounts and examples.
+- Rules for new bank codes are tested.
+- Document types allow clearing and are open in the posting period.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Area 2 does not clear | Algorithm cannot find items |
+| Document type error | Number range or period issue |

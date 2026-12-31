@@ -1,0 +1,60 @@
+---
+title: APP Troubleshooting
+description: Why invoices are not selected
+---
+
+# APP Troubleshooting
+
+## First step: use the logs
+Before the proposal, select the **Additional log** options on the parameters tab:
+| Option | Shows |
+|---|---|
+| Due date check | Why items are or are not due |
+| Payment method selection in all cases | How each method was tested |
+| Payment method selection if not successful | Why a method was rejected |
+| Line items of the payment documents | Items in each payment |
+| Bank selection | How the bank was chosen |
+
+Then read the **exception list** and the **log** of the proposal.
+
+## Common reasons
+| Reason | What to check |
+|---|---|
+| Item not yet due | Next payment date and payment terms |
+| Payment block | Item and supplier block, key attributes (OB27) |
+| Supplier not in selection | Vendor range or company code missing |
+| Item entered after the cut-off | Documents entered up to date |
+| No payment method | Method on item or master data, method not allowed in the company code |
+| Method restrictions | Amount limits, currency, domestic or foreign |
+| Missing bank details | Supplier bank data and partner bank type |
+| No bank determined | Ranking order, bank accounts, available amounts |
+| Posting period closed | Period for account type K and the payment posting date |
+| Items blocked by another user | Locks on the account or items |
+| Debit balance | Credit memos exceed invoices |
+| Different paying company code | Paying company code assignment in FBZP |
+| Free selection excludes items | Additional selection criteria |
+
+## Step-by-step analysis
+1. Open the run, read the **status** and the **exception list**.
+2. Read the message for the item and note the reason.
+3. Check the item in FBL1N: due date, baseline date, blocks, payment method.
+4. Check the supplier master: methods, bank details, block.
+5. Check FBZP for paying company code, methods and bank determination.
+6. Check the period and posting date.
+7. Rerun the proposal after the correction (delete and recreate).
+
+## Technical checks
+| Table | Content |
+|---|---|
+| REGUH | Payment header data per run |
+| REGUP | Payment items per run |
+| REGUHT | Payment run header data |
+| PAYR | Cheque register |
+
+Use SE16N with run date and identification to review them.
+
+## Prevention
+- Weekly check of blocked and unassigned items.
+- Master data governance for bank data and methods.
+- Test every FBZP change with a proposal in a test client.
+- Keep a payment run checklist with owners.

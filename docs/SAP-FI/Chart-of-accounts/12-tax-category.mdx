@@ -1,0 +1,42 @@
+---
+title: Tax Category
+description: Tax-related G/L account settings
+---
+
+# Tax Category
+
+## Where it is set
+Company code data of the G/L account master, Control data tab:
+- **Tax category**: restricts which tax codes may be used on the account.
+- **Posting without tax allowed**: lets users post without a tax code.
+
+## Tax category values
+| Setting | Effect |
+|---|---|
+| Input tax only | Only input tax (purchase) codes allowed |
+| Output tax only | Only output tax (sales) codes allowed |
+| All tax codes allowed | Any tax code can be used (marked as tax relevant) |
+| Blank | No tax code allowed on the account |
+
+Use the F4 help of the field in your system to see the exact keys.
+
+## Typical account setup
+| Account type | Tax category |
+|---|---|
+| Purchase expense | Input tax only |
+| Sales revenue | Output tax only |
+| Input tax account | Tax-relevant, posting without tax typically blocked |
+| Output tax account | Tax-relevant, posting without tax typically blocked |
+| Bank accounts | Blank |
+
+## Why it matters
+- Prevents wrong tax codes, for example using output tax on a purchase.
+- Supports tax reconciliation because tax-relevant accounts carry correct codes.
+- Works with tax code configuration (FTXP) and tax account determination (OB40).
+
+## Tax accounts
+Accounts for input and output tax are created with **Tax category** left blank and are assigned in the tax procedure configuration. They are normally set to "posting without tax allowed = no" and reconciled in tax reports.
+
+## Common issues
+- "Tax code xx is not allowed for the account": tax category mismatch.
+- Tax is missing on invoices: account is not tax-relevant or tax code defaults are empty.

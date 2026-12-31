@@ -1,0 +1,51 @@
+---
+title: Reverse Charge
+description: Recipient-accounted tax
+---
+
+# Reverse Charge
+
+## Concept
+Under the **reverse charge** mechanism, the recipient of goods or services accounts for the tax instead of the supplier. The supplier invoices without tax, and the recipient posts both **input tax** and **output tax** in its own books.
+
+## Typical cases
+| Case | Examples |
+|---|---|
+| Cross-border services | Services bought from a foreign supplier |
+| Intra-community acquisitions | Goods bought from another country in a customs union |
+| Domestic reverse charge | Specified goods or services defined by local law |
+| Imports of services | Where the law shifts the liability to the recipient |
+
+The list is set by each country. Under GST in India, for example, certain specified supplies fall under the reverse charge scheme. Confirm the rules with the tax team.
+
+## Posting example
+Invoice from a foreign supplier for 100,000, no tax charged, reverse charge at 18 percent:
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Expense | 100,000 | |
+| 2 | Vendor | | 100,000 |
+| 3 | Input tax (reverse charge) | 18,000 | |
+| 4 | Output tax (reverse charge) | | 18,000 |
+
+The vendor is paid 100,000. The tax lines offset each other, and the input tax is claimed in the return if recoverable.
+
+## Configuration
+| Item | Description |
+|---|---|
+| Tax code | A code that creates both the input and the output tax line |
+| Condition types | Separate conditions for the two sides, with process keys for reverse charge |
+| Accounts | Reverse charge input and reverse charge output accounts (OB40) |
+| Reporting | Return lines for reverse charge purchases |
+
+## Points to watch
+- Reverse charge applies only when the conditions in the law are met.
+- When the input tax is not recoverable, the output tax becomes a real cost.
+- Payment of tax may be due at the time of payment or invoice, depending on the rule.
+
+## Reports
+Tax reports show reverse charge bases and amounts on separate lines, so that they can be reported in the correct return fields.
+
+## Controls
+- Use dedicated tax codes for reverse charge only.
+- Check supplier country and goods or services category before choosing the code.
+- Reconcile the two reverse charge accounts each period.

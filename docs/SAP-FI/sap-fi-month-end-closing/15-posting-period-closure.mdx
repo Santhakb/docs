@@ -1,0 +1,53 @@
+---
+title: Posting Period Closure
+description: Restrict completed periods
+---
+
+# Posting Period Closure
+
+## Aim
+After review and approval, closing the period prevents changes to completed figures.
+
+## Closing order
+| Order | Area | Action |
+|---|---|---|
+| 1 | Materials management | Move the material period (MMPV) after the last goods movements |
+| 2 | Asset accounting | Complete depreciation and reconciliation |
+| 3 | Subledgers | Close account types K, D and A in OB52 |
+| 4 | Controlling | Lock the CO period (OKP1) after allocations |
+| 5 | G/L | Close account type S and the plus row in OB52 |
+| 6 | Special periods | Keep closed until year-end work begins |
+
+## How to close
+| Method | Steps |
+|---|---|
+| OB52 | Remove the closed period from the open interval for each account type |
+| Manage Posting Periods (Fiori) | Edit the interval and save |
+| Authorization group interval | Leave interval 2 open only for the close team during the soft close |
+
+## Verification
+1. Try to post a test document into the closed period (in a test system, or with a controlled test).
+2. Confirm that postings are rejected for the main account types.
+3. Review interfaces that post with an old date.
+4. Log the date, time and user of closing.
+
+## Reopening
+| Step | Action |
+|---|---|
+| 1 | Document reason and get approval |
+| 2 | Open the period for specific account types or interval 2 |
+| 3 | Post the correction and rerun dependent tasks |
+| 4 | Close again and record the duration |
+
+## Controls
+- Only a few people can change OB52.
+- Changes to OB52 are logged and reviewed.
+- Late postings are posted in the current period unless approved.
+- Parked documents for the closed period are posted or deleted before closing.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Postings still possible | Plus row or interval 2 remains open |
+| Interface fails after closing | Old posting date in the interface |
+| MM transaction blocked | MM period moved before FI close completed |

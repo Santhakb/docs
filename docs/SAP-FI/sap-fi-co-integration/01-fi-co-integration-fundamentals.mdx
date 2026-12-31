@@ -1,0 +1,55 @@
+---
+title: FI-CO Integration Fundamentals
+description: Relationship between FI and CO
+---
+
+# FI-CO Integration Fundamentals
+
+## Two views of the same costs
+| Financial Accounting (FI) | Controlling (CO) |
+|---|---|
+| External reporting | Internal management reporting |
+| Legal entity (company code) | Controlling area |
+| G/L accounts | Cost elements, cost objects |
+| Balance sheet and P&L | Cost centers, orders, projects, profitability |
+
+## Integration in S/4HANA
+- **Cost elements are G/L accounts.** There is no separate cost element master.
+- FI and CO postings are stored together in the **Universal Journal (ACDOCA)**, so there is no reconciliation ledger.
+- An expense posted in FI with a cost center is **one line** that carries the account and the CO assignment.
+
+## Two kinds of postings
+| Kind | Description | Example |
+|---|---|---|
+| Primary | Cost or revenue from FI, MM, HR; changes the P&L | Rent paid, with cost center |
+| Secondary | Internal allocation inside CO; no effect on the P&L total | Assessment of IT costs to departments |
+
+```mermaid
+flowchart LR
+    A["FI, MM, HR postings"] --> B["Primary cost elements"]
+    B --> C["Cost centers, orders, projects"]
+    C --> D["Allocations and settlements"]
+    D --> E["Secondary cost elements"]
+    E --> F["Receivers: cost centers, products, profit centers"]
+    B --> G["Universal Journal ACDOCA"]
+    E --> G
+```
+
+## Main CO objects
+| Object | Purpose |
+|---|---|
+| Cost center | Where costs arise |
+| Internal order | Specific activity or event |
+| WBS element | Project costs |
+| Profit center | Profitability of a business unit |
+| Profitability segment | Margin by customer, product, region |
+| Product cost object | Production order or product cost collector |
+
+## Typical process
+1. An expense is posted with a cost center (primary posting).
+2. At period-end, shared costs are allocated (secondary postings).
+3. Reports show full costs per cost center and profit center.
+4. Orders and projects are settled to their receivers.
+
+## Key rule
+Every primary cost element line needs a CO object. That requirement is the main integration check between FI and CO.

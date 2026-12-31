@@ -1,0 +1,51 @@
+---
+title: Payment Terms
+description: Due dates and discounts
+---
+
+# Payment Terms
+
+## Purpose
+Payment terms define when an invoice is due and which **cash discount** the customer can take for early payment.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define payment terms | OBB8 |
+| Default in customer master | BP, company code data and sales area data |
+
+## Elements
+| Element | Description |
+|---|---|
+| Baseline date | Start of the term: document date, posting date, entry date or fixed day |
+| Cash discount days and percent | For example 2 percent in 10 days |
+| Net days | Final due date |
+| Installments | Several due dates per invoice |
+| Explanation | Printed on invoices and dunning |
+
+## Example
+Terms "2/10, net 30" on an invoice dated 1 March:
+- Discount date: 11 March, 2 percent discount
+- Net due date: 31 March
+
+## Accounting for discounts given
+When the customer pays inside the discount period:
+
+| Account | Debit | Credit |
+|---|---|---|
+| Bank | 115,640 | |
+| Cash discount granted (sales discount) | 2,360 | |
+| Customer | | 118,000 |
+
+Tax is corrected according to the tax code settings.
+
+## Where terms come from
+1. Sales order and billing document (SD)
+2. Customer master default
+3. Manual change in a direct invoice
+
+## Controls
+- Terms in the master data should follow the contract.
+- Changes to terms on posted invoices need approval.
+- Review discounts granted against policy.
+- Report on late payments and discounts taken after the discount date.

@@ -1,0 +1,62 @@
+---
+title: Exchange Rate Translation
+description: Converting transaction values
+---
+
+# Exchange Rate Translation
+
+## Formula
+The translated amount is:
+
+amount in target currency = amount in source currency x rate x (to factor divided by from factor)
+
+The factors come from the exchange rate record. They allow rates to be maintained per 100 or per 1,000 units.
+
+## Examples
+| Source | Rate | Factors | Result |
+|---|---|---|---|
+| USD 1,000 | 83.00 | 1 : 1 | INR 83,000 |
+| JPY 10,000 | 55.00 | 100 : 1 | INR 5,500 |
+
+## What controls the translation
+```mermaid
+flowchart TD
+    A["Document posted"] --> B["Which exchange rate type?"]
+    B --> C["Which translation date?"]
+    C --> D["Read rate in TCURR"]
+    D --> E["Apply factors"]
+    E --> F["Round to currency decimals"]
+    F --> G["Store amounts for each currency type"]
+```
+
+| Control | Source |
+|---|---|
+| Exchange rate type | Document type, or the setting of the currency type |
+| Translation date | Posting date by default, can be set in the header |
+| Rate | Latest rate on or before the translation date |
+| Manual rate | Entered in the document header and overrides the table |
+| Fixed local amount | Entered on a line, and the system derives the rate |
+
+## Group and other currencies
+A currency type can be translated **from the document currency** or **from the local currency**. The choice affects rounding differences, so it is fixed in the ledger configuration.
+
+## Rounding
+After translation each amount is rounded to the decimals of the target currency. If the debit and credit sides differ by a small rounding amount, the system posts a rounding difference line to a configured account.
+
+## Example with the header rate
+Invoice USD 1,000 with manual rate 83.25:
+| Account | Debit INR | Credit INR |
+|---|---|---|
+| Expense | 83,250 | |
+| Vendor | | 83,250 |
+
+## Controls
+- Restrict manual rate entry to approved users.
+- Review documents with manual rates.
+- Align translation dates with the accounting policy.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Amount off by a factor of 100 | Wrong ratios or JPY decimals |
+| Different amounts for the same invoice | Different dates or types |

@@ -1,0 +1,52 @@
+---
+title: AP Fundamentals
+description: Accounts Payable overview
+---
+
+# AP Fundamentals
+
+## Purpose
+Accounts Payable (AP) records and manages what a company owes to its suppliers: invoices, credit memos, payments and the open balances between them. AP is a **subledger** of the general ledger.
+
+## The AP process (procure-to-pay, finance view)
+1. Maintain the supplier as a Business Partner.
+2. Receive and post the supplier invoice (with or without purchase order).
+3. Check and approve, resolve blocks and differences.
+4. Pay on the due date, taking cash discount where possible.
+5. Clear the invoice against the payment.
+6. Report, age and reconcile the open items.
+
+## Key objects
+| Object | Description |
+|---|---|
+| Supplier (vendor) | Business Partner with the supplier role |
+| Vendor invoice | Document that increases the liability |
+| Credit memo | Document that reduces the liability |
+| Payment | Document that settles open items |
+| Open item | Unpaid invoice or credit memo |
+| Reconciliation account | G/L account that mirrors the vendor balances |
+
+## Typical documents
+| Document | Type | Posting key |
+|---|---|---|
+| Vendor invoice | KR | 31 credit vendor |
+| Vendor credit memo | KG | 21 debit vendor |
+| Outgoing payment | KZ | 25 debit vendor |
+| Vendor document | KA | 21 or 31 |
+
+## Integration
+| Module | Link |
+|---|---|
+| MM | Goods receipt, invoice verification, GR/IR |
+| FI G/L | Reconciliation accounts, expense postings |
+| CO | Cost center and order assignment on expense lines |
+| Treasury and bank | Payment media, bank statements |
+| Tax | Input tax and withholding tax |
+
+## Key controls
+- Segregation of duties between master data, invoice entry, approval and payment.
+- Duplicate invoice check and payment blocks.
+- Reconciliation of vendor balances to the G/L.
+
+## In S/4HANA
+Suppliers are created as Business Partners, line items are in the Universal Journal, and Fiori apps support supplier invoices, payments and analytics.

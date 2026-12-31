@@ -1,0 +1,43 @@
+---
+title: Special Periods
+description: Additional closing periods
+---
+
+# Special Periods
+
+## Definition
+**Special periods** are extra periods (13 to 16) after the last normal period. They hold year-end and audit adjustments without mixing them into the regular monthly figures.
+
+## How they work
+- They are defined in the fiscal year variant (OB29) with the **same end date as the last normal period**, so a posting date can never fall into them automatically.
+- They must be **opened** in the posting period variant (OB52) before use.
+- Users post into them by entering the **special period** in the document header (where the posting transaction offers the period field) together with a posting date in the last normal period.
+
+## Typical use
+| Use | Example |
+|---|---|
+| Audit adjustments | Late provisions, corrections requested by auditors |
+| Year-end valuations | Final inventory or foreign currency revaluation |
+| Reclassifications | Presentation changes in the financial statements |
+| Consolidation entries | Group adjustments before reporting |
+
+## Number of special periods
+Up to four are possible. Many companies use:
+- Period 13: audit adjustments
+- Period 14: tax adjustments
+- Period 15: group adjustments
+- Period 16: reserved
+
+## Reporting
+- Reports with period range 1 to 12 exclude them.
+- Reports including period 13 to 16, or "all periods" selections, show the adjustments.
+- The statutory year-end report normally includes all periods.
+
+## Rules
+- Do not use special periods for routine postings.
+- Keep them closed until the year-end activities start.
+- Restrict access with an authorization group.
+- Document each adjustment with a clear text and approval evidence.
+
+## Ledger considerations
+If a non-leading ledger uses another fiscal year variant, check that the same special periods exist there. Otherwise ledger-specific adjustments cannot be posted.

@@ -1,0 +1,54 @@
+---
+title: Troubleshooting
+description: Posting period is not open errors
+---
+
+# Troubleshooting
+
+## Typical errors
+| Message idea | Meaning |
+|---|---|
+| Posting period xx yyyy is not open | The period is closed for an account type in the document |
+| Posting only possible in periods ... in company code | MM period control blocks the movement |
+| No fiscal year variant assigned | OB37 is missing for the company code |
+| Period not defined in the fiscal year variant | Gap or error in OB29 |
+| No authorization for posting in the period | User lacks F_BKPF_BUP |
+| CO period is locked | CO period lock (OKP1) blocks the posting |
+| Asset posting not possible in the fiscal year | Asset year not opened or already closed |
+
+## Step-by-step diagnosis
+1. Read the message and note the period, year and company code.
+2. Check the **posting date** in the document and the period it maps to (fiscal year variant).
+3. Check **OB52** (or the Manage Posting Periods app) for the posting period variant of the company code.
+4. Identify the **account types** in the document (for example K and S), and check each row.
+5. Check whether the period is in **interval 2** and whether the user has the authorization group (SU53 after the failure).
+6. For goods movements, check the **MM period** (MMPV) and the material master period.
+7. For allocations or settlements, check **CO period locks**.
+8. For assets, check the asset accounting fiscal year and depreciation status.
+
+## Common causes and fixes
+| Cause | Fix |
+|---|---|
+| Wrong posting date entered | Use a date in an open period |
+| Only account type S opened | Open K, D, A and M as needed |
+| Variant assigned to the wrong company code | Correct OBBP after approval |
+| Interface or batch job uses an old date | Change the date logic of the program |
+| Special period not opened | Open period 13 to 16 for the group |
+| User missing the group | Request the role or use a user in the group |
+| MM period not moved | Run MMPV after approval |
+
+## Tools
+| Tool | Use |
+|---|---|
+| OB52, Manage Posting Periods | Check the intervals |
+| SE16N on T001B | View stored intervals |
+| SU53, ST01 | Authorization failure trace |
+| OB37 and OB29 | Fiscal year variant assignment and periods |
+| MMPV | Material period |
+| OKP1 | CO period lock |
+
+## Prevention
+- Publish the closing calendar to all posting teams and interface owners.
+- Keep a short list of who may open and close periods.
+- Test the first posting of each new period with a sample document.
+- Monitor failed postings in interface logs after each period change.

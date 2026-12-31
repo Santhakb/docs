@@ -1,0 +1,65 @@
+---
+title: Tax Accounts
+description: Input and output tax G/L accounts
+---
+
+# Tax Accounts
+
+## Account determination
+Tax accounts are assigned in **OB40** by tax procedure, process key and, where needed, tax code.
+
+| Key | Account use |
+|---|---|
+| Output tax key | Output tax payable |
+| Input tax key | Input tax recoverable |
+| Non-deductible tax key | Expense or asset cost |
+| Reverse charge keys | Input and output reverse charge accounts |
+
+## Typical accounts
+| Account | Type |
+|---|---|
+| Input tax, domestic | Asset |
+| Input tax, imports | Asset |
+| Output tax | Liability |
+| Reverse charge input | Asset |
+| Reverse charge output | Liability |
+| Tax payable | Liability |
+| Tax refundable | Asset |
+| Tax clearing | Settlement account |
+| Tax correction on cash discount | Adjustment |
+
+## G/L master settings
+| Setting | Typical value |
+|---|---|
+| Account type | Balance sheet |
+| Tax category | None, tax accounts are not posted with a tax code |
+| Posting without tax | Not required, tax lines are system generated |
+| Post automatically only | Yes, to prevent manual postings |
+| Open item management | Optional, depending on the settlement process |
+| Field status | Tax code suppressed or display |
+
+## Settlement of tax
+At the end of the return period, a settlement entry clears input against output and posts the balance:
+| Account | Debit | Credit |
+|---|---|---|
+| Output tax | 1,800,000 | |
+| Input tax | | 1,200,000 |
+| Tax payable | | 600,000 |
+
+The tax payable account is cleared when the tax is paid to the authority.
+
+## Design guidelines
+- Separate accounts for each tax type and return line where reporting requires it.
+- Separate accounts for reverse charge and non-deductible tax.
+- Avoid mixing several taxes in one account.
+
+## Controls
+- Block manual posting to tax accounts.
+- Reconcile each tax account at every period end.
+- Review old items on the clearing account.
+
+## Common issues
+| Message idea | Cause |
+|---|---|
+| Tax account not found | Missing OB40 entry |
+| Cannot post to the account manually | Post automatically only |

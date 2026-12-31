@@ -1,0 +1,49 @@
+---
+title: Document Workflow
+description: Approval and release processes
+---
+
+# Document Workflow
+
+## Purpose
+Workflow routes parked or draft documents to approvers before posting. It supports the four-eyes principle for manual journal entries, vendor invoices and other postings.
+
+## Typical approach
+| Step | Description |
+|---|---|
+| 1 | Preparer parks the document or submits it for verification |
+| 2 | System determines the approver, by amount, company code or document type |
+| 3 | Approver reviews in the inbox or Fiori app |
+| 4 | Approver releases or rejects, with a comment |
+| 5 | Released documents are posted, rejected ones return to the preparer |
+
+## Options
+| Option | Description |
+|---|---|
+| Release approval path | Classic parked document release with approver determined by rules and organization data |
+| Flexible workflow | Rule-based workflow in S/4HANA with conditions, steps and recipients configured in Fiori |
+| Journal entry verification | Fiori-based approval of manual journal entries before posting, where available in your release |
+
+Use the **Manage Workflows** apps for finance documents in your system to see the delivered scenarios.
+
+## Typical conditions
+- Amount above a limit
+- Specific company codes or accounts
+- Document type such as manual accruals
+- Postings into closed or prior periods
+
+## Related controls
+| Control | Role |
+|---|---|
+| Tolerance groups | Limits for individual users |
+| Authorization objects | Who can park, release and post |
+| Substitution and validation | Rules before the workflow starts |
+
+## Best practices
+- Define approval levels in line with the delegation of authority.
+- Configure substitutes for absence.
+- Report on pending approvals before closing.
+- Keep workflow logs for audit.
+
+## Notes
+Available scenarios and apps depend on the S/4HANA release and edition, so check the standard workflow scenarios in your system before designing custom ones.

@@ -1,0 +1,49 @@
+---
+title: Document Splitting
+description: Profit center and segment reporting
+---
+
+# Document Splitting
+
+## Purpose
+Document splitting breaks line items into **additional lines** so that every dimension (profit center, segment) balances within a single document. It lets you produce a **complete balance sheet and P&L per profit center or segment**.
+
+## Splitting characteristics
+| Type | Example |
+|---|---|
+| Zero-balance | Profit center, segment: each document must balance to zero per value |
+| Mandatory | Must be filled in every relevant line item |
+| Optional | Used for splitting when available, no balancing enforced |
+
+Zero-balance characteristics must net to zero in each document; if not, the system posts balancing lines to the **zero-balance clearing account** or a default assignment.
+
+## Key configuration
+1. Activate document splitting and choose the characteristics.
+2. Classify G/L accounts (for example bank, receivables, payables, tax, expense, revenue).
+3. Classify document types into business transaction categories (invoice, payment, credit memo).
+4. Define splitting method and rules (the standard rules are delivered).
+5. Define default account assignment for items without a characteristic.
+6. Define the zero-balance clearing account.
+
+## How it works (vendor invoice example)
+| Line | Account | Profit center | Amount |
+|---|---|---|---|
+| 1 | Expense | PC 100 | 1,000 Dr |
+| 2 | Vendor | none | 1,000 Cr |
+| Split | Vendor | PC 100 inherited | 1,000 Cr |
+
+The vendor line is split to inherit the profit center from the expense line so the balance sheet by profit center is complete.
+
+## Inheritance and passive splitting
+- **Inheritance**: items get the characteristic from related items in the same document.
+- **Passive splitting**: payment documents take the split from the cleared invoice.
+
+## Check
+Display a document and use the splitting information view to see how items were split.
+
+## Good practices
+- Decide the characteristics before go-live; changing them later is complex.
+- Keep account classification complete, otherwise postings fail.
+- Reconcile profit center balance sheets and the segment trial balance after the first period.
+
+A separate Document Splitting section covers each element in depth.

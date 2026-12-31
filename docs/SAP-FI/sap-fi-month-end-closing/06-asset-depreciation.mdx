@@ -1,0 +1,54 @@
+---
+title: Asset Depreciation
+description: Monthly depreciation posting
+---
+
+# Asset Depreciation
+
+## Aim
+Post depreciation for the period for every asset and depreciation area that posts to the G/L, and confirm that the asset subledger agrees with the G/L.
+
+## Preparation
+| Task | Why |
+|---|---|
+| Post all acquisitions and retirements of the period | Depreciation uses current values |
+| Settle assets under construction that are in use | Depreciation starts when the final asset exists |
+| Check capitalization dates | Wrong dates give wrong amounts |
+| Check cost centers on assets | Depreciation goes to the cost center |
+| Open the asset period and the FI period | Posting needs open periods |
+
+## Depreciation run
+1. Open **AFAB**.
+2. Enter company code, fiscal year, posting period and select **Planned posting run**.
+3. Run first as a **test run** and read the log.
+4. Fix errors such as blocked cost centers or missing account determination.
+5. Run the posting and keep the log.
+6. Use **Repeat run** for assets that failed.
+
+## Result
+| Account | Debit | Credit |
+|---|---|---|
+| Depreciation expense (cost center) | 80,000 | |
+| Accumulated depreciation | | 80,000 |
+
+## Review
+| Check | How |
+|---|---|
+| Depreciation compared to prior month | Variance analysis |
+| Assets without depreciation | Report on assets with zero depreciation |
+| New assets | Start date and amount |
+| Fully depreciated assets | Candidates for disposal |
+| Unplanned depreciation | ABAA entries approved |
+
+## Reconciliation
+Run **ABST2** after the depreciation run and compare the asset subledger with the G/L. Differences must be zero or explained.
+
+## Closing the asset period
+After a successful run and reconciliation, no further postings are expected to the period in asset accounting.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Run stops with errors | Locked or invalid cost center, missing account assignment |
+| Depreciation too low | Wrong useful life or start date |
+| Run skipped a period | Previous period not posted |

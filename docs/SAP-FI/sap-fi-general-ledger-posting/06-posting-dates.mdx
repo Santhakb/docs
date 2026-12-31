@@ -1,0 +1,44 @@
+---
+title: Posting Dates
+description: Document date and posting date
+---
+
+# Posting Dates
+
+## The dates in a posting
+| Date | Meaning | Changeable |
+|---|---|---|
+| Document date | Date of the original document | Yes, before posting |
+| Posting date | Date used for the ledger and period | Yes, before posting |
+| Entry date | Date the document was entered | No, system set |
+| Translation date | Date for the exchange rate | Yes, in the header |
+| Baseline date | Start for due date calculation (subledger lines) | Yes, in the line |
+| Value date | Bank value date | Yes, on bank lines |
+
+## Rules of thumb
+1. Use the **posting date** to decide the period.
+2. Use the **document date** as shown on the source document.
+3. Do not post into closed periods; use the current period and explain it.
+4. For accruals, post in the period that bears the cost and set the reversal date in the next period.
+
+## Examples
+| Case | Document date | Posting date |
+|---|---|---|
+| Invoice dated 28 Mar, received 3 Apr, March open | 28 Mar | 31 Mar |
+| Invoice dated 28 Mar, March closed | 28 Mar | 3 Apr |
+| Month-end accrual | 31 Mar | 31 Mar |
+| Reversal of accrual | 1 Apr | 1 Apr |
+
+## Defaults
+The system proposes the current date for both. Users can change them. Interfaces often set their own date.
+
+## Controls
+- Validation can warn if the gap between document date and posting date is large.
+- Authorization groups limit posting into past periods.
+- Reports by entry date reveal late postings.
+
+## Common errors
+| Message idea | Cause |
+|---|---|
+| Period not open | Posting date lies in a closed period |
+| No exchange rate | Translation date has no rate |

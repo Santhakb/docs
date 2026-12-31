@@ -1,0 +1,54 @@
+---
+title: Automatic Payment Program
+description: Automated payments
+---
+
+# Automatic Payment Program
+
+## Purpose
+The **automatic payment program (APP)** selects open vendor items due for payment, creates payments, posts them and produces the payment medium for the bank.
+
+## Transaction
+**F110** is the payment run. The configuration is in **FBZP**.
+
+## Steps of a run
+| Step | Action |
+|---|---|
+| 1 | Enter **run date** and **identification** |
+| 2 | Maintain **parameters**: company codes, payment methods, next payment date, vendor and document selection |
+| 3 | Create the **payment proposal** |
+| 4 | Review and edit: block items, change payment method or bank |
+| 5 | Run the **payment run** (posts documents) |
+| 6 | Create the **payment media** (file or printout) |
+| 7 | Check the log |
+
+## What is selected
+- Open items due on or before the next payment run date (considering cash discount)
+- Items with payment methods allowed by the vendor and company code
+- Items not blocked and with a valid bank account
+
+## Result
+- Payment documents (KZ) clear the invoices.
+- Entries: debit vendor, credit bank clearing or bank account.
+- Payment files, checks and advice notes are produced.
+
+## Configuration (FBZP)
+| Area | Description |
+|---|---|
+| All company codes | Sending and paying company codes |
+| Paying company codes | Minimum amounts, tolerance, forms |
+| Payment methods in country | Allowed methods per country |
+| Payment methods in company code | Limits, forms, medium |
+| Bank determination | Ranking of house banks, accounts, available amounts |
+| House banks | Bank master data |
+
+## Common reasons items are not paid
+| Cause | Action |
+|---|---|
+| Payment block | Release the block |
+| No payment method | Assign in vendor or invoice |
+| Not due | Check baseline date and terms |
+| No bank determination | Maintain house bank and account |
+| Posting period closed | Open the period for the payment date |
+
+See the Automatic Payment Program section of the course for details.

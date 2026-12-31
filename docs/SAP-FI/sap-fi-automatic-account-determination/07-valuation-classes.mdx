@@ -1,0 +1,54 @@
+---
+title: Valuation Classes
+description: Material account determination
+---
+
+# Valuation Classes
+
+## Role
+The **valuation class** in the accounting view of the material master selects the G/L accounts for inventory, GR/IR, consumption and price differences.
+
+## Selection
+```mermaid
+flowchart LR
+    A["Material master: valuation class 3000"] --> B["OBYC table"]
+    B --> C["BSX: Inventory raw materials"]
+    B --> D["WRX: GR/IR clearing"]
+    B --> E["GBB: Consumption account"]
+    B --> F["PRD: Price differences"]
+```
+
+## Examples (sample values, adapt to your design)
+| Valuation class | Material group | Inventory account |
+|---|---|---|
+| 3000 | Raw materials | Raw materials inventory |
+| 3100 | Trading goods | Trading goods inventory |
+| 7900 | Semi-finished products | Semi-finished inventory |
+| 7920 | Finished products | Finished goods inventory |
+
+## Special classes
+| Class | Use |
+|---|---|
+| Sales order stock | Make-to-order stock held for a sales order |
+| Project stock | Stock assigned to a project |
+| Non-stock or service | Items without inventory |
+
+These are in addition to the standard classes. Check your system for delivered values.
+
+## Design rules
+- One class for each accounting treatment, not for each material.
+- Same class across plants where the accounting is the same.
+- Do not change the class of a material with stock without a transfer process.
+
+## Checks
+| Check | Reason |
+|---|---|
+| Each class has accounts for each key | Complete determination |
+| Class allowed by the material type | Account category reference |
+| Stock reconciliation by class | Balance sheet control |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Wrong inventory account | Wrong class in the master |
+| Posting fails | Class not defined in OBYC |

@@ -1,0 +1,68 @@
+---
+title: Dunning Run
+description: Execute automatic dunning
+---
+
+# Dunning Run
+
+## Transaction
+**F150** executes the dunning program: selection, proposal, editing and printout.
+
+## Parameters
+| Parameter | Meaning |
+|---|---|
+| Run date and identification | Key of the run |
+| Dunning date | Date used for the arrears calculation |
+| Documents posted up to | Latest posting date of items to include |
+| Company codes | Entities in the run |
+| Customer accounts | Selection range |
+| Dunning areas | If used |
+| Additional log | Detailed analysis for selected customers |
+
+## Steps
+```mermaid
+sequenceDiagram
+    participant U as Collections clerk
+    participant S as SAP F150
+    participant C as Customer items
+    U->>S: Enter run date and parameters
+    U->>S: Schedule proposal
+    S->>C: Select overdue items by procedure
+    S-->>U: Dunning proposal ready
+    U->>S: Edit proposal
+    U->>S: Schedule printout
+    S-->>U: Notices created, history updated
+```
+
+## Statuses
+| Status | Meaning |
+|---|---|
+| Parameters entered | Ready for the proposal |
+| Proposal created | Review needed |
+| Dunning printout done | Notices created and history updated |
+
+## What the run does
+1. Reads open customer items in the selected company codes.
+2. Applies grace periods, arrears, minimum amount, interval and blocks.
+3. Determines the dunning level for each customer.
+4. Calculates interest and charges as defined.
+5. Stores the proposal.
+
+## Scheduling
+Dunning runs are scheduled at a fixed rhythm, such as weekly. Use a unique identification for each run, for example by date.
+
+## After the run
+- Check the log and the list of customers.
+- Review the number of notices and the total amounts by level.
+- Send the notices and keep the printed list.
+
+## Controls
+- Separate roles for creating and approving proposals.
+- Check payments posted before the run date, so paid customers are not dunned.
+- Keep the run log for audit.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No customers in the proposal | Nothing overdue, blocks or procedure missing |
+| Notices not produced | Printout step not scheduled |

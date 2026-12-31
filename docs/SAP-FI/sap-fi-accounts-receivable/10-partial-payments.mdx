@@ -1,0 +1,44 @@
+---
+title: Partial Payments
+description: Part-payment processing
+---
+
+# Partial Payments
+
+## Concept
+A **partial payment** settles only part of an invoice. The invoice **stays open with its full amount**, and the payment is posted with a reference to it.
+
+## When used
+- The customer pays an invoice in installments.
+- Part of the invoice is disputed and the customer pays the undisputed part.
+- The company wants to track all payments against one invoice.
+
+## Process in F-28
+1. Enter the customer and process open items.
+2. Open the **Partial payments** tab.
+3. Enter the amount paid against the invoice.
+4. Post the payment.
+
+## Result
+| Item | Status |
+|---|---|
+| Original invoice, 100,000 | Open, still 100,000 |
+| Payment, 40,000 | Posted with the invoice reference, open payment item |
+| Net open balance | 60,000 |
+
+When the remainder is paid, the invoice and the partial payment items are cleared together.
+
+## Difference to a residual item
+| Partial payment | Residual item |
+|---|---|
+| Invoice stays open in full | Invoice is cleared, new item for the rest |
+| Payment item references the invoice | Residual item references the invoice |
+| Better for many small installments | Cleaner open item list |
+
+## Effect on reports
+Aging and dunning use the invoice at the full amount unless you take the payment items into account. Check dunning selections when partial payments are common.
+
+## Controls
+- Use partial payments only for a documented reason.
+- Review items every month.
+- Make sure dunning handles them correctly (dunning block if the plan is agreed).

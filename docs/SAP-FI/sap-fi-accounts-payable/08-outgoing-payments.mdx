@@ -1,0 +1,53 @@
+---
+title: Outgoing Payments
+description: Supplier payment
+---
+
+# Outgoing Payments
+
+## Methods
+| Method | Tool |
+|---|---|
+| Manual payment | F-53 (post), F-58 (post and print) |
+| Fiori | Post Outgoing Payments |
+| Automatic payment program | F110 |
+| Down payment | F-48, cleared later with the invoice |
+
+## Manual payment process (F-53)
+1. Enter the document date, posting date, company code and currency.
+2. Enter the bank account and amount.
+3. Enter the vendor and select **Process open items**.
+4. Select the invoices and credit memos to settle.
+5. Check that the difference is zero, simulate and post.
+
+## Accounting entry
+Payment of an invoice for 118,000:
+
+| Account | Debit | Credit |
+|---|---|---|
+| Vendor (posting key 25) | 118,000 | |
+| Bank | | 118,000 |
+
+The vendor items are cleared with a clearing document, normally document type KZ.
+
+## With cash discount or differences
+| Case | Result |
+|---|---|
+| Discount taken | Cash discount account is credited |
+| Small difference within tolerance | Posted to a difference account |
+| Larger difference | Partial payment or residual item |
+| Exchange rate difference | Realized gain or loss posted |
+
+## Down payments
+A down payment is posted on the vendor with a special G/L indicator and a separate reconciliation account. At invoice time, it is cleared against the invoice.
+
+## Bank integration
+Payments are sent to the bank by payment medium file. The bank statement later clears the **bank clearing account**.
+
+## Controls
+- Limit payment authorization and review bank detail changes.
+- Dual approval before releasing payment files.
+- Review payment proposals and logs.
+
+## Reports
+FBL1N shows cleared and open items; the F110 log shows each payment run.

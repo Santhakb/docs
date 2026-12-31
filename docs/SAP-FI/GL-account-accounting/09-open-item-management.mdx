@@ -1,0 +1,58 @@
+---
+title: Open Item Management
+description: Open items and clearing
+---
+
+# Open Item Management
+
+## Concept
+With **open item management**, each line item on an account stays open until it is matched with an offsetting item and cleared. Balance sheet clearing accounts use it to identify unmatched items.
+
+## Where it is used
+- Customer and vendor accounts (always)
+- Bank clearing accounts
+- GR/IR clearing
+- Cash discount and tax clearing
+- Other clearing and transitory accounts
+
+## Account settings
+In company code data of the G/L account:
+- **Open item management** selected
+- **Line item display** selected (mandatory)
+- Sort key and field status as required
+
+Do not use it for P&L accounts. The setting should be decided before postings, because changing it later has restrictions.
+
+## Open vs cleared
+| Open item | Cleared item |
+|---|---|
+| Waiting to be matched | Matched with offsetting items, net zero |
+| Shown in open item reports | Shown with clearing document and date |
+
+## Clearing transactions
+| Activity | T-code | Fiori |
+|---|---|---|
+| Clear G/L account | F-03 | Clear G/L Account |
+| Clear customer | F-32 | Clear Incoming Payments |
+| Clear vendor | F-44 | Clear Outgoing Payments |
+| Automatic clearing | F13 | Automatic Clearing |
+| Reset cleared items | FBRA | Reset Cleared Items |
+
+Clearing posts a **clearing document** with the clearing date, and the cleared items carry its number.
+
+## Clearing steps
+1. Select the account and clearing date.
+2. Select open items to match.
+3. Process open items until the difference is zero.
+4. Simulate and post the clearing.
+
+## Automatic clearing
+Program F13 clears items using criteria set per account: assignment, reference, document number. Define criteria in the configuration for clearing (OB74).
+
+## Reports
+- FBL3N / Fiori: line items by open items, cleared items or all items.
+- Aging reports for open items.
+
+## Good practices
+- Reconcile clearing accounts monthly.
+- Use assignment fields consistently so automatic clearing works.

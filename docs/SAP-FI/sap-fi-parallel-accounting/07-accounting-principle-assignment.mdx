@@ -1,0 +1,56 @@
+---
+title: Accounting Principle Assignment
+description: Connecting ledgers to accounting rules
+---
+
+# Accounting Principle Assignment
+
+## Purpose
+An **accounting principle** names the set of rules (for example IFRS or local GAAP). Assigning it to ledgers lets other functions pick the right valuation for each ledger.
+
+## Configuration steps
+1. Define the accounting principles (key and description) in the IMG for Parallel Accounting.
+2. Assign each principle to a **ledger group** (usually a group with one ledger).
+3. Use the same ledger group in asset depreciation areas and in valuation areas.
+4. Test postings and valuation for each principle.
+
+## What uses the assignment
+| Function | How it uses the principle |
+|---|---|
+| Asset Accounting | Depreciation area posts to the ledger group of the principle |
+| Foreign currency valuation | Valuation area and method are per principle |
+| Material valuation | Different valuation where the setup allows |
+| Reporting | Principle names make ledger selection easier |
+
+## Assignment chain
+```mermaid
+flowchart LR
+    A["Accounting principle IFRS"] --> B["Ledger group IFRS"]
+    B --> C["Ledger 0L"]
+    B --> D["Depreciation area 01"]
+    B --> E["Valuation area IFRS"]
+    F["Accounting principle LGAAP"] --> G["Ledger group LGAAP"]
+    G --> H["Ledger L2"]
+    G --> I["Depreciation area 02"]
+    G --> J["Valuation area LGAAP"]
+```
+
+## Example mapping
+| Principle | Ledger group | Ledger | Depreciation area | Valuation area |
+|---|---|---|---|---|
+| IFRS | IFRS | 0L | 01 | IFRS |
+| Local GAAP | LGAAP | L2 | 02 | LGAAP |
+
+## Rules
+- A principle can be assigned to one ledger group at a time.
+- Use the principle consistently in all functions.
+- Do not rename principles after they are used in configuration without checking dependencies.
+
+## Governance
+Keep a matrix that shows principle, ledger, depreciation area, valuation method and owner. It helps new team members and auditors understand the setup.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Depreciation area cannot be assigned | Principle not linked to a ledger group |
+| Wrong valuation in a ledger | Valuation area uses another principle |

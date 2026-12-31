@@ -1,0 +1,59 @@
+---
+title: APM Fundamentals
+description: Purpose and architecture
+---
+
+# APM Fundamentals
+
+## Purpose
+**Advanced Payment Management (APM)** centralizes the handling of payments: it collects payment requests from many sources, determines the bank, applies approvals, creates the bank messages, tracks the status and supports reconciliation. It extends the classic payment run and Bank Communication Management (BCM).
+
+The scope and the names of apps and transactions depend on your release and licensing, so check what is available in your system.
+
+## Why it is used
+| Need | Benefit |
+|---|---|
+| Many source systems | One payment hub instead of separate bank interfaces |
+| Many banks and formats | Standard formats and routing rules |
+| Control and security | Central approval and audit trail |
+| Treasury visibility | Payment status and liquidity in one place |
+| Shared service center | Payments on behalf of group companies |
+
+## Architecture
+```mermaid
+flowchart LR
+    A["Source systems: S/4HANA, ECC, non-SAP"] --> B["Payment requests"]
+    B --> C["APM: validation and enrichment"]
+    C --> D["Routing: bank and account"]
+    D --> E["Approval"]
+    E --> F["Payment formats ISO 20022"]
+    F --> G["Bank connectivity"]
+    G --> H["Bank"]
+    H --> I["Status reports and statements"]
+    I --> C
+```
+
+## Main components
+| Component | Role |
+|---|---|
+| Payment requests | Input from the business |
+| Payment processing | Workflow from request to bank instruction |
+| Routing | Selects the house bank and account |
+| Approval | Authorization by one or more approvers |
+| Formats | pain.001 and local formats |
+| Connectivity | Channel to the bank |
+| Status and reconciliation | Feedback from the bank |
+| Bank account management | Central account master data |
+
+## Relation to the classic process
+| Classic | With APM |
+|---|---|
+| F110 posts and creates the file | F110 or other sources create payment requests, APM manages the rest |
+| Bank determination in FBZP | Routing rules in APM |
+| Separate approval in BCM | Central approval |
+| Manual follow-up of status | Status updates from the bank |
+
+## Key principles
+- One standard process for all payment sources.
+- No payment leaves without approval and a status.
+- Every status change is logged.

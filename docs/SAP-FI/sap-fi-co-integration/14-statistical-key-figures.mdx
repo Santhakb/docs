@@ -1,0 +1,63 @@
+---
+title: Statistical Key Figures
+description: Allocation bases
+---
+
+# Statistical Key Figures
+
+## Definition
+A **statistical key figure** (SKF) is a non-monetary value, such as headcount, floor area or number of PCs. It serves as a **basis for allocations** and as an indicator in reports.
+
+## Types
+| Type | Meaning |
+|---|---|
+| Fixed value | Stays valid until changed, for example floor area |
+| Total value | Valid for a period only, for example hours worked |
+
+## Transactions
+| Activity | T-code |
+|---|---|
+| Create, change, display | KK01, KK02, KK03 |
+| Plan values | KP46 |
+| Post actual values | KB31N |
+
+## How it is used
+```mermaid
+flowchart LR
+    A["Statistical key figure headcount"] --> B["Posted per cost center"]
+    B --> C["Assessment or distribution cycle"]
+    C --> D["Tracing factor"]
+    D --> E["Allocation in proportion to key figure"]
+```
+
+## Example
+Facility costs allocated by floor area.
+| Cost center | Area in square meters | Share |
+|---|---|---|
+| Sales | 500 | 50 percent |
+| Production | 300 | 30 percent |
+| Admin | 200 | 20 percent |
+| Total | 1,000 | 100 percent |
+
+A cost of 90,000 is distributed 45,000, 27,000 and 18,000.
+
+## Maintaining the values
+| Task | Frequency |
+|---|---|
+| Update headcount | Monthly or on change |
+| Update area | When premises change |
+| Check totals | Before each allocation run |
+
+## Reporting
+SKF values appear in cost center reports as indicators, such as cost per head or cost per square meter.
+
+## Controls
+- Define an owner for each key figure.
+- Document the source of the data.
+- Keep the same basis across periods for comparability.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Allocation is zero | Key figure not posted for the period |
+| Wrong shares | Outdated values |

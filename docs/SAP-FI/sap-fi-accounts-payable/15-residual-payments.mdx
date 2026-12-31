@@ -1,0 +1,45 @@
+---
+title: Residual Payments
+description: Remaining balance handling
+---
+
+# Residual Payments
+
+## Concept
+A **residual item** is created when a payment settles an invoice only in part. The original invoice is **cleared**, and a **new open item** for the remaining amount is created with the same terms and a link to the invoice.
+
+## Process in F-53
+1. Select the vendor and process open items.
+2. Select the invoice and enter the payment amount.
+3. The difference appears as an open amount.
+4. Choose **Residual items** in the difference handling and post.
+
+## Example
+Invoice 100,000, payment 70,000:
+
+| Item | Status |
+|---|---|
+| Original invoice 100,000 | Cleared |
+| Payment 70,000 | Cleared |
+| Residual item 30,000 | Open, same due date and terms |
+
+## Rules
+- The residual item keeps the reference to the original invoice.
+- Cash discount can apply to the paid part only.
+- Differences within tolerance are posted to a difference account, not as residual items.
+- Residual items can be paid later by F110 or manual payment.
+
+## Tolerances
+The tolerance group (OBA3) of the vendor decides whether a difference is accepted automatically or leaves a residual item.
+
+## Use cases
+| Case | Example |
+|---|---|
+| Short payment because of a quality claim | Pay the undisputed portion |
+| Installment agreement | Pay in several steps |
+| Payment on account | Customer or vendor agrees a lower payment |
+
+## Controls
+- Review residual items by age, since they remain on the vendor account.
+- Use a clear item text that explains the reason.
+- Avoid residual items for small differences; use tolerances instead.

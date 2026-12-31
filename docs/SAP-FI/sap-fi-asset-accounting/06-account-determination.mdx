@@ -1,0 +1,56 @@
+---
+title: Account Determination
+description: Connecting assets to G/L accounts
+---
+
+# Account Determination
+
+## Purpose
+Account determination tells the system which G/L accounts to post to for each asset class and depreciation area.
+
+## Configuration (AO90)
+| Element | Description |
+|---|---|
+| Chart of accounts | Operating chart of the company code |
+| Account determination key | Entered in the asset class |
+| Depreciation area | Each posting area is mapped separately |
+| Account assignments | Cost, depreciation and disposal accounts |
+
+## Accounts to assign
+| Account | Purpose |
+|---|---|
+| Acquisition and production costs | Balance sheet account for cost |
+| Accumulated ordinary depreciation | Balance sheet contra account |
+| Accumulated unplanned depreciation | Optional separate account |
+| Revaluation and write-up accounts | Where used |
+| Depreciation expense | P&L accounts with cost center required |
+| Asset purchase clearing | Used in non-integrated acquisitions |
+| Revenue from asset sale | Proceeds from sales |
+| Gain on asset sale | Gain account |
+| Loss on asset sale or retirement | Loss account |
+| Clearing for asset retirement | Intermediate account |
+
+## Reconciliation accounts
+The cost and accumulated depreciation accounts are **reconciliation accounts for account type Assets**. They cannot be posted to manually.
+
+## Setup steps
+1. Create the G/L accounts and mark them as asset reconciliation accounts where needed.
+2. Define the account determination key (for example with the chart of accounts).
+3. Assign the key to each asset class.
+4. Assign accounts per depreciation area in AO90.
+5. Test with an acquisition, depreciation and retirement.
+
+## Design example
+| Class | Cost account | Accumulated depreciation | Depreciation expense |
+|---|---|---|---|
+| Machinery | 150000 | 155000 | 650000 |
+| Vehicles | 151000 | 156000 | 651000 |
+
+## Parallel areas
+Each area that posts to the G/L needs its own account set, or the same accounts can be shared where the ledgers separate the values.
+
+## Common issues
+| Message idea | Cause |
+|---|---|
+| Account not determined | Missing assignment for the area or key |
+| Posting to wrong account | Wrong key in the asset class |

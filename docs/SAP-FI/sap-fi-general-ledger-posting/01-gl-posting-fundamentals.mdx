@@ -1,0 +1,48 @@
+---
+title: G/L Posting Fundamentals
+description: Accounting posting concepts
+---
+
+# G/L Posting Fundamentals
+
+## What a posting is
+A posting records a business event as an **accounting document** whose debits equal its credits. It updates the general ledger in real time.
+
+## Sources of postings
+| Source | Example |
+|---|---|
+| Manual entry | Journal entry for an accrual or correction |
+| Subledgers | Vendor invoice, customer payment, asset acquisition |
+| Logistics | Goods receipt (MM), billing (SD) |
+| Controlling | Allocations and settlements |
+| Interfaces | Payroll, bank, external systems |
+| Mass programs | Depreciation, valuation, recurring entries |
+
+## Posting flow
+1. Enter header and line items.
+2. System checks: period open, accounts exist and are not blocked, field status, tax, authorization.
+3. Validation and substitution rules run.
+4. Document is simulated (optional) and shown.
+5. On posting, a document number is assigned and ledgers are updated.
+6. Open items, tax and CO assignments are created where relevant.
+
+## Posting checks
+| Check | Example error |
+|---|---|
+| Balance | Document does not balance |
+| Period | Posting period is not open |
+| Master data | Account is blocked for posting |
+| Field control | Cost center is required |
+| Authorization | No authorization for company code |
+| Currency | Account only managed in currency xxx |
+
+## What a posting updates
+- Accounting document (BKPF) and line items in the Universal Journal (ACDOCA)
+- G/L balances (calculated in real time)
+- Open items of customers, vendors and open item accounts
+- Cost center and profit center reports (same journal)
+
+## Key rules
+- Debits equal credits in each document, and in each company code.
+- Posted documents are never deleted; they are reversed.
+- Reconciliation accounts are updated only through subledger postings.

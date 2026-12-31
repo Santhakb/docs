@@ -1,0 +1,59 @@
+---
+title: Currency Types
+description: Document, local and group currencies
+---
+
+# Currency Types
+
+## Overview
+S/4HANA stores several amounts for each line item. Each amount belongs to a **currency type**.
+
+| Currency | Description |
+|---|---|
+| Transaction (document) currency | Entered by the user, one per document |
+| Company code (local) currency | Currency type 10, always available |
+| Group currency | Currency type 30, for group reporting |
+| Hard currency | Currency type 40, for countries with high inflation |
+| Global company currency | Currency type 50, from the company assignment |
+| Freely defined currencies | Additional types for specific needs |
+
+Up to ten currencies can be kept in the Universal Journal for each ledger.
+
+## How amounts relate
+```mermaid
+flowchart TD
+    A["Document currency USD 1,000"] --> B["Company code currency INR 83,000 type 10"]
+    A --> C["Group currency EUR 900 type 30"]
+    A --> D["Hard currency USD 1,000 type 40"]
+    B --> E["Ledger 0L"]
+    C --> E
+    D --> E
+```
+
+## Settings by ledger
+Each ledger has its own currency settings. The leading ledger uses the company code currency and, where defined, the group currency. Non-leading ledgers can use other currencies for local rules.
+
+| Item | Leading ledger | Non-leading ledger |
+|---|---|---|
+| Company code currency | Mandatory | Mandatory |
+| Group currency | Optional | Optional |
+| Additional currencies | Optional | Optional |
+
+## Source of translation
+Each currency type is defined with:
+- A **source currency**: translation from the document currency or from the local currency.
+- An **exchange rate type** for the translation.
+- A **date** for the translation (for example posting date).
+
+## Use of currency types
+| Currency type | Typical use |
+|---|---|
+| Local | Statutory books, tax |
+| Group | Consolidation and group reporting |
+| Hard | Inflationary economies |
+| Transaction | Open item management in foreign currency |
+
+## Rules
+- The company code currency cannot be changed after postings exist.
+- The set of currency types of a ledger should be agreed before go-live.
+- Reports must always state the currency type used.

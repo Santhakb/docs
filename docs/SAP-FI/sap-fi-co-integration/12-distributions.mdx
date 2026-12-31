@@ -1,0 +1,61 @@
+---
+title: Distributions
+description: Allocating original cost elements
+---
+
+# Distributions
+
+## Concept
+A **distribution** passes costs from a sender to receivers **with their original primary cost elements**. The receiver sees the same cost types as the sender had, such as rent or salaries.
+
+## Transactions
+| Activity | T-code |
+|---|---|
+| Create, change and display cycle | KSV1, KSV2, KSV3 |
+| Execute distribution | KSV5 |
+
+## Assessment and distribution compared
+```mermaid
+flowchart LR
+    A["Sender costs: rent 90,000"] --> B["Distribution"]
+    B --> C["Receivers see rent"]
+    A --> D["Assessment"]
+    D --> E["Receivers see assessment cost element"]
+```
+
+| Aspect | Assessment | Distribution |
+|---|---|---|
+| Cost element at receiver | Secondary cost element | Original primary cost element |
+| Detail at receiver | Total only | Original cost types |
+| Use | Service cost centers | Shared costs that must keep their nature |
+
+## Example
+Rent of 90,000 on a facility cost center, distributed by area: Sales 50, Production 30, Admin 20 percent.
+| Receiver | Share | Rent received |
+|---|---|---|
+| Sales | 50 percent | 45,000 |
+| Production | 30 percent | 27,000 |
+| Admin | 20 percent | 18,000 |
+
+The receivers' reports show rent, not an allocation line.
+
+## Posting
+Receivers are debited with the original cost element, and the sender is credited with the same element.
+
+## Use cases
+| Case | Reason |
+|---|---|
+| Shared facility costs | Receivers need to see rent and utilities |
+| Costs that must stay visible by type | Budget control per cost element |
+| Reposting after a wrong assignment | Correction |
+
+## Good practices
+- Choose distribution when the cost type matters to the receiver.
+- Use the same receiver groups as for assessments.
+- Reverse and rerun if the cycle needs to be corrected.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Receiver sees secondary cost element | Wrong method used |
+| Cost element missing at receiver | Not allowed for the receiver account assignment |

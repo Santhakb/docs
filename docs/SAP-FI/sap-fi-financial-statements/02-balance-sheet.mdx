@@ -1,0 +1,59 @@
+---
+title: Balance Sheet
+description: Assets, liabilities and equity
+---
+
+# Balance Sheet
+
+## Structure
+The balance sheet shows the financial position at a date.
+
+```text
+ASSETS
+ Non-current assets: property, plant and equipment, intangibles, investments
+ Current assets: inventory, trade receivables, cash and bank, other
+EQUITY AND LIABILITIES
+ Equity: share capital, reserves, retained earnings, current year result
+ Non-current liabilities: long-term loans, provisions
+ Current liabilities: trade payables, short-term loans, tax payable, accruals
+```
+
+## Equation
+Total assets equal total equity plus liabilities.
+
+## Example
+| Item | Amount |
+|---|---|
+| Fixed assets | 5,000,000 |
+| Inventory | 1,200,000 |
+| Receivables | 1,800,000 |
+| Cash and bank | 500,000 |
+| **Total assets** | **8,500,000** |
+| Share capital and reserves | 4,000,000 |
+| Current year profit | 800,000 |
+| Long-term loans | 2,000,000 |
+| Payables and other current liabilities | 1,700,000 |
+| **Total equity and liabilities** | **8,500,000** |
+
+## How SAP produces it
+- Balance sheet accounts (G/L account type Balance Sheet) are assigned to nodes of the **financial statement version**.
+- The **current year result** is calculated from the P&L accounts and shown on a result line.
+- Opening balances come from the balance carryforward in period 0.
+- The report is available in F.01 and Fiori apps for financial statements.
+
+## Presentation rules
+| Case | Treatment |
+|---|---|
+| Debit balance on a payable account | Shown as an asset (reclassified) |
+| Credit balance on a receivable | Shown as a liability |
+| Bank overdraft | Shown as a liability |
+| Current vs non-current | By remaining term, supported by F101 and account design |
+
+## Dimensions
+Run the balance sheet by company code, ledger, currency, profit center and segment (with document splitting).
+
+## Checks
+- Total assets equal total equity and liabilities.
+- Unassigned items node is empty.
+- Subledger balances agree with reconciliation accounts.
+- The result line equals the P&L result.

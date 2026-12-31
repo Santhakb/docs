@@ -1,0 +1,56 @@
+---
+title: Account Groups
+description: G/L account classification
+---
+
+# Account Groups
+
+## Role in determination
+**G/L account groups** classify accounts and control master data. For automatic accounts they ensure that the accounts have the right settings and cannot be used wrongly.
+
+## Typical settings for automatic accounts
+| Account class | Settings |
+|---|---|
+| Inventory and GR/IR | Balance sheet, open item management for GR/IR, post automatically only |
+| Reconciliation accounts | Reconciliation type, post automatically only |
+| Tax accounts | Tax category none, post automatically only |
+| Revenue accounts for billing | P&L, primary cost or revenue |
+| Price difference accounts | P&L, cost element where needed |
+| Bank clearing accounts | Open item management, line item display |
+
+## Post automatically only
+The master data flag **post automatically only** blocks manual postings, while system-generated postings from determination still work.
+
+```mermaid
+flowchart LR
+    A["Account group Automatic accounts"] --> B["Number range reserved"]
+    A --> C["Field status: no cost center, no tax code"]
+    A --> D["Post automatically only"]
+    D --> E["Manual posting blocked"]
+    D --> F["Postings from MM, SD, assets, tax allowed"]
+```
+
+## Design
+| Group | Purpose | Example number range |
+|---|---|---|
+| Automatic accounts | Targets of determination | Reserved block |
+| Balance sheet accounts | General balance sheet | Separate block |
+| P&L accounts | Revenue and expenses | Separate block |
+
+Ranges are examples; use your own.
+
+## Benefits
+- Users cannot post directly to accounts such as GR/IR, tax or reconciliation accounts.
+- Master data is consistent for all accounts of the same class.
+- Audit sees clear groups of system accounts.
+
+## Controls
+- New automatic accounts are created only with the right group.
+- Regular report of accounts with post automatically only.
+- Review manual postings to accounts that should be automatic.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Manual posting to GR/IR possible | Flag not set |
+| Automatic posting rejected | Field status requires a field the system cannot fill |

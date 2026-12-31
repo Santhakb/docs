@@ -1,0 +1,57 @@
+---
+title: Customer Aging
+description: Overdue customer invoices
+---
+
+# Customer Aging
+
+## Purpose
+Aging groups open receivables by how long they have been overdue. It shows collection risk, supports dunning and provides input for provisions.
+
+## Typical buckets
+| Bucket | Meaning |
+|---|---|
+| Not yet due | Due in the future |
+| 1 to 30 days overdue | Recently overdue |
+| 31 to 60 days overdue | Overdue |
+| 61 to 90 days overdue | Seriously overdue |
+| Over 90 days | Critical |
+
+## Reports
+| Report | Use |
+|---|---|
+| FBL5N with aging layout | Line items with due date and days overdue |
+| S_ALR_87012168 | Due date analysis for open items |
+| Fiori AR analytics | Overdue receivables, aging and collection |
+
+## Calculation basis
+- **Net due date** from baseline date and payment terms.
+- **Key date** of the report.
+- Amounts in document or local currency.
+
+## Use cases
+| Use | Example |
+|---|---|
+| Collections | Prioritize customers and items |
+| Provisioning | Apply loss rates to buckets |
+| Credit decisions | Review customers with growing overdue items |
+| Cash forecasting | Expected receipts by due date |
+| Month-end | Compare aging to the receivables reconciliation account |
+
+## Metrics
+| Metric | Meaning |
+|---|---|
+| Days sales outstanding (DSO) | Average time to collect |
+| Overdue percentage | Share of receivables past due |
+| Average days late | Payment behavior |
+
+## Points to watch
+- Disputed items appear in aging but may be blocked for dunning.
+- Partial payments leave the invoice at the full amount.
+- Credit memos and on-account payments reduce net exposure.
+- Wrong baseline dates distort the result.
+
+## Controls
+- Review weekly with the collections team.
+- Escalate items over 90 days with an owner and a plan.
+- Reconcile the report total to the reconciliation account.

@@ -1,0 +1,61 @@
+---
+title: Depreciation Posting
+description: Periodic depreciation
+---
+
+# Depreciation Posting
+
+## Process
+Depreciation is calculated by the system and posted by a **depreciation run**, normally monthly.
+
+## Transaction
+**AFAB** executes the depreciation run.
+
+## Parameters
+| Parameter | Meaning |
+|---|---|
+| Company code | Entity |
+| Fiscal year | Year of the run |
+| Posting period | Period to be posted |
+| Reason for the run | Planned posting run, repeat run, restart, or list only |
+| Test run | Simulation without posting |
+| Selection | Assets, classes, areas |
+
+## Accounting entry
+Monthly depreciation of 5,000 on a machine:
+| Account | Debit | Credit |
+|---|---|---|
+| Depreciation expense (cost center) | 5,000 | |
+| Accumulated depreciation | | 5,000 |
+
+The document type is normally AF. The expense is posted to the cost center of the asset, valid on the posting date.
+
+## Sequence of a run
+1. Make sure all acquisitions and retirements of the period are posted.
+2. Open the asset period if needed.
+3. Run a **test run** and check the log.
+4. Run the **planned posting run**.
+5. Review the list and errors, and run a **repeat run** for failed assets.
+
+## What the program checks
+- The previous periods have been posted.
+- The posting period is open in FI and AA.
+- Cost centers are valid and not locked.
+- Account determination exists.
+
+## Unplanned depreciation
+Use **ABAA** for manual depreciation, for example impairment, in a posting area. It is separate from planned depreciation.
+
+## Reports
+| Report | Use |
+|---|---|
+| Depreciation run log and lists | Results of the run |
+| Asset history sheet | Values by area over the year |
+| Depreciation forecast reports | Future depreciation |
+| Fiori asset reports | Balances and depreciation |
+
+## Controls
+- Schedule the run on the closing calendar.
+- Review the log for errors and warnings.
+- Reconcile depreciation postings with the G/L (see Asset Reconciliation).
+- Do not post depreciation for future periods in advance.

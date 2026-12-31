@@ -1,0 +1,59 @@
+---
+title: Electronic Bank Statement
+description: Importing bank statements
+---
+
+# Electronic Bank Statement
+
+## Purpose
+The **electronic bank statement (EBS)** imports the bank's account statement and posts the items automatically, including clearing of customer and vendor open items.
+
+## Formats
+| Format | Description |
+|---|---|
+| MT940 | SWIFT end-of-day statement |
+| CAMT.053 | ISO 20022 XML end-of-day statement |
+| BAI2 | Common in the US |
+| MultiCash and local formats | Used by some banks and countries |
+
+## Process
+| Step | Description |
+|---|---|
+| 1. Receive | File arrives from the bank by upload or secure transfer |
+| 2. Import | FF_5 or the Fiori import app reads the file |
+| 3. Check | Account, statement number and balances are checked |
+| 4. Interpret | Search strings and algorithms identify customers, vendors and invoices |
+| 5. Post | Posting rules create the accounting documents |
+| 6. Post-process | FEBA handles unmatched items |
+
+## Statement structure
+| Level | Content |
+|---|---|
+| Header | Bank, account, statement date and number, opening and closing balance |
+| Line items | Amount, value date, bank reference, external transaction code, note to payee |
+
+## Checks during import
+- The opening balance equals the previous closing balance.
+- The statement number is the next one in sequence.
+- The account exists in the configuration.
+- The statement is not a duplicate.
+
+## Posting results
+| Posting area | Posting |
+|---|---|
+| 1 | Bank main account against clearing or G/L accounts |
+| 2 | Subledger clearing of customer or vendor items |
+
+## Status of items
+| Status | Meaning |
+|---|---|
+| Posted and cleared | Fully processed |
+| Posted, not cleared | Needs matching |
+| Not posted | Needs post-processing |
+
+## Controls
+- Automate file transfer and monitor missing statements.
+- Monitor the auto-posting rate and the number of manual items.
+- Retain the original file for audit.
+
+See the Electronic Bank Statement section of the course for the full configuration.

@@ -1,0 +1,51 @@
+---
+title: G/L Reconciliation
+description: Verify G/L balances
+---
+
+# G/L Reconciliation
+
+## Aim
+Confirm that each significant balance sheet account is supported by external or subledger evidence, and that clearing and suspense accounts are explained.
+
+## Reconciliation matrix
+| Account type | Evidence | Frequency | Owner |
+|---|---|---|---|
+| Bank accounts | Bank statements | Monthly or daily | Treasury |
+| Receivables and payables | Subledger reports | Monthly | AR, AP |
+| Assets | Asset reconciliation (ABST2) | Monthly | Asset accounting |
+| Inventory | Stock valuation report | Monthly | Inventory accounting |
+| GR/IR | MB5S | Monthly | AP and purchasing |
+| Tax accounts | Tax return and tax reports | Monthly | Tax |
+| Payroll liabilities | Payroll reports | Monthly | HR finance |
+| Accruals and provisions | Supporting schedules | Monthly | G/L accounting |
+| Intercompany | Partner confirmations | Monthly | Group accounting |
+| Loans and equity | Statements and agreements | Quarterly | Treasury |
+
+## Accounts to check each month
+| Account | What it should show |
+|---|---|
+| Bank clearing accounts | Items in transit only |
+| Suspense and transitory accounts | Zero or explained items |
+| Cash discount clearing | Zero |
+| Tax clearing | Zero after posting the return |
+| Allocation and offset accounts | Zero |
+| Rounding and difference accounts | Small, reviewed amounts |
+
+## Process
+1. Run the trial balance.
+2. Identify accounts above the materiality threshold or with unusual movements.
+3. Compare each account to its evidence.
+4. Investigate differences and post corrections.
+5. Record the result and sign-off in the reconciliation tool or file.
+
+## Documentation
+Each reconciliation shows the balance per G/L, the balance per evidence, reconciling items with reasons and the sign-off with date.
+
+## Controls
+- Preparer and reviewer are different people.
+- Items older than a set number of days require action.
+- Exceptions are tracked and escalated.
+
+## Tools
+Use FAGLB03, FBL3N and the Fiori trial balance with filters for open items. Use the Financial Closing Cockpit to track completion.

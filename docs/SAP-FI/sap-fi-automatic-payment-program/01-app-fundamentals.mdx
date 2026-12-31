@@ -1,0 +1,51 @@
+---
+title: APP Fundamentals
+description: Purpose and payment automation
+---
+
+# APP Fundamentals
+
+## Purpose
+The **automatic payment program (APP)** pays many supplier items in one run. It selects open items that are due, decides how and from which bank to pay, posts the payment documents, clears the invoices and creates the files or forms for the bank.
+
+## Transaction and configuration
+| Task | T-code |
+|---|---|
+| Run the payment program | F110 |
+| Configure the program | FBZP |
+| Maintain house banks and accounts | FI12 |
+| Payment medium administration | FDTA |
+
+## The four stages of a run
+| Stage | What happens |
+|---|---|
+| 1. Parameters | Run date, identification, company codes, payment methods, selection |
+| 2. Proposal | The program selects items and determines method and bank, nothing is posted |
+| 3. Payment run | Payment documents are posted and items cleared |
+| 4. Payment media | Files, checks and advice notes are created |
+
+## What the program decides
+For each open item it checks:
+1. Is the item due, or would the cash discount date expire before the next run?
+2. Is the item or vendor blocked?
+3. Is there a valid **payment method** (item, vendor, company code, country)?
+4. Is there a usable **house bank** and bank account (bank determination)?
+5. Can items be grouped into one payment per vendor?
+
+## Configuration levels (FBZP)
+| Level | Content |
+|---|---|
+| All company codes | Sending and paying company codes, special rules |
+| Paying company codes | Minimum amounts, forms, tolerances, grace periods |
+| Payment methods in country | Methods allowed and required data |
+| Payment methods in company code | Limits, medium, clearing |
+| Bank determination | Ranking, accounts, amounts, value date |
+
+## Results
+- Payment documents (type ZP or KZ) that debit the vendor and credit the bank or clearing account.
+- Cleared invoices and credit memos.
+- Payment files or printouts and payment advice notes.
+- Logs and the payment data tables for audit.
+
+## Benefits
+Speed, consistent rules, discount capture, fewer manual errors and strong control through proposal review and approval.

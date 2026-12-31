@@ -1,0 +1,54 @@
+---
+title: Tax Exemptions
+description: Zero-rated and exempt transactions
+---
+
+# Tax Exemptions
+
+## Categories
+| Category | Meaning | Input tax recovery |
+|---|---|---|
+| Taxable | Normal tax rate applies | Recoverable |
+| Zero-rated | Taxable at 0 percent, reported in the return | Recoverable |
+| Exempt | No tax charged and no recovery of related input tax | Not recoverable or partly |
+| Out of scope | Not subject to the tax at all | Not recoverable |
+
+## Typical examples
+| Category | Examples |
+|---|---|
+| Zero-rated | Exports, supplies to special economic zones (where the law applies) |
+| Exempt | Certain financial, health and education services |
+| Out of scope | Dividends, transactions outside the territory |
+
+## Configuration
+| Item | Description |
+|---|---|
+| Tax codes with 0 percent | Separate codes for zero-rated, exempt and out of scope |
+| Customer tax classification | Taxable, exempt, zero rated |
+| Material tax classification | Taxable, exempt, zero rated |
+| Exemption certificates | Maintained for customers where required |
+| Account determination | Separate accounts or return lines for each category |
+
+## Why separate codes matter
+Return forms usually ask for zero-rated, exempt and out-of-scope sales in separate boxes. Using one 0 percent code for all hides the difference and causes wrong returns.
+
+## Impact on input tax
+A business that makes exempt supplies may not recover input tax on related costs. This needs a partial exemption calculation and, in some cases, non-deductible tax codes.
+
+## Evidence
+| Case | Evidence |
+|---|---|
+| Export | Shipping and customs documents |
+| Exemption certificate | Valid certificate on file |
+| Special zone supply | Registration and approval documents |
+
+## Controls
+- Review 0 percent postings monthly.
+- Check that evidence exists before treating a sale as zero-rated.
+- Update tax classifications when rules change.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Tax charged on an exempt customer | Classification missing in master data |
+| Zero-rated sale reported as exempt | Wrong tax code |

@@ -1,0 +1,61 @@
+---
+title: Grace Period
+description: Additional time before dunning
+---
+
+# Grace Period
+
+## Concept
+A **grace period** gives the customer extra days after the due date before an item counts as overdue for dunning. It covers delays in the mail and in bank processing.
+
+## Types of settings
+| Setting | Meaning |
+|---|---|
+| Grace period for line items | Days added to the net due date before the item is considered overdue |
+| Minimum days in arrears for the account | Arrears needed before the customer is dunned at all |
+| Days in arrears per level | Arrears needed for each level |
+
+Both are set in the dunning procedure (FBMP).
+
+## How the dates work
+```mermaid
+flowchart LR
+    A["Net due date"] --> B["Grace period 3 days"]
+    B --> C["Item counts as overdue"]
+    C --> D["Days in arrears counted from here"]
+    D --> E["Level rules apply"]
+```
+
+## Example
+Invoice due on 1 March. Grace period of 3 days. Level 1 needs 5 days in arrears, counted from the due date in this sample.
+| Date | Status |
+|---|---|
+| 1 to 3 March | Within the grace period, not overdue for dunning |
+| 4 March | Item counts as overdue for dunning (arrears 3 days) |
+| 6 March | Arrears reach 5 days, so level 1 can be reached |
+
+How arrears are counted (from the due date or after the grace period) depends on the procedure settings. Confirm this with a test run before go-live.
+
+## Why use it
+| Reason | Benefit |
+|---|---|
+| Avoid dunning customers who paid but whose payment is in transit | Better relations |
+| Avoid dunning small delays | Fewer letters |
+| Align with the customer's payment practice | Reduces disputes |
+
+## Choosing values
+| Customer type | Suggested handling |
+|---|---|
+| Large key accounts | Longer grace periods or a separate procedure |
+| Small customers | Short grace period |
+| Government customers | Policy based, longer grace |
+
+## Controls
+- Review grace periods during credit policy changes.
+- Check dunning results against expectations with a test run.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Customer not selected although the invoice is overdue | Within the grace period |
+| Customers dunned too early | Grace period too short |

@@ -1,0 +1,41 @@
+---
+title: Document Date
+description: Original transaction date
+---
+
+# Document Date
+
+## Definition
+The **document date** is the date on the original business document, for example the date printed on a supplier invoice or a receipt.
+
+## Where it is used
+| Use | Description |
+|---|---|
+| Baseline for payment terms | Default baseline date for customer and vendor items can be the document date |
+| Due date and cash discount | Calculated from the baseline date |
+| Tax reporting | Some countries require the invoice date |
+| Audit | Matches the accounting entry to the paper or electronic document |
+| Exchange rate | Optionally used as the translation date |
+
+## Default and entry
+- Default value is the current date.
+- It can be changed by the user.
+- Document date can differ from the posting date.
+
+## Example
+A vendor invoice dated 28 March arrives on 3 April.
+- Document date: 28 March
+- Posting date: 31 March (if the period is open) or 3 April
+- Due date: calculated from the baseline date set in the payment terms
+
+## Rules
+- The document date does not determine the posting period; the posting date does.
+- It is stored in BKPF as BLDAT.
+- Some document change rules allow changes to the document date only before posting, not after.
+
+## Controls
+- Validate that document date is not in the far future.
+- Use validation rules where the business requires the invoice date within a time window of the posting date.
+
+## Related topics
+Posting date, entry date and the payment terms topics in the AP and AR sections.

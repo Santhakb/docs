@@ -1,0 +1,50 @@
+---
+title: Payment Terms
+description: Due dates and cash discounts in the payment program
+---
+
+# Payment Terms
+
+## What the program reads
+For each invoice the program uses the **baseline date**, the **payment terms** and the **cash discount** data stored in the item to calculate:
+- The first cash discount date and percentage
+- The second cash discount date and percentage
+- The net due date
+
+## Selection rule
+| Situation | Result |
+|---|---|
+| Net due date before the next payment date | Item is paid in this run |
+| Cash discount date before the next payment date | Item is paid in this run to get the discount |
+| Neither | Item is not paid yet |
+
+## Example
+Terms 2 percent in 10 days, net 30. Baseline date 1 March. Discount date is 11 March, net due date is 31 March.
+
+| Run date | Next payment date | Result |
+|---|---|---|
+| 10 March | 17 March | Paid now with discount, because the discount date (11 March) falls before the next run |
+| 17 March | 24 March | Not paid, the discount is gone and the net date (31 March) is after the next run |
+| 24 March | 7 April | Paid now, because the net date (31 March) falls before the next run |
+
+Use the additional log of the payment run to see why an item was or was not selected.
+
+## Settings in the paying company code
+| Setting | Use |
+|---|---|
+| Grace periods | Days added or subtracted for due date handling |
+| Maximum cash discount | Limit of discount the program may take |
+| Special rules for discount | Take discount only if it exceeds a percentage |
+
+## Cash discount in the payment document
+The paid amount is net of the discount. The discount is posted to the cash discount received account, and tax is adjusted according to the tax code.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Item paid too early | Next payment date is far in the future |
+| Discount not taken | Next payment date is after the discount date |
+| Wrong due date | Baseline date or terms were changed on the item |
+
+## Controls
+Review the payment terms on the proposal, since errors here directly change cash timing.

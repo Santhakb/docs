@@ -1,0 +1,55 @@
+---
+title: Zero-Balance Clearing
+description: Balancing by splitting characteristic
+---
+
+# Zero-Balance Clearing
+
+## Concept
+Every **zero-balance** characteristic must balance to zero in each document. If lines for one profit center are not balanced after splitting, the system creates **clearing lines** on the **zero-balance clearing account**.
+
+## Example
+G/L posting between two profit centers:
+| Line | Account | Profit center | Amount |
+|---|---|---|---|
+| 1 | Expense | A | 10,000 Dr |
+| 2 | Revenue | B | 10,000 Cr |
+
+Profit center A has a debit of 10,000, and B a credit of 10,000, so neither balances alone. The system adds clearing lines:
+| Line | Account | Profit center | Amount |
+|---|---|---|---|
+| 3 | Clearing account | A | 10,000 Cr |
+| 4 | Clearing account | B | 10,000 Dr |
+
+Now each profit center is balanced. The clearing account is zero overall, as the two lines net out.
+
+## Flow
+```mermaid
+flowchart TD
+    A["Document after splitting"] --> B{"Each profit center balanced?"}
+    B -->|Yes| C["No clearing lines"]
+    B -->|No| D["Create clearing lines on zero-balance account"]
+    D --> E["Each profit center balances to zero"]
+    E --> F["Clearing account nets to zero"]
+```
+
+## Setup
+| Item | Description |
+|---|---|
+| Zero-balance clearing account | G/L account defined for document splitting |
+| Item category | The clearing account is its own item category |
+| Characteristics | Zero-balance flags on profit center and segment |
+
+## Reporting meaning
+The clearing account balance per profit center shows **inter-profit-center transfers**. It is useful for analysis and should be explained at close.
+
+## Controls
+- Review the clearing account per profit center each month.
+- Avoid large postings across profit centers without a reason.
+- Reconcile the clearing account to the list of transfers.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Clearing account missing | Not defined in the configuration |
+| Unexpected clearing lines | Manual postings with different profit centers |

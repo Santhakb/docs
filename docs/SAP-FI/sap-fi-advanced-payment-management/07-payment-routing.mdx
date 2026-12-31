@@ -1,0 +1,64 @@
+---
+title: Payment Routing
+description: Routing payments to banks
+---
+
+# Payment Routing
+
+## Concept
+**Payment routing** decides **which house bank and bank account** sends each payment, and in which format. It replaces or extends the bank determination in the payment program.
+
+## Inputs
+| Input | Use |
+|---|---|
+| Paying company or factory | Which entity's accounts are available |
+| Payment method | Transfer, direct debit, cheque |
+| Currency | Account in the same currency |
+| Country of the beneficiary | Domestic or cross-border |
+| Amount | Limits and cost optimization |
+| Urgency | Same-day services |
+| Bank availability | Cut-off times and holidays |
+
+## Routing logic
+```mermaid
+flowchart TD
+    A["Payment instruction"] --> B["Select rule set for paying entity"]
+    B --> C{"Currency and country"}
+    C -->|"INR domestic"| D["Bank A, account INR"]
+    C -->|"USD"| E["Bank B, account USD"]
+    C -->|"EUR"| F["Bank C, account EUR"]
+    C -->|"Other"| G["Default global bank"]
+    D --> H{"Funds and cut-off OK?"}
+    E --> H
+    F --> H
+    G --> H
+    H -->|Yes| I["Send"]
+    H -->|No| J["Fallback bank or next day"]
+```
+
+## Rules
+| Rule | Example |
+|---|---|
+| By currency | USD to the USD account |
+| By country | Local payments through the local bank |
+| By amount | Large payments by the cheapest channel |
+| By priority | Urgent through the fast channel |
+| Fallback | Second bank if the first cannot process |
+
+## Maintenance
+- Routing rules are maintained centrally and documented.
+- Each house bank account needs the bank format and connectivity set up.
+- Test every rule with sample payments.
+
+## Benefits
+| Benefit | Description |
+|---|---|
+| Lower cost | Choose the best bank per payment |
+| Resilience | Alternative bank if a channel fails |
+| Compliance | Keep local payments local where the law needs it |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No bank found | Missing rule or account for the currency |
+| Payment through an unexpected bank | Rule order or priority |

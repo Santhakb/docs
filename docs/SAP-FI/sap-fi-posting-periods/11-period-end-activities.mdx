@@ -1,0 +1,49 @@
+---
+title: Period-End Activities
+description: Closing and reopening periods
+---
+
+# Period-End Activities
+
+## Month-end sequence
+| Step | Activity | Tool |
+|---|---|---|
+| 1 | Finish operational postings, check parked documents | FBV0 |
+| 2 | Recurring entries | F.14 |
+| 3 | Accruals and deferrals | FBS1 |
+| 4 | Depreciation | AFAB |
+| 5 | GR/IR and inventory valuation | MR11, material ledger |
+| 6 | Foreign currency valuation | FAGL_FCV |
+| 7 | CO allocations | Cycles for assessment and distribution |
+| 8 | Reclassification of receivables and payables | F101 |
+| 9 | Reconcile subledgers, bank and intercompany | Reports for each area |
+| 10 | Review trial balance and financial statements | Fiori, F.01 |
+| 11 | Close periods in FI, MM and CO | OB52, MMPV, OKP1 |
+
+Use the Financial Closing Cockpit to schedule and track the tasks.
+
+## Reopening a period
+Sometimes a closed period must be reopened to correct an error.
+
+| Step | Action |
+|---|---|
+| 1 | Document the reason and get approval |
+| 2 | Open the period in OB52 for the needed account types, ideally interval 2 for selected users |
+| 3 | Post the correction |
+| 4 | Rerun dependent programs (valuation, depreciation, allocations) if affected |
+| 5 | Update the reconciliations and reports |
+| 6 | Close the period again and record the time it was open |
+
+## Rules
+- Rerun valuation and allocation programs only after the correction and in the right order.
+- Check subsequent periods, because balances carry forward.
+- Notify report owners and consolidation teams if figures changed.
+- For a prior fiscal year, rerun the balance carryforward after the correction.
+
+## Controls
+- Keep a log of reopenings.
+- Track the number of reopenings and the reasons, to improve the process.
+- Limit reopening rights to a small group.
+
+## Reports to retain
+Trial balance, balance sheet, P&L, reconciliation sheets, list of manual postings and approvals.

@@ -1,0 +1,62 @@
+---
+title: Troubleshooting
+description: Missing characteristics and balancing issues
+---
+
+# Troubleshooting
+
+## Diagnosis tree
+```mermaid
+flowchart TD
+    A["Posting fails or result is wrong"] --> B{"Document type classified?"}
+    B -->|No| C["Classify document type for splitting"]
+    B -->|Yes| D{"Accounts classified into item categories?"}
+    D -->|No| E["Classify G/L accounts"]
+    D -->|Yes| F{"Rule exists for each item category?"}
+    F -->|No| G["Add or correct splitting rule"]
+    F -->|Yes| H{"Base lines have profit center?"}
+    H -->|No| I["Fix derivation or add default assignment"]
+    H -->|Yes| J{"Zero-balance clearing account defined?"}
+    J -->|No| K["Define clearing account"]
+    J -->|Yes| L["Check rounding and special cases"]
+```
+
+## Common problems
+| Symptom | Likely cause |
+|---|---|
+| No business transaction found | Document type not classified |
+| Account has no item category | G/L account not classified for splitting |
+| No splitting rule for an item category | Variant or rule incomplete |
+| Profit center is mandatory but empty | No derivation and no default |
+| Balance by profit center not zero | Clearing account missing or lines excluded |
+| Large balance on dummy profit center | Missing derivation of profit center for expenses or assets |
+| Payment posted on the default profit center | Clearing items not split, or payment on account |
+| Tax lines not split | Tax account item category not set |
+| Different splitting in two company codes | Different configuration or method |
+
+## Step-by-step analysis
+1. Simulate or display the document in the **general ledger view** and note the split lines.
+2. Check the **document type** classification.
+3. Check the **item categories** of the accounts used.
+4. Check the **splitting rules** and the base item categories for the transaction and variant.
+5. Check the **profit center** on expense, revenue and asset lines, and on the cost center or asset master.
+6. Check the **default account assignment** and the **zero-balance clearing account**.
+7. Test again with a new document.
+
+## Typical fixes
+| Problem | Fix |
+|---|---|
+| Missing classification | Add document type or account classification in the IMG |
+| Missing rule | Add or adapt a rule in the variant |
+| Missing profit center | Correct master data or derivation |
+| Wrong default | Change the default value |
+| Wrong results in old documents | Use reversal and repost after the fix, if allowed |
+
+## Testing
+Keep a set of test documents for important scenarios: invoice with several lines, credit memo, payment with discount, partial payment, down payment, asset acquisition, goods movement, G/L posting across profit centers. Run them after every change.
+
+## Prevention
+- Treat document splitting configuration as controlled change.
+- Review dummy profit center and default segment postings monthly.
+- Document the classification of document types and accounts.
+- Test interfaces and new document types with splitting.

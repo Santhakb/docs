@@ -1,0 +1,61 @@
+---
+title: Payment Processing
+description: Payment execution workflow
+---
+
+# Payment Processing
+
+## End-to-end workflow
+```mermaid
+sequenceDiagram
+    participant S as Source system
+    participant A as APM
+    participant R as Routing
+    participant P as Approvers
+    participant B as Bank
+    S->>A: Payment request
+    A->>A: Validation and duplicate check
+    A->>R: Determine bank and account
+    R-->>A: House bank and format
+    A->>P: Submit for approval
+    P-->>A: Approved
+    A->>B: Payment file or message
+    B-->>A: Status report
+    A-->>S: Status update
+```
+
+## Stages
+| Stage | Description |
+|---|---|
+| Received | Request stored |
+| Validated | Data and duplicates checked |
+| Routed | House bank, account and format chosen |
+| In approval | Waiting for release |
+| Approved | Released for sending |
+| Sent | Message delivered to the bank |
+| Confirmed | Bank accepts, executes, or rejects |
+
+## Grouping
+Payments can be grouped into **batches** by bank account, currency, date and format, to reduce the number of messages and to ease approval.
+
+## Execution timing
+| Control | Description |
+|---|---|
+| Requested execution date | Value date wanted |
+| Bank cut-off times | Latest time to send for same-day processing |
+| Scheduling | Send at set times |
+| Urgent payments | Separate fast path with extra approval |
+
+## Accounting
+The business posts the payment in the source system (for example vendor cleared against the outgoing clearing account). The bank statement later clears the clearing account.
+
+## Controls
+- Segregation between request creation, approval and sending.
+- Audit trail of every step.
+- Daily check of pending and failed payments.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Payment missed the cut-off | Approval late or schedule wrong |
+| Batch split unexpectedly | Different banks, currencies or dates |

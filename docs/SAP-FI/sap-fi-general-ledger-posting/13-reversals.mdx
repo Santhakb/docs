@@ -1,0 +1,48 @@
+---
+title: Reversals
+description: Cancel incorrect postings
+---
+
+# Reversals
+
+## When to reverse
+- Wrong account, amount or date in a manual posting
+- Duplicate entry
+- Accrual that must be removed
+- Posting made in the wrong company code
+
+## When not to reverse
+- Documents from other modules that must be reversed in the source process (billing, goods receipt)
+- Errors that are better corrected with an adjusting entry because the original period is closed and the amount is small
+
+## Procedure in FB08
+1. Enter document number, company code and fiscal year.
+2. Select the **reversal reason**.
+3. Enter the **posting date** of the reversal (open period).
+4. Choose negative posting if required by the company's policy.
+5. Simulate, then post.
+
+## Mass and special cases
+| Case | Tool |
+|---|---|
+| Many documents | F.80 |
+| Accrual documents | F.81 |
+| Cleared items | FBRA to reset clearing first |
+| Cross-company code documents | FBU8 |
+
+## Original and reversal
+- The original document shows the reversal number and is marked reversed.
+- The reversal posts opposite lines, or negative amounts if negative posting is used.
+- Both documents remain in reports and line item lists.
+
+## Reversal vs correction
+| Reversal then repost | Adjusting entry |
+|---|---|
+| Clean audit trail | Faster for small corrections |
+| Needs open period for the original data | Can be posted in the current period |
+| Cancels the whole document | Corrects only the difference |
+
+## Controls
+- Require a reversal reason.
+- Review reversals by user and amount.
+- Restrict F.80 mass reversal to a small group.

@@ -1,0 +1,36 @@
+---
+title: Retained Earnings
+description: Year-end profit transfer
+---
+
+# Retained Earnings
+
+## Concept
+At year-end, balances of all P&L accounts are transferred to a **retained earnings account** on the balance sheet. P&L accounts then start the new year at zero.
+
+## Setup
+1. Create the retained earnings account(s) as **balance sheet accounts** in the chart of accounts.
+2. Define **P&L statement account types** (for example X) in **OB53**, and assign the retained earnings account to each type.
+3. Assign the P&L statement account type to each P&L account in the master record (chart level, field "P&L statement account type").
+
+| Activity | T-code |
+|---|---|
+| Define retained earnings account | OB53 |
+| Balance carryforward | FAGLGVTR (Fiori: Balance Carryforward) |
+
+## Year-end run
+- The carry-forward program moves balance sheet balances to the next fiscal year, and P&L balances go to the retained earnings account.
+- Run it for each ledger and for AP, AR and assets as required.
+- It can be run multiple times; it always uses the latest balances.
+
+## Example
+| Item | Amount |
+|---|---|
+| Total revenue | 1,000,000 |
+| Total expenses | 800,000 |
+| Profit transferred to retained earnings | 200,000 |
+
+## Key points
+- Different P&L statement account types allow separate accounts for, for example, profit and loss.
+- Without the assignment, the carry-forward program stops with an error.
+- Posting dates in the closed old year can still change balances; rerun the carry-forward after corrections.

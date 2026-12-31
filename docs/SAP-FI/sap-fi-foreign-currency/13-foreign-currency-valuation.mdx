@@ -1,0 +1,72 @@
+---
+title: Foreign Currency Valuation
+description: Revaluing open items and balances
+---
+
+# Foreign Currency Valuation
+
+## Program
+**FAGL_FCV** revalues open items and balances at the closing rate and posts the unrealized difference.
+
+## Setup
+| Element | Description | Where |
+|---|---|---|
+| Valuation area | Scope by ledger and accounting principle | Valuation settings of the ledger |
+| Valuation method | Rules for gains and losses | OB59 |
+| Exchange rate type | Closing rate type | OB07, OB08 |
+| Accounts | Gain, loss and adjustment accounts | Account determination (OBA1) |
+| Key date | Date of the revaluation | Run parameter |
+
+## Valuation methods
+| Method | Effect |
+|---|---|
+| Lowest value principle | Losses are posted, gains are not (prudence) |
+| Strict lowest value principle | Losses on single items, no offset by gains |
+| Always valuate | Gains and losses both posted |
+| Group valuation | For group reporting needs |
+
+The method is part of the accounting policy for each ledger.
+
+## Run flow
+```mermaid
+flowchart TD
+    A["Maintain closing rates"] --> B["Select company code and ledger"]
+    B --> C["Set key date and valuation method"]
+    C --> D["Run in test mode"]
+    D --> E{"Result as expected?"}
+    E -->|No| F["Fix rates or postings"]
+    F --> D
+    E -->|Yes| G["Run with posting and reversal date"]
+    G --> H["Review documents and accounts"]
+    H --> I["Reversal posted in next period"]
+```
+
+## Parameters
+| Parameter | Meaning |
+|---|---|
+| Company code, ledger | Scope of the run |
+| Valuation area | Which valuation rules apply |
+| Key date | Date for the closing rate |
+| Reversal posting date | First day of the next period |
+| Test run | Simulation without posting |
+| Selection | Accounts, vendors, customers |
+
+## Example
+| Item | Value at posting | At closing | Method | Posted |
+|---|---|---|---|---|
+| Payable USD 10,000 | 830,000 | 840,000 | Lowest value | Loss 10,000 |
+| Receivable USD 5,000 | 415,000 | 420,000 | Lowest value | None (gain) |
+| Receivable USD 5,000 | 415,000 | 420,000 | Always valuate | Gain 5,000 |
+
+## Controls
+- Closing rates are approved before the run.
+- The run is part of the closing checklist.
+- The log is archived with the evidence.
+- Rerun after late postings.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No postings | Valuation method suppresses gains, or no difference |
+| Missing rate | Closing rate not maintained |
+| Wrong accounts | Account determination incomplete |

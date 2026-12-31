@@ -1,0 +1,50 @@
+---
+title: Open Periods
+description: Allow financial postings
+---
+
+# Open Periods
+
+## Purpose
+Opening a period allows postings with posting dates in that period. A period is opened at the start of the month and kept open until the close is finished.
+
+## How to open
+| Method | Steps |
+|---|---|
+| OB52 | Select the variant, edit the rows by account type, enter the period range and fiscal year, save and transport if required |
+| Fiori | Manage Posting Periods, change the intervals and save |
+
+Open the periods in the order of the closing calendar and in all relevant modules.
+
+## Coordinated opening
+| Area | Action |
+|---|---|
+| FI | OB52 for the posting period variant |
+| MM | MMPV to move the current material period |
+| CO | Check that period locks (OKP1) allow the period |
+| Assets | Check the fiscal year and depreciation status |
+
+## Typical pattern
+| Moment | Open periods |
+|---|---|
+| During the month | Current period and the previous period |
+| After the close | Only the current period |
+| Year-end | Previous year periods and special periods for selected users |
+
+## Controls
+- Open periods only by an authorized finance team member.
+- Record the date, user and reason in the closing log.
+- Keep interval 2 only for users in the authorization group.
+- Avoid opening many periods at once.
+
+## Verification
+1. Post a test document with a date in the new period (in a test client).
+2. Display the intervals in OB52 or the app and compare with the closing calendar.
+3. Check that interfaces and batch jobs use dates inside the open period.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Postings still blocked | Only one account type was opened |
+| MM transactions fail | MM period not moved with MMPV |
+| Wrong year | Interval entered with the wrong fiscal year |

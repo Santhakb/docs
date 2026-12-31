@@ -1,0 +1,48 @@
+---
+title: Year-End Periods
+description: Special periods and closing adjustments
+---
+
+# Year-End Periods
+
+## Overview
+Year-end combines regular period closing with additional activities: audit adjustments, final valuations, balance carryforward and the opening of the new year.
+
+## Typical timeline
+| Phase | Activity |
+|---|---|
+| 1 | Open the first period of the new year; keep the last periods of the old year open for the close team |
+| 2 | Complete the month-end tasks of the last normal period |
+| 3 | Open special periods 13 to 16 for authorized users |
+| 4 | Post audit adjustments, final valuations, reclassifications |
+| 5 | Run the balance carryforward (FAGLGVTR) and rerun after corrections |
+| 6 | Run asset year-end closing (AJAB) and fiscal year change (AJRW) |
+| 7 | Close all periods of the old year |
+| 8 | Issue the annual financial statements |
+
+## Balance carryforward
+- Balance sheet balances are carried forward to period 0 of the new year.
+- The result of the P&L is posted to the retained earnings account assigned to the P&L statement account type.
+- It can be rerun until the old year is finally closed; it picks up late postings.
+
+## Preparation checklist
+| Item | Reason |
+|---|---|
+| Fiscal year variant covers the new year | Needed if year-dependent |
+| New year number ranges (FBN1) | Prevent number range errors |
+| Special periods defined and opened | Audit adjustments |
+| Exchange rates for the year-end | Valuation |
+| Retained earnings and P&L account assignments | Correct carryforward |
+| Asset year change (AJRW) | New year depreciation |
+| MM period (MMPV) | Moves to the first period of the new year |
+
+## Opening the new year before closing the old one
+Normal practice: open the first periods of the new year while the old year stays open for adjustments. Postings in both years are allowed. The carryforward is rerun when the old year changes.
+
+## Parallel accounting
+Close the periods for each ledger. If ledgers use different fiscal year variants, their calendars and special periods can differ.
+
+## Controls
+- Approve each year-end adjustment and keep evidence for the auditors.
+- Reconcile retained earnings and the opening balance in the new year with the closing balances of the old year.
+- Lock the old year only after the audit sign-off.

@@ -1,0 +1,56 @@
+---
+title: Ledger Groups
+description: Grouping ledgers for postings
+---
+
+# Ledger Groups
+
+## Definition
+A **ledger group** is a set of one or more ledgers. It selects which ledgers receive a posting or are included in a report.
+
+## Types of use
+| Use | Description |
+|---|---|
+| Posting | The ledger group in the document header decides where the document is written |
+| Reporting | Reports select a ledger or a ledger group |
+| Assignment | Accounting principles and valuation areas are linked to ledger groups |
+
+## Rules
+| Case | Result |
+|---|---|
+| Ledger group blank in a posting | Document is written to all ledgers |
+| Ledger group with a single ledger | Document goes to that ledger only |
+| Ledger group with several ledgers | Document goes to all ledgers in the group |
+
+## Example
+| Ledger group | Ledgers | Use |
+|---|---|---|
+| (blank) | All ledgers | Normal postings |
+| IFRS | 0L | IFRS adjustments |
+| LGAAP | L2 | Local GAAP adjustments |
+| ALLNL | L2, L3 | All non-leading ledgers |
+
+```mermaid
+flowchart LR
+    A["Ledger group blank"] --> L1["Ledger 0L"]
+    A --> L2["Ledger L2"]
+    B["Ledger group LGAAP"] --> L2
+    C["Ledger group IFRS"] --> L1
+```
+
+## Representative ledger
+Each ledger group has a **representative ledger**. The system uses it for checks that depend on a single ledger, such as field status, account determination and document splitting rules. Normally it is the leading ledger or the first ledger of the group.
+
+## Configuration
+Ledger groups are defined in the IMG under the ledger settings (Parallel Accounting). Each ledger can belong to several groups.
+
+## Good practices
+- Create a ledger group for each principle and for all non-leading ledgers.
+- Keep names short and consistent, for example the principle name.
+- Restrict users who may post with a ledger group.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Posting rejected for a ledger group | Ledger not assigned to the company code |
+| Document appears in all ledgers by mistake | Ledger group left blank |

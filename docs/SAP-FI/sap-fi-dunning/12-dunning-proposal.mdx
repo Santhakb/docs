@@ -1,0 +1,62 @@
+---
+title: Dunning Proposal
+description: Review selected customers
+---
+
+# Dunning Proposal
+
+## Purpose
+The **proposal** shows which customers and items the run selected, at which level and with which charges. It is created before any notice and **nothing is posted or printed** at this stage, so it is the right moment for review.
+
+## Review flow
+```mermaid
+flowchart TD
+    A["Dunning proposal created"] --> B["Review list of customers"]
+    B --> C{"Customer should be dunned?"}
+    C -->|No| D["Set dunning block or delete the customer"]
+    C -->|Yes| E{"Level and items correct?"}
+    E -->|No| F["Change level or remove items"]
+    E -->|Yes| G["Approve and schedule printout"]
+    D --> G
+    F --> G
+```
+
+## Content
+| Part | Information |
+|---|---|
+| Customer list | Customers with level, total overdue and charges |
+| Item detail | Overdue invoices with arrears and amounts |
+| Messages and log | Customers not dunned and reasons |
+
+## Editing options
+| Action | Effect |
+|---|---|
+| Change dunning level | Different level for this run |
+| Remove an item | Item not included in the notice |
+| Set a dunning block | Customer or item excluded now and later |
+| Delete the proposal | Start again with new parameters |
+| Change dunning clerk or contact | Responsibility |
+
+## Review checklist
+| Check | Reason |
+|---|---|
+| Customers who paid recently | Avoid unnecessary notices |
+| Disputed items | Should have blocks |
+| Key customers | Agree contact with sales |
+| Large amounts | Verify with account managers |
+| Customers at level 3 and above | Legal and credit implications |
+| Customers in other statuses (insolvency) | Stop dunning |
+
+## Approval
+Many companies require approval of the proposal by a collections supervisor, with records of the changes made.
+
+## Controls
+- Edit rights are limited.
+- Changes in the proposal are documented.
+- Proposals are deleted and recreated if parameters change.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Customer missing | Not overdue, block or below the minimum |
+| Wrong amounts | Payments posted after the selection date |

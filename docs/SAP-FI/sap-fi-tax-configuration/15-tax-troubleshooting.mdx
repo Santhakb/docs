@@ -1,0 +1,54 @@
+---
+title: Tax Troubleshooting
+description: Incorrect or missing tax calculation
+---
+
+# Tax Troubleshooting
+
+## Common problems
+| Symptom | Likely cause |
+|---|---|
+| No tax line created | Tax code empty, Calculate tax not selected, or tax code with 0 percent |
+| Tax code not allowed on the account | Tax category on the G/L account |
+| Tax account not found | Missing OB40 entry for the process key and tax code |
+| Wrong rate | Wrong tax code or validity date |
+| Tax amount differs slightly | Rounding or manual change of the tax amount |
+| No tax in billing | Missing classification or condition record |
+| Tax code not found for the country | Code created for another country |
+| Wrong tax on imports | Reverse charge or import tax code not used |
+| Tax posted to expense | Non-deductible tax code or condition |
+
+## Diagnosis steps
+1. **Simulate** the document and read the tax lines.
+2. Check the **tax code** on the line and its country.
+3. Open **FTXP** and check the type, rate and validity date.
+4. Check the **tax procedure** assigned to the country and the condition types.
+5. Check **OB40** for the process key, tax procedure and tax code.
+6. Check the **G/L account** (tax category, posting without tax allowed).
+7. In sales, check the **tax classification** of the customer and the material, and the pricing condition records.
+8. In purchasing, check the tax code on the order and in invoice verification.
+9. Check validation and substitution rules that change the tax code.
+
+## Typical fixes
+| Problem | Fix |
+|---|---|
+| Wrong code in a posted document | Reverse and repost, or use the allowed correction |
+| Account has the wrong tax category | Change in master data (if no postings block it) |
+| Missing account | Add to OB40 and test |
+| Rate not maintained | Add the rate with the correct validity date |
+| Classification missing | Maintain customer or material tax data |
+
+## Review tools
+| Tool | Use |
+|---|---|
+| Document display (FB03) | Tax lines and base amounts |
+| FTXP | Tax code properties |
+| OB40 | Tax account determination |
+| Tax reports | Totals by code |
+| Change logs | Who changed tax data |
+
+## Prevention
+- Test every new tax code with purchase, sales, credit memo and reversal.
+- Test rate changes before the effective date.
+- Document the mapping of tax codes to return lines.
+- Review zero-tax and manual tax postings every period.

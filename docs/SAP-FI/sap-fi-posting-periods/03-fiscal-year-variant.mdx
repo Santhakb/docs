@@ -1,0 +1,61 @@
+---
+title: Fiscal Year Variant
+description: Year structure and period definitions
+---
+
+# Fiscal Year Variant
+
+## Definition
+A **fiscal year variant (FYV)** defines for each posting period the calendar month and day on which it ends, and how the calendar year maps to the fiscal year.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Maintain fiscal year variant | OB29 |
+| Assign to company code | OB37 |
+| Assign to ledger (parallel accounting) | Ledger settings (FINSC_LEDGER) |
+
+## Variant settings
+| Setting | Meaning |
+|---|---|
+| Calendar year | Periods equal calendar months, no shift needed |
+| Year-dependent | Periods are defined for each year individually |
+| Year-independent | Same period structure every year |
+| Number of periods | Up to 16 (12 normal plus up to 4 special) |
+
+## Period definition rows
+Each row of the variant has:
+- **Month** and **day** on which the period ends
+- **Period** number
+- **Year shift**
+
+The **year shift** is added to the calendar year of the posting date to get the fiscal year.
+
+## Examples
+Calendar year (variant K4, standard): January to December, period 1 to 12, shift 0.
+
+April to March, fiscal year named by start year:
+
+| Period | Ends on | Calendar months | Year shift |
+|---|---|---|---|
+| 1 to 9 | 30 Apr to 31 Dec | Apr to Dec | 0 |
+| 10 to 12 | 31 Jan to 31 Mar | Jan to Mar | -1 |
+
+April to March, fiscal year named by end year: shift +1 for April to December and 0 for January to March.
+
+Check the delivered variants in your system (for example V3) and copy them instead of building from scratch.
+
+## Special periods
+Rows for periods 13 to 16 use the **same end date as period 12** (for example 31 March), so they never take regular posting dates.
+
+## Rules
+- The variant must cover all days of the year without gaps.
+- Do not change a variant that already has postings.
+- Align the variant with the controlling area and with asset depreciation settings.
+- Test posting dates on the first and last day of each period after any change.
+
+## Common errors
+| Message idea | Cause |
+|---|---|
+| Fiscal year variant not assigned | Missing OB37 assignment |
+| Period not defined for the date | Gap in the variant |

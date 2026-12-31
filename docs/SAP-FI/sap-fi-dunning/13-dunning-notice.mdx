@@ -1,0 +1,63 @@
+---
+title: Dunning Notice
+description: Generate reminder letters
+---
+
+# Dunning Notice
+
+## Purpose
+The dunning notice is the letter or e-mail sent to the customer. It lists overdue items, interest and charges, and asks for payment.
+
+## Production
+In F150, schedule the **printout** after the proposal is approved. The output can be print, PDF, e-mail or fax, according to the form and the customer settings.
+
+```mermaid
+flowchart LR
+    A["Approved proposal"] --> B["Printout step"]
+    B --> C["Form for the level"]
+    C --> D["Language and address from BP"]
+    D --> E["Letter, PDF or e-mail"]
+    E --> F["Dunning history updated"]
+```
+
+## Notice content
+| Section | Example |
+|---|---|
+| Header | Customer address, date, contact |
+| Text for the level | Friendly reminder, firm demand, final notice |
+| Item list | Invoice number, date, due date, amount |
+| Interest and charges | If defined |
+| Bank details | Where to pay |
+| Contact | Name and phone of the dunning clerk |
+| Legal text | Required for later levels |
+
+## Forms
+| Item | Description |
+|---|---|
+| Form for each level | Assigned in the dunning procedure |
+| Technology | Adobe forms or Smart Forms, according to the release |
+| Languages | Texts in each customer language |
+| Layout | Company logo and footer |
+
+## Example items
+| Invoice | Due date | Days overdue | Amount |
+|---|---|---|---|
+| 90001234 | 1 March | 19 | 8,000 |
+| 90001240 | 5 March | 15 | 2,000 |
+| Charge level 2 | | | 100 |
+| Total | | | 10,100 |
+
+## E-mail delivery
+Maintain the customer e-mail for dunning purposes, and check that the output management settings allow dunning e-mails.
+
+## Controls
+- Use approved texts, reviewed by legal.
+- Check printing and e-mail logs after each run.
+- Keep copies of the notices (archive).
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No letter generated | Printout not scheduled |
+| Wrong language | BP language |
+| E-mail not sent | Missing address or output setting |

@@ -1,0 +1,62 @@
+---
+title: EBS Troubleshooting
+description: Investigate import and posting failures
+---
+
+# EBS Troubleshooting
+
+## Diagnosis tree
+```mermaid
+flowchart TD
+    A["Statement problem"] --> B{"Import fails?"}
+    B -->|Yes| C{"Account found in house bank data?"}
+    C -->|No| D["Maintain house bank account and number format"]
+    C -->|Yes| E{"Balances and numbers in sequence?"}
+    E -->|No| F["Import missing statement or correct sequence"]
+    E -->|Yes| G["Check file format and character set"]
+    B -->|No| H{"Items not posted?"}
+    H -->|Yes| I{"External code mapped to a posting rule?"}
+    I -->|No| J["Map the code"]
+    I -->|Yes| K{"Account symbols assigned?"}
+    K -->|No| L["Assign accounts to symbols"]
+    K -->|Yes| M["Check posting period, document type and authorizations"]
+    H -->|No| N["Items posted but not cleared: check search strings and algorithm"]
+```
+
+## Common problems
+| Symptom | Likely cause |
+|---|---|
+| Bank account not found | Account number format differs from the house bank data |
+| Opening balance differs from the previous closing balance | A statement is missing or posted twice |
+| Statement already imported | Duplicate statement number |
+| Line not posted | External code not assigned to a posting rule |
+| No account found for a symbol | Account symbol assignment missing |
+| Posting period closed | Posting date in a closed period |
+| Document type or number range error | Number range exhausted or type not allowed |
+| Items posted, not cleared | Search string or algorithm does not match the reference |
+| Wrong customer or vendor | Payer account or reference used by several partners |
+| Clearing account does not clear | Reference mismatch between payment run and statement |
+
+## Step by step
+1. Read the **import log** and note the messages for the account and statement.
+2. Check the **statement header**: account number, statement number, opening and closing balance.
+3. Display the items in **FEBA** and note the status of each.
+4. For unposted items, check the **external code**, the **transaction type** and the **posting rule**.
+5. For unmatched items, check the **note to payee**, the **search strings** and the **algorithm**.
+6. Check **account symbols**, G/L accounts, **posting period** and **authorizations**.
+7. Fix the cause and **reprocess**, or import again.
+
+## Technical checks
+| Table | Content |
+|---|---|
+| FEBKO | Statement headers |
+| FEBEP | Statement items |
+| FEBRE | Note to payee lines |
+
+Use SE16N with the statement number for these checks.
+
+## Prevention
+- Test every bank and format change with a sample file.
+- Monitor the import jobs daily and alert on missing statements.
+- Measure the auto-posting and auto-clearing rate.
+- Keep a documented list of codes, strings and algorithms per bank.

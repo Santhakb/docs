@@ -1,0 +1,59 @@
+---
+title: Bank Accounting Fundamentals
+description: Bank accounting architecture
+---
+
+# Bank Accounting Fundamentals
+
+## Purpose
+Bank Accounting manages the company's relationships with its banks: bank master data, accounts, payments, bank statements and the reconciliation of bank balances with the general ledger.
+
+## Architecture
+```text
+Bank master (external bank)
+        |
+House bank (company's bank relationship)
+        |
+Bank account (account ID, number, currency)
+        |
+G/L accounts
+   |- Bank main account (balance as per bank)
+   |- Incoming payments clearing
+   |- Outgoing payments clearing
+```
+
+## Main objects
+| Object | Description | T-code |
+|---|---|---|
+| Bank master | External bank with key, name, address, SWIFT code | FI01, FI02, FI03 |
+| House bank | Bank used by a company code | FI12 |
+| Bank account | Account of a house bank with number, currency and G/L account | FI12 |
+| Bank G/L accounts | Main, clearing and expense accounts | FS00 |
+| Account symbols and posting rules | Rules for statement posting | IMG, Bank Accounting |
+
+## Main processes
+| Process | Description |
+|---|---|
+| Outgoing payments | Payment run posts to the outgoing clearing account |
+| Incoming payments | Receipts post to the incoming clearing account or the bank |
+| Bank statement import | Statement lines are interpreted and posted |
+| Bank clearing | Clearing accounts are cleared against the main account |
+| Reconciliation | Bank balance is compared with the G/L balance |
+| Cash management | Cash position and liquidity forecast |
+
+## Two-step principle
+Payments are posted in two steps:
+1. The business transaction posts to a **clearing account** (payment run or manual payment).
+2. The bank statement later posts the clearing account against the **bank main account**.
+
+This keeps the main account equal to the bank's own record and shows items still in transit on the clearing accounts.
+
+## S/4HANA notes
+- Bank accounts can be maintained with the Bank Account Management app where used.
+- Electronic bank statements are processed with Fiori apps and classic transactions.
+- Cash Management uses bank statements and open items for liquidity analysis.
+
+## Controls
+- Segregation of duties between payment preparation, release and reconciliation.
+- Restricted access to bank master data and bank accounts.
+- Daily or weekly bank statement processing and reconciliation.

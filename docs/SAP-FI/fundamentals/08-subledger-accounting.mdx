@@ -1,0 +1,51 @@
+---
+title: Subledger Accounting
+description: G/L, AP, AR and Asset Accounting and how they connect
+---
+
+# Subledger Accounting
+
+## Concept
+The **General Ledger** holds summarized balances. **Subledgers** hold the detail for a specific group of accounts:
+
+| Subledger | Detail held | Master data |
+|---|---|---|
+| Accounts Payable (AP) | Vendor open items and payments | Business Partner (supplier role) |
+| Accounts Receivable (AR) | Customer open items and receipts | Business Partner (customer role) |
+| Asset Accounting (AA) | Asset values, depreciation | Asset master |
+
+## Reconciliation accounts
+Each subledger account is linked to a **reconciliation account** in the G/L.
+- Postings to a vendor, customer or asset automatically update the reconciliation account.
+- Reconciliation accounts **cannot be posted to directly**.
+- This guarantees that the subledger total equals the G/L balance.
+
+| Subledger | Typical reconciliation account |
+|---|---|
+| Vendor | Trade payables |
+| Customer | Trade receivables |
+| Asset class | Asset cost and accumulated depreciation |
+
+## Example: vendor invoice
+| Line | Account | Dr | Cr |
+|---|---|---|---|
+| 1 | Expense | 1,000 | |
+| 2 | Vendor 100001 (posts to Trade Payables) | | 1,000 |
+
+The system posts line 2 to vendor 100001 and automatically to the Trade Payables G/L account.
+
+## Open item management
+- Vendors and customers are always open-item managed.
+- Open items are cleared by payments, credit memos or manual clearing.
+- Cleared items stay in the system with a clearing document.
+
+## Reports
+| Area | Common reports (T-code) |
+|---|---|
+| AP | FBL1N (vendor line items) |
+| AR | FBL5N (customer line items) |
+| G/L | FBL3N / FAGLL03 |
+| Asset | Asset Explorer (AS03) and balances reports |
+
+## Reconciliation
+Since every subledger posting updates the G/L in real time, differences only appear from configuration errors, direct database changes or migration issues. Reconciliation reports compare subledger totals to G/L balances.

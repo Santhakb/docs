@@ -1,0 +1,58 @@
+---
+title: Exchange Gain/Loss Accounts
+description: Accounting for currency differences
+---
+
+# Exchange Gain/Loss Accounts
+
+## Accounts needed
+| Account | Type | Use |
+|---|---|---|
+| Realized exchange gain | P&L | Gains at clearing |
+| Realized exchange loss | P&L | Losses at clearing |
+| Unrealized exchange gain | P&L | Gains from valuation |
+| Unrealized exchange loss | P&L | Losses from valuation |
+| Payables valuation adjustment | Balance sheet | Counter account for vendor valuation |
+| Receivables valuation adjustment | Balance sheet | Counter account for customer valuation |
+| Foreign currency bank valuation | Balance sheet | Valuation of bank balances |
+| Rounding differences | P&L | Small differences from translation |
+| Translation reserve | Equity | Group translation effects (group reporting) |
+
+## Mapping
+```mermaid
+flowchart TD
+    A["Clearing of items"] --> B["Realized gain or loss accounts"]
+    C["FAGL_FCV valuation"] --> D["Unrealized gain or loss accounts"]
+    C --> E["Valuation adjustment accounts"]
+    D --> F["P&L exchange differences"]
+    B --> F
+    E --> G["Balance sheet presentation"]
+```
+
+## Configuration
+| Item | Where |
+|---|---|
+| Realized difference accounts | Account determination for exchange rate differences (OBA1) |
+| Valuation accounts | Valuation method settings (OB59) and OBA1 |
+| G/L master settings | P&L accounts, no cost center needed, tax code not allowed |
+
+## Design guidelines
+- Separate realized and unrealized accounts.
+- Separate vendors, customers and G/L items where reporting needs it.
+- Use clear names so users do not post manually.
+- Block manual postings on the system-fed accounts where possible.
+
+## Presentation
+In the P&L, realized and unrealized differences usually appear in finance income or finance cost. Some companies present operating differences inside operating items; follow the policy and the accounting standard.
+
+## Reconciliation
+| Check | How |
+|---|---|
+| Realized differences | Compare with the clearing documents |
+| Unrealized differences | Compare with the FAGL_FCV log |
+| Adjustment accounts | Zero after the reversal in the next period |
+
+## Controls
+- Review large differences by currency.
+- Compare to treasury reports and hedging results.
+- Explain unusual swings in the monthly review.

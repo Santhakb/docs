@@ -1,0 +1,37 @@
+---
+title: Chart of Accounts Assignment
+description: Assign COA to company code
+---
+
+# Chart of Accounts Assignment
+
+## Concept
+Every company code must be assigned to **one operating chart of accounts**. The chart of accounts defines which G/L accounts exist and how they are numbered. Company codes that share a chart of accounts use the same account numbers.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define chart of accounts | OB13 |
+| Assign chart of accounts to company code | OB62 |
+| Define group or country chart (optional) | Part of chart of accounts settings |
+
+Steps:
+1. Define the chart (key, name, maintenance language, length of G/L account number, manual or automatic creation).
+2. Assign it to the company code.
+3. Assign the same operating chart to the controlling area (all company codes in a controlling area must share it).
+
+## Rules
+- One operating COA per company code (but several company codes can use the same COA).
+- Only the operating COA can be used for daily postings.
+- A **group COA** and **country COA** can be added on the chart definition for consolidation and local statutory needs; accounts then reference alternative account numbers.
+- Do not change the assigned COA after postings, because balances depend on it.
+
+## Chart of accounts vs company code
+| Chart of accounts level | Company code level |
+|---|---|
+| Account number, name, type, group (shared) | Currency, tax category, field status group, reconciliation indicators |
+| Data in G/L master "Type/Description" tab | Data in G/L master "Control/Create/Bank/Interest" tabs |
+
+## Common issues
+- "Chart of accounts not assigned to company code" when creating G/L accounts.
+- Controlling area and company code with different charts of accounts cause errors in CO setup.

@@ -1,0 +1,51 @@
+---
+title: Trial Balance
+description: Debit and credit balances
+---
+
+# Trial Balance
+
+## Definition
+The **trial balance** lists every G/L account with its opening balance, debit and credit postings for the period, and closing balance. Total debits must equal total credits.
+
+## Why it matters
+- Proves the ledger is in balance.
+- First check in every period-end close.
+- Starting point for the Balance Sheet and P&L.
+
+## Reports and apps
+| Tool | Use |
+|---|---|
+| Fiori: Trial Balance | Interactive, with ledger, currency and dimension filters |
+| FAGLB03 | G/L account balance display, drill-down to line items |
+| S_ALR_87012277 | Classic G/L account balances report |
+| F.01 | Financial statement based on the FSV |
+
+## Columns
+| Column | Meaning |
+|---|---|
+| Opening balance | Carried forward balance at the start of the period |
+| Debit | Total debit postings in the period |
+| Credit | Total credit postings in the period |
+| Period balance | Net movement |
+| Closing (cumulative) balance | Opening plus period balances |
+
+## Filters
+- Company code, fiscal year, from and to period
+- Ledger and currency type
+- Account range or account group
+- Profit center, segment, cost center
+
+## Using it for review
+1. Confirm totals of debit and credit are equal.
+2. Compare to the prior period and flag large movements.
+3. Check clearing accounts (GR/IR, bank clearing) for unexpected balances.
+4. Compare reconciliation accounts with subledger balances.
+5. Verify P&L result against expectation.
+
+## Troubleshooting
+| Issue | Likely cause |
+|---|---|
+| Debits not equal credits | Wrong filter, different ledgers or currencies |
+| Account missing | No postings and not selected for zero balance |
+| Balances differ from line items | Different ledger or currency type selected |

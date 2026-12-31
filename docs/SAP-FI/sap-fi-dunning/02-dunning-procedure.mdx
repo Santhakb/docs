@@ -1,0 +1,70 @@
+---
+title: Dunning Procedure
+description: Rules for reminder processing
+---
+
+# Dunning Procedure
+
+## Definition
+A **dunning procedure** is a set of rules that controls how overdue items are dunned. It is assigned to each customer in the master data.
+
+## Maintenance
+| Activity | T-code |
+|---|---|
+| Define dunning procedures | FBMP |
+
+## Components
+```mermaid
+flowchart TD
+    A["Dunning procedure"] --> B["General data: interval, levels, grace periods"]
+    A --> C["Dunning levels: days in arrears, forms"]
+    A --> D["Charges: fixed amounts or percentages"]
+    A --> E["Minimum amounts"]
+    A --> F["Special G/L transactions to be dunned"]
+    A --> G["Dunning texts and forms"]
+```
+
+| Component | Meaning |
+|---|---|
+| Dunning interval in days | Minimum time between two dunning runs for a customer |
+| Number of dunning levels | Maximum level, up to nine |
+| Grace periods | Extra days after the due date |
+| Minimum days in arrears | Needed for the account to be dunned |
+| Interest | Whether interest is calculated and shown |
+| Dunning forms | Letter for each level |
+| Special G/L | Which special items are dunned |
+
+## Example procedure
+| Item | Setting |
+|---|---|
+| Procedure key | STD1 |
+| Dunning interval | 14 days |
+| Levels | 3 |
+| Grace period | 3 days |
+| Level 1 in arrears | 5 days |
+| Level 2 in arrears | 15 days |
+| Level 3 in arrears | 30 days |
+
+## Several procedures
+| Procedure | Use |
+|---|---|
+| Standard | Most customers |
+| Key accounts | Softer tone, longer intervals |
+| Government | Special rules and forms |
+| Intercompany | No dunning or internal letters |
+
+## Design questions
+- How many levels and what tone for each?
+- Which items count as overdue, and when?
+- Who approves charges, interest and legal wording?
+
+## Controls
+- Changes to procedures are approved and tested in a sample run.
+- Keep a document of the procedure rules.
+- Check that every active customer has a procedure or a block.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Customer not selected | No procedure in the master data |
+| Wrong form | Form not assigned for the level |

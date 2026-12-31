@@ -1,0 +1,51 @@
+---
+title: Default Account Assignments
+description: Handling missing characteristics
+---
+
+# Default Account Assignments
+
+## Purpose
+If a line has no characteristic and the system cannot derive one by inheritance or passive splitting, it uses a **default account assignment**. This avoids errors and ensures documents balance.
+
+## Where it is defined
+In the IMG for document splitting, for each characteristic (profit center, segment) set a **default value**, for example the dummy profit center and a default segment.
+
+## Decision flow
+```mermaid
+flowchart TD
+    A["Line without profit center"] --> B{"Inherit from related lines?"}
+    B -->|Yes| C["Use inherited value"]
+    B -->|No| D{"Passive split from cleared item?"}
+    D -->|Yes| E["Use cleared item value"]
+    D -->|No| F["Use default account assignment"]
+    F --> G["Dummy profit center and default segment"]
+```
+
+## Examples
+| Situation | Result |
+|---|---|
+| Balance sheet posting with no expense line | Dummy profit center |
+| Down payment with no reference | Default assignment |
+| Posting to an account not classified | Error or default, depending on setup |
+
+## Effects on reports
+Large amounts on the dummy profit center show missing derivation. They distort balance sheets and segment reports.
+
+## Monitoring
+| Check | How |
+|---|---|
+| Postings on the dummy profit center | Trial balance by profit center |
+| Postings on the default segment | Segment report |
+| Frequent default usage by process | Line items grouped by document type |
+
+## Good practices
+- Treat the dummy profit center as a signal, not a normal value.
+- Review defaults each month and fix the root cause.
+- Do not use defaults to hide gaps in master data.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Large dummy profit center balance | Missing derivation for expenses or assets |
+| Segment unassigned | Profit center without a segment |

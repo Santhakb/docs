@@ -1,0 +1,61 @@
+---
+title: G/L Integration
+description: Integration with Universal Journal
+---
+
+# G/L Integration
+
+## Where split data lives
+Document splitting writes its result to the **Universal Journal (ACDOCA)**. The split lines carry the profit center and segment and are included in all reports based on the journal.
+
+## Two views of a document
+| View | Content |
+|---|---|
+| Entry view | The document as the user entered it |
+| General ledger view | Entered lines plus split lines, used for ledgers and reporting |
+
+In document display (FB03 or Fiori) you can switch between the views.
+
+## Data flow
+```mermaid
+flowchart LR
+    A["Posting transaction"] --> B["Entry view lines"]
+    B --> C["Document splitting"]
+    C --> D["General ledger view lines"]
+    D --> E["ACDOCA by ledger"]
+    E --> F["Trial balance by profit center and segment"]
+    E --> G["Financial statements by segment"]
+    E --> H["Profit center reports"]
+```
+
+## Interaction with other functions
+| Function | Interaction |
+|---|---|
+| Parallel accounting | Splitting is applied for each ledger according to the setup |
+| Asset accounting | Asset postings carry the profit center of the asset |
+| CO | Cost center and profit center assignment support the base lines |
+| Reversal | Reversal documents repeat the split of the original |
+| Clearing | Passive splitting uses the split lines of cleared items |
+
+## Fields in the journal
+| Field | Meaning |
+|---|---|
+| RACCT | G/L account |
+| PRCTR | Profit center |
+| SEGMENT | Segment |
+| RLDNR | Ledger |
+| BELNR and DOCLN | Document and line |
+
+Split lines have their own line numbers and are marked as created by splitting.
+
+## Reports
+| Report | Use |
+|---|---|
+| Trial balance with profit center and segment | Balances by unit |
+| Display Line Items in General Ledger | Split lines with profit center |
+| Financial statements by segment | Segment reporting |
+
+## Controls
+- Use the general ledger view when analyzing balance by profit center.
+- Reconcile totals across profit centers to company code balances.
+- Test splitting for every interface that posts to the journal.

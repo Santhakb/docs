@@ -1,0 +1,60 @@
+---
+title: Account Determination in MM
+description: Inventory and GR/IR accounts
+---
+
+# Account Determination in MM
+
+## Lookup
+MM uses **OBYC** with the following context:
+| Element | Source |
+|---|---|
+| Chart of accounts | Company code of the plant |
+| Valuation grouping code | Plant (optional) |
+| Transaction key | Event: receipt, issue, invoice, price change |
+| Account modifier | Movement type |
+| Valuation class | Material master |
+
+## Events and keys
+| Event | Keys | Posting |
+|---|---|---|
+| Goods receipt for PO | BSX, WRX | Dr Inventory, Cr GR/IR |
+| Invoice receipt | WRX, PRD, KDM | Dr GR/IR and variances, Cr Vendor |
+| Issue to cost center | GBB with VBR, BSX | Dr Consumption, Cr Inventory |
+| Scrapping | GBB with VNG, BSX | Dr Scrapping, Cr Inventory |
+| Delivery to customer | GBB with VAX or VAY, BSX | Dr Cost of goods sold, Cr Inventory |
+| Price change | UMB, BSX | Revaluation |
+
+## Sequence
+```mermaid
+sequenceDiagram
+    participant M as MM transaction
+    participant D as Account determination
+    participant F as FI
+    M->>D: Plant, material, movement type
+    D->>D: Chart, class, key, modifier
+    D-->>M: G/L accounts
+    M->>F: Accounting document with account lines
+```
+
+## Simulation
+**OMWB** simulates the accounts for a plant, class and movement type. Use it before go-live and after changes.
+
+## Example: issue of 5 units at 50
+| Line | Key | Account | Debit | Credit |
+|---|---|---|---|---|
+| Consumption | GBB, VBR | Consumption account | 250 | |
+| Inventory | BSX | Raw materials | | 250 |
+
+## Checks
+- Each valuation class has accounts for BSX, WRX, GBB and PRD.
+- Every movement type used has an account modifier.
+- Plants are assigned to company codes.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not defined | Missing OBYC entry |
+| Posting in the wrong period | MM period not moved |
+
+See the FI-MM Integration section for the full MM process.

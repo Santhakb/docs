@@ -1,0 +1,58 @@
+---
+title: WHT Tax Rates
+description: Tax percentage and validity
+---
+
+# WHT Tax Rates
+
+## Concept
+A WHT rate is the percentage applied to the WHT base. Rates have a **valid from** date, because tax laws change.
+
+## How the system selects the rate
+```mermaid
+flowchart TD
+    A["Posting date or payment date"] --> B["Find rate valid on that date"]
+    B --> C{"Valid exemption certificate?"}
+    C -->|Yes| D["Use certificate rate"]
+    C -->|No| E{"Supplier tax ID available?"}
+    E -->|Yes| F["Use standard rate of WHT code"]
+    E -->|No| G["Use higher rate if configured"]
+```
+
+## Rate components
+| Component | Description |
+|---|---|
+| Base percentage | Share of the amount subject to tax, normally 100 |
+| Tax percentage | Rate on the base |
+| Surcharge or cess | Additional percentages, where the law requires them |
+| Recipient type | Different rates for companies, individuals and others |
+| Higher rate | Applied where the supplier has no tax identification, if the law says so |
+
+## Maintenance
+| Activity | Description |
+|---|---|
+| Add a new rate | Create a record with the new valid-from date |
+| Close the old rate | The old record stays for earlier dates |
+| Review | Yearly, and after each budget or law change |
+
+## Example
+| Valid from | Rate |
+|---|---|
+| 1 April 2025 | 2 percent |
+| 1 April 2026 | 2.5 percent (illustration) |
+
+An invoice posted on 31 March 2026 uses 2 percent, and one posted on 1 April 2026 uses 2.5 percent. For payment-time WHT the payment date decides.
+
+## Certificates
+A lower deduction certificate sets a different rate for a supplier and a period. It overrides the standard rate. See WHT Exemptions.
+
+## Controls
+- Rate changes are tested before the effective date.
+- Changes are approved by the tax team.
+- A rate list with legal references is kept for audit.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Old rate used | Missing record for the new period |
+| Higher rate applied by mistake | Tax identification missing in supplier data |

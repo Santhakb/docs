@@ -1,0 +1,63 @@
+---
+title: Reconciliation Accounts
+description: Customer and supplier integration
+---
+
+# Reconciliation Accounts
+
+## How the account is found
+For customers, vendors and assets the reconciliation account is **not** found through a transaction key table. It comes from the **master data**:
+| Subledger | Source of the account |
+|---|---|
+| Customer | Reconciliation account in the Business Partner, company code data |
+| Vendor | Reconciliation account in the Business Partner, company code data |
+| Asset | Account determination of the asset class (AO90) |
+
+## Flow for a vendor invoice
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant S as SAP
+    participant B as Business Partner
+    participant G as G/L
+    U->>S: Post invoice to vendor 100001
+    S->>B: Read reconciliation account of company code
+    B-->>S: Account 210000 Trade payables
+    S->>G: Update vendor item and account 210000
+    S-->>U: Document posted
+```
+
+## Special G/L transactions
+Special G/L indicators (for example down payments, guarantees, bills of exchange) use **alternative reconciliation accounts**. They are assigned in the special G/L configuration for customers and vendors, linked to the normal reconciliation account.
+
+| Indicator (standard examples) | Use | Account |
+|---|---|---|
+| A | Down payment | Down payment account |
+| F | Down payment request | Statistical, no balance sheet posting |
+| W | Bill of exchange | Bill of exchange receivable |
+| G | Guarantee | Guarantee account |
+
+## Rules
+- The reconciliation account must be of the correct reconciliation account type (customers, vendors, assets).
+- Changes in the Business Partner affect new documents; open items remain on the old account.
+- Direct postings to reconciliation accounts are not allowed.
+
+## Design
+| Decision | Options |
+|---|---|
+| Number of accounts | One for all, or by domestic, foreign and related party |
+| Use of alternative accounts | For every special G/L indicator needed |
+| Reporting | Balance sheet lines by account |
+
+## Checks
+| Check | Why |
+|---|---|
+| Every customer and vendor has an account | Documents cannot be posted without it |
+| Accounts match the reconciliation account type | Avoid errors |
+| Reconcile balance with the subledger | Control |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Reconciliation account missing | Not maintained in the BP |
+| Posting to special G/L fails | No alternative account |

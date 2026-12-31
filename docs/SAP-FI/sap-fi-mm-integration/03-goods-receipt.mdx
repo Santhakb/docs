@@ -1,0 +1,65 @@
+---
+title: Goods Receipt
+description: Accounting impact of GR
+---
+
+# Goods Receipt
+
+## Transaction
+**MIGO** posts a goods receipt for a purchase order with movement type **101**. The system creates a material document and, if the receipt is valuated, an accounting document.
+
+## Accounting by item type
+| PO item | Debit | Credit |
+|---|---|---|
+| Stock material | Inventory (key BSX) | GR/IR clearing (key WRX) |
+| Consumption material with cost center | Consumption expense (key GBB) | GR/IR clearing (WRX) |
+| Asset | Asset | GR/IR clearing |
+| Non-valuated material | No posting | |
+
+## Example: stock material, moving average price
+10 units at PO price 100.
+| Account | Debit | Credit |
+|---|---|---|
+| Inventory | 1,000 | |
+| GR/IR clearing | | 1,000 |
+
+## Example: standard price material
+Standard price 95, PO price 100, 10 units.
+| Account | Debit | Credit |
+|---|---|---|
+| Inventory at standard | 950 | |
+| Price difference | 50 | |
+| GR/IR clearing | | 1,000 |
+
+## Sequence
+```mermaid
+sequenceDiagram
+    participant W as Warehouse clerk
+    participant M as MM
+    participant A as Account determination
+    participant F as FI
+    W->>M: Post goods receipt 101
+    M->>A: Find accounts with BSX and WRX
+    A-->>M: Inventory and GR/IR accounts
+    M->>F: Create accounting document
+    F-->>W: Material and accounting document
+```
+
+## Related movements
+| Movement | Meaning |
+|---|---|
+| 101 | Goods receipt for purchase order |
+| 102 | Reversal of 101 |
+| 122 | Return to vendor |
+| 103 and 105 | Receipt into and release from GR blocked stock |
+
+## Controls
+- Receive only what is physically delivered.
+- Review GR/IR balances and old receipts.
+- Reverse incorrect receipts promptly with 102.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not found | Missing OBYC entry for BSX or WRX |
+| Posting period closed | MM period (MMPV) not moved |

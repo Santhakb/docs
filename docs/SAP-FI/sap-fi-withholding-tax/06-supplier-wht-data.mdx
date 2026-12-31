@@ -1,0 +1,65 @@
+---
+title: Supplier WHT Data
+description: Maintaining supplier tax information
+---
+
+# Supplier WHT Data
+
+## Where it is maintained
+In the Business Partner (transaction BP), supplier company code data, tab **Withholding Tax**. The data is stored in the vendor withholding tax table (LFBW) through Customer-Vendor Integration.
+
+## Data model
+```mermaid
+flowchart TD
+    A["Business Partner"] --> B["Supplier role"]
+    B --> C["Company code data"]
+    C --> D["Withholding Tax tab"]
+    D --> E["WHT country"]
+    D --> F["WHT type"]
+    F --> G["Subject to WHT flag"]
+    F --> H["WHT code"]
+    F --> I["Exemption data"]
+    A --> J["General data: tax number such as PAN"]
+```
+
+## Fields
+| Field | Meaning |
+|---|---|
+| WHT country | Country of the rules |
+| WHT type | One line for each type that applies |
+| Subject to WHT | Switch on for the type |
+| WHT code | Code with rate and rules |
+| Recipient type | Company, individual or other legal form |
+| Tax identification number | For example PAN in India |
+| Exemption number | Certificate number |
+| Exemption rate | Reduced rate from the certificate |
+| Exemption reason | Why exempt |
+| Valid from and to | Period of the exemption |
+| Authorization group | Restricts who can change the data |
+
+## Setup steps
+1. Create the supplier with the tax identification number.
+2. Open the Withholding Tax tab for the company code.
+3. Add a line for each WHT type that applies.
+4. Set **Subject to WHT** and choose the WHT code.
+5. Enter exemption data if a certificate exists.
+6. Save and test with an invoice.
+
+## Data quality
+| Check | Why |
+|---|---|
+| Tax identification present and valid | Rate and reporting depend on it |
+| Recipient type correct | Rates differ by type |
+| WHT type matches the nature of services | Correct section for the return |
+| Exemption dates current | Avoid wrong zero deduction |
+
+## Controls
+- Approval for changes to WHT data.
+- Regular report of suppliers with payments but no WHT data.
+- Review of exemptions before expiry.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| WHT tab not visible | Extended WHT not active for the company code |
+| WHT not calculated | Subject to WHT not set |

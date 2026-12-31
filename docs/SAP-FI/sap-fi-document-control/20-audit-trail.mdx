@@ -1,0 +1,50 @@
+---
+title: Audit Trail
+description: Document changes and traceability
+---
+
+# Audit Trail
+
+## Purpose
+The audit trail lets an auditor or controller see who created or changed a posting, what changed, and how the posting links to the source.
+
+## Built-in features
+| Feature | Description |
+|---|---|
+| No deletion | Posted documents cannot be deleted, only reversed |
+| Creator and entry date | User, entry date and time stored in the header |
+| Change documents | Changes to allowed fields are logged (tables CDHDR and CDPOS) |
+| Reversal link | Original and reversal reference each other |
+| Document flow | Link to the originating MM, SD or asset document |
+| Reference and assignment | Link to external documents |
+
+## Display tools
+| Tool | Use |
+|---|---|
+| FB03 | Display document with header and entry information |
+| FB04 | Display document changes |
+| Fiori: Manage Journal Entries | Display, filter and view change history |
+| FAGLL03 and FBL3N | Line items by user and entry date |
+| G/L account change documents (FS04) | Master data change history |
+| Business Partner change logs | Master data change history for vendors and customers |
+
+## What can be changed after posting
+Only fields that do not affect balances, controlled by document change rules (for example text, reference, assignment, payment terms of open items). Every change is logged.
+
+## Additional controls
+- **Security audit log** (SM20) records logons and critical transactions.
+- **Authorization checks** limit posting by company code, document type and account type.
+- **Segregation of duties** through roles, workflow and tolerance groups.
+- **Retention and archiving** according to statutory periods; archived documents remain readable.
+
+## Typical audit tests
+1. Manual postings near period end by user and document type.
+2. Postings entered after the period was closed, using authorization group access.
+3. Large reversals and repeated reversals.
+4. Changes to master data followed by payments.
+5. Documents without reference where required.
+
+## Good practices
+- Document the closing and approval evidence.
+- Restrict access to change fields.
+- Review change logs of critical accounts and payment-related master data monthly.

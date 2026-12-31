@@ -1,0 +1,62 @@
+---
+title: Payment Request Management
+description: Payment request processing
+---
+
+# Payment Request Management
+
+## Concept
+A **payment request** is an instruction from a source to pay an amount to a beneficiary. APM receives requests, checks them and turns them into payment instructions.
+
+## Sources
+| Source | Example |
+|---|---|
+| Accounts payable | Payment run or manual payment proposals |
+| Payroll | Salary payments |
+| Treasury | Loan repayments, internal transfers |
+| Expense reports | Employee reimbursements |
+| Non-SAP systems | External applications through interfaces |
+
+## Data in a request
+| Field | Meaning |
+|---|---|
+| Ordering party | Company paying (or on whose behalf) |
+| Beneficiary | Name, address, bank account |
+| Amount and currency | Value to be paid |
+| Requested execution date | Value date |
+| Payment method and purpose | Transfer, direct debit, text |
+| References | Invoice numbers, end-to-end identification |
+| Source document | Link to the originating document |
+
+## Processing steps
+```mermaid
+flowchart TD
+    A["Request received"] --> B["Validation: mandatory fields, format"]
+    B --> C{"Valid?"}
+    C -->|No| D["Rejected, error returned to source"]
+    C -->|Yes| E["Duplicate check"]
+    E --> F{"Duplicate?"}
+    F -->|Yes| G["Hold for review"]
+    F -->|No| H["Enrichment: bank details, charges"]
+    H --> I["Ready for routing"]
+```
+
+## Checks
+| Check | Purpose |
+|---|---|
+| Mandatory data | Complete payment data |
+| Bank details format | IBAN, account number length |
+| Duplicates | Prevent double payment |
+| Sanctions screening | Compliance, where integrated |
+| Limits and cut-off | Payment possible on the requested date |
+
+## Controls
+- Requests are logged with the source and user.
+- Changes to requests after creation are controlled.
+- Rejected requests return a clear message to the source.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Request rejected | Missing beneficiary bank data |
+| Request stays pending | Waiting for approval or routing |

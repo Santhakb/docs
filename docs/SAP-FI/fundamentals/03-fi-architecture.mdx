@@ -1,0 +1,55 @@
+---
+title: FI Architecture
+description: FI components and system architecture in SAP S/4HANA
+---
+
+# FI Architecture
+
+## Layers of the system
+1. **Presentation layer**: SAP Fiori Launchpad (browser) and SAP GUI.
+2. **Application layer**: ABAP application server with FI business logic.
+3. **Database layer**: SAP HANA with CDS views for analytics.
+
+## Fiori architecture
+- **Frontend server** (SAP Fiori, UI5 apps) and **backend** (business logic).
+- Communication through **OData services** via SAP Gateway.
+- In S/4HANA the frontend and gateway are normally embedded in the same system.
+
+## FI component structure
+```text
+Financial Accounting (FI)
+ ├── General Ledger Accounting (FI-GL)
+ ├── Accounts Payable (FI-AP)
+ ├── Accounts Receivable (FI-AR)
+ ├── Asset Accounting (FI-AA)
+ ├── Bank Accounting (FI-BL)
+ ├── Travel Management (FI-TV)
+ └── Special Purpose Ledger (FI-SL)
+```
+
+## Master data vs transaction data
+| Master data | Transaction data |
+|---|---|
+| G/L account, Business Partner (customer/supplier), asset master, bank master | Accounting documents, payments, depreciation runs |
+| Changes rarely | Created continuously |
+| Controls how postings behave | Result of business activity |
+
+## Configuration architecture
+- Organizational units (company code, chart of accounts, fiscal year variant)
+- Document controls (document types, posting keys, field status)
+- Automatic account determination for integrated processes
+- Configuration lives in the IMG (transaction **SPRO**) and is transported between systems.
+
+## Key database objects
+| Object | Role |
+|---|---|
+| ACDOCA | Universal Journal line items |
+| BKPF | Accounting document header |
+| BSEG | Accounting document line item (compatibility and non-ledger data) |
+| SKA1 / SKB1 | G/L account master (chart of accounts / company code level) |
+| LFA1 / KNA1 | Legacy supplier / customer master (still used, populated through Business Partner) |
+
+## Design principles in S/4HANA
+- **One source of truth** for financial and controlling data.
+- **No redundancy**: aggregates replaced by real-time calculation.
+- **Extensibility**: in-app and side-by-side extensions.

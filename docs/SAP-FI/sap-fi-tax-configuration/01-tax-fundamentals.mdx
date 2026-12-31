@@ -1,0 +1,54 @@
+---
+title: Tax Fundamentals
+description: How tax works in SAP FI
+---
+
+# Tax Fundamentals
+
+## Purpose
+SAP FI calculates and posts indirect taxes on purchases and sales, such as VAT, GST and sales and use tax. It keeps the amounts on separate tax accounts so that returns can be prepared and reconciled.
+
+## Two directions
+| Direction | Meaning | Tax code type |
+|---|---|---|
+| Input tax | Tax paid on purchases, normally recoverable | V |
+| Output tax | Tax charged on sales, payable to the authority | A |
+
+The net amount payable to the authority is output tax minus input tax.
+
+## Building blocks
+| Block | Role |
+|---|---|
+| Country | Each tax rule set belongs to a country |
+| Tax procedure | Calculation schema assigned to the country |
+| Tax condition types | Components of the calculation |
+| Tax codes | Rate, type and account behavior per transaction |
+| Tax accounts | G/L accounts for input and output tax |
+| Master data | Tax category on G/L accounts, tax classification on partners |
+| Reports | Tax returns and reconciliation |
+
+## How a posting uses tax
+1. The user enters a **tax code** on the line item (or it is defaulted).
+2. The system takes the tax procedure of the country, reads the rate from the tax code and calculates the tax amount.
+3. It creates a **tax line** on the tax account found through account determination.
+4. The document balances including the tax line.
+
+## Where tax code is set
+| Source | Example |
+|---|---|
+| Manual entry | G/L posting, vendor or customer invoice |
+| Master data default | G/L account or partner tax data |
+| Purchasing and sales | Purchase order and pricing, tax determination in sales |
+| Logistics invoice verification | Tax code from the order, changeable |
+
+## Tax types in scope
+- VAT or GST
+- Sales and use tax (jurisdiction based)
+- Withholding tax (separate section)
+- Reverse charge
+- Non-deductible input tax
+
+## Key rules
+- Tax configuration is country specific. Check the delivered country settings first.
+- Tax accounts must not be posted to manually in normal processing.
+- Keep tax codes and accounts documented for audits.

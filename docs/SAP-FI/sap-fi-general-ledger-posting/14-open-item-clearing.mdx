@@ -1,0 +1,45 @@
+---
+title: Open Item Clearing
+description: Clear outstanding entries
+---
+
+# Open Item Clearing
+
+## Concept
+On accounts with open item management, items stay **open** until matched with offsetting items. Clearing marks them as settled and creates a clearing document.
+
+## Manual clearing in F-03
+1. Enter the account, company code and clearing date.
+2. Choose open items and select the criteria (for example assignment).
+3. Select the items to clear.
+4. Check that the **difference is zero**.
+5. Simulate and post.
+
+## Fiori
+Use **Clear G/L Account** and related apps for the same function.
+
+## Example: bank clearing account
+| Item | Debit | Credit |
+|---|---|---|
+| Payment run posting to bank clearing | | 100,000 |
+| Bank statement posting from clearing | 100,000 | |
+| Result | Cleared, balance zero | |
+
+## Partial and residual items
+When the selected items do not net to zero, you can:
+- Leave the difference open as a residual item.
+- Post the difference to a difference account within tolerance.
+- Select more items until the difference is zero.
+
+## Automatic clearing
+Program **F13** clears accounts using criteria set in the configuration (for example assignment, reference). Run it regularly on accounts with consistent assignment values.
+
+## Reset
+Use **FBRA** (Reset Cleared Items) if clearing was wrong. Postings made with the cleared items may need reversal first.
+
+## Reports
+Line item reports (FBL3N, Display Line Items in General Ledger) with the open item and cleared item selections.
+
+## Controls
+- Aged open items on clearing accounts must be explained.
+- Month-end review of GR/IR, bank clearing and tax clearing accounts.

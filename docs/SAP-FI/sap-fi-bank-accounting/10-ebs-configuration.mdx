@@ -1,0 +1,55 @@
+---
+title: EBS Configuration
+description: Transaction types and posting rules
+---
+
+# EBS Configuration
+
+## Overview
+Configuration tells the system how to interpret each statement line and which accounts to post. It is maintained in the IMG under Financial Accounting, Bank Accounting, Business Transactions, Payment Transactions, Electronic Bank Statement.
+
+## Building blocks
+| Block | Purpose |
+|---|---|
+| Account symbols | Placeholders for G/L accounts such as BANK, INCOMING, OUTGOING, CHARGES |
+| Account assignment to symbols | Maps account symbols to real G/L accounts per house bank account |
+| External transaction codes | Bank's own codes for transaction types, mapped to posting rules |
+| Posting rules | Define the posting for each type, including debit, credit and account symbols |
+| Transaction types | Group of external codes that share one posting rule |
+| Interpretation algorithm | Method to find customers, vendors and documents |
+| Search strings | Patterns used by the algorithm |
+| Account determination | Which accounts are posted per bank account and posting rule |
+
+Account symbols and their assignments are typically maintained with OT83 and OT84.
+
+## Typical posting rules
+| Rule | Posting |
+|---|---|
+| Incoming customer payment | Area 1: Dr Bank / Cr Incoming clearing. Area 2: Dr Incoming clearing / Cr Customer |
+| Outgoing vendor payment | Area 1: Dr Outgoing clearing / Cr Bank. Area 2: Dr Vendor / Cr Outgoing clearing |
+| Bank charges | Dr Bank charges / Cr Bank |
+| Interest credited | Dr Bank / Cr Interest income |
+| Transfer between banks | Dr Bank / Cr Transfer account |
+
+## Setup steps
+1. Define account symbols.
+2. Assign G/L accounts to the symbols for each bank account.
+3. Create posting rules and assign the external transaction codes of the bank.
+4. Select the interpretation algorithm and search strings.
+5. Assign the settings to the house bank account (the account selection key).
+6. Test with a sample statement and check postings.
+
+## Testing
+Use a sample file from the bank. Check that each external transaction code is mapped, balances check, and clearing works for typical customer and vendor payments.
+
+## Maintenance
+- Document the external codes of each bank and country.
+- Update the mapping when the bank changes its codes or format.
+- Keep a test file for regression checks after changes.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Items not posted | External code not assigned to a posting rule |
+| Posting to the wrong account | Account symbol points to the wrong G/L account |
+| No clearing | Algorithm or search string does not match the reference format |

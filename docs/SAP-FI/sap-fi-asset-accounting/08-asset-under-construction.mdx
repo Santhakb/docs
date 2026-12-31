@@ -1,0 +1,59 @@
+---
+title: Asset Under Construction
+description: Managing assets before completion
+---
+
+# Asset Under Construction
+
+## Concept
+An **asset under construction (AuC)** collects costs of a capital project until it is ready for use. It is a balance sheet item that is **not depreciated**.
+
+## Sources of cost
+| Source | Example |
+|---|---|
+| Vendor invoices | Posted directly to the AuC asset |
+| Internal orders or WBS elements | Costs collected in CO and settled to the AuC |
+| Own labor and materials | Charged through CO allocations or goods issues |
+
+## Setup
+| Item | Description |
+|---|---|
+| Asset class type | AuC class, with an AuC account determination key |
+| Settlement profile | For orders or projects, with allocation structure and source structure |
+| Line item settlement | Optional; each line item is tracked and settled separately |
+
+## Process
+1. Create the AuC asset (or an investment order or WBS element with the AuC as receiver).
+2. Collect costs on the AuC.
+3. When the asset is ready for use, create the final asset.
+4. **Settle** the AuC to the final asset.
+5. Depreciation of the final asset starts from its capitalization date.
+
+## Settlement
+| Method | Tool |
+|---|---|
+| From order or project | KO88 (orders), CJ88 (projects) |
+| Distribution rules for the AuC | AIAB |
+| Manual line item settlement | AIBU |
+
+## Accounting entry
+Settlement of 500,000:
+| Account | Debit | Credit |
+|---|---|---|
+| Final asset (acquisition cost) | 500,000 | |
+| Asset under construction | | 500,000 |
+
+## Balance sheet reporting
+AuC is shown separately from finished assets. It is part of the asset reconciliation, and open AuC balances are reviewed at year-end.
+
+## Controls
+- Settle AuC promptly when the asset is in use.
+- Review old AuC balances and stalled projects.
+- Check that capitalized costs meet the criteria.
+- Apply impairment tests where required.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Settlement fails | No settlement rule or invalid receiver |
+| Depreciation too late | Capitalization date later than actual use |

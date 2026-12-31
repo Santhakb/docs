@@ -1,0 +1,74 @@
+---
+title: Payment-Time WHT
+description: Deduction during payment
+---
+
+# Payment-Time WHT
+
+## Concept
+With **payment-time WHT**, the invoice is posted at the **gross** amount to the supplier. The tax is calculated and posted when the payment is made, so the bank amount is reduced by the tax.
+
+## Sequence
+```mermaid
+sequenceDiagram
+    participant U as AP clerk
+    participant S as SAP
+    participant V as Vendor account
+    participant B as Bank
+    participant W as WHT payable
+    U->>S: Post invoice 118,000
+    S->>V: Credit vendor 118,000
+    U->>S: Pay invoice by payment run or manual payment
+    S->>S: Calculate WHT 2,000 on base 100,000
+    S->>V: Debit vendor 118,000
+    S->>B: Credit bank 116,000
+    S->>W: Credit WHT payable 2,000
+```
+
+## Posting
+Invoice:
+| Account | Debit | Credit |
+|---|---|---|
+| Expense | 100,000 | |
+| Input tax | 18,000 | |
+| Vendor | | 118,000 |
+
+Payment:
+| Account | Debit | Credit |
+|---|---|---|
+| Vendor | 118,000 | |
+| Bank | | 116,000 |
+| WHT payable | | 2,000 |
+
+## Where the calculation happens
+| Process | Behavior |
+|---|---|
+| Manual payment (F-53) | WHT is shown and posted in the payment document |
+| Payment run (F110) | WHT is calculated in the run for each invoice |
+| Partial payment | WHT is proportional to the paid portion |
+| Cash discount | The base can include or exclude the discount |
+
+## When it is used
+- Where the law ties deduction to the time of payment.
+- Where invoices are often disputed or paid late, and the company wants the tax tied to the cash.
+
+## Settings
+The WHT type must be defined as **payment posting**. The supplier master has the same type and code as for invoice-time WHT.
+
+## Effects
+| Item | Effect |
+|---|---|
+| Vendor balance | Shows gross until paid |
+| Reports | Tax appears in the period of the payment |
+| Aging | Shows gross amounts |
+
+## Controls
+- Check that payment runs include the WHT information.
+- Review payments where WHT is zero.
+- Align the accounting policy with the legal requirement of the country.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No WHT in payment | Type set to invoice posting only |
+| Wrong amount in bank file | Payment medium reads the net amount, check the program |

@@ -1,0 +1,60 @@
+---
+title: Reprocessing
+description: Correct unmatched statement items
+---
+
+# Reprocessing
+
+## Purpose
+Items that the system cannot interpret or post are held in **post-processing**. A clerk completes them in **FEBA**.
+
+## Item status
+```mermaid
+stateDiagram-v2
+    [*] --> Imported
+    Imported --> Posted: Interpretation and posting succeed
+    Imported --> Incomplete: Partner or items not found
+    Imported --> NotPosted: Posting error
+    Incomplete --> Posted: Clerk assigns partner and items
+    NotPosted --> Posted: Cause fixed and reprocessed
+    Incomplete --> Rejected: Item returned to bank or cancelled
+    Posted --> [*]
+```
+
+## Actions in FEBA
+| Action | Description |
+|---|---|
+| Assign customer or vendor | Identify the partner of the line |
+| Select open items | Choose the items to clear |
+| Post to a G/L account | For charges or unknown items |
+| Change posting data | Amounts, dates, texts, accounts |
+| Reprocess | Run the posting again after correcting config or master data |
+| Delete or reset | Only with authorization and where the status allows |
+
+## Typical work list
+| Item | Action |
+|---|---|
+| Payment without reference | Identify customer, post on account |
+| Payment with several invoices | Select invoices manually |
+| Unknown bank charge | Post to charges and update mapping |
+| Return of a vendor payment | Reset the vendor payment, reopen invoice |
+
+## Process
+1. Filter items by status and age.
+2. Open each item and use the details of the statement.
+3. Post or clear and add a note if needed.
+4. Review remaining items daily.
+
+## Targets
+Aim for a high share of automatically posted lines. Use post-processing results to improve search strings and mappings.
+
+## Controls
+- Daily post-processing by trained users.
+- Four-eyes review of manual postings above a threshold.
+- Open post-processing items at month-end are listed and explained.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Items remain after repeated tries | Config problem, check the log |
+| Wrong partner assigned | Insufficient information from the bank |

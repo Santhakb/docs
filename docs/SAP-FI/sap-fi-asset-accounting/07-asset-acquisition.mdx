@@ -1,0 +1,54 @@
+---
+title: Asset Acquisition
+description: Purchasing and capitalization
+---
+
+# Asset Acquisition
+
+## Routes
+| Route | Tool | Description |
+|---|---|---|
+| Integrated with purchasing | Purchase order with asset account assignment, invoice in MIRO | The invoice capitalizes the asset |
+| Direct in FI | FB60 or F-90 | Vendor invoice with an asset line |
+| Without a vendor | ABZON | Acquisition with automatic offsetting entry, for example for migration |
+| In-house production | Settlement from an order or project | Cost collected and settled to the asset |
+| Transfer | ABUMN | From another asset |
+
+## Integrated acquisition (purchase order)
+1. Create the asset master (or use an asset under construction).
+2. Enter the asset in the purchase order account assignment.
+3. Post the goods or service receipt, if relevant.
+4. Post the supplier invoice. The invoice capitalizes the asset.
+
+## Accounting entry
+Machine of 100,000 plus 18,000 tax:
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Asset (acquisition cost) | 100,000 | |
+| 2 | Input tax | 18,000 | |
+| 3 | Vendor | | 118,000 |
+
+## Key data
+| Field | Meaning |
+|---|---|
+| Transaction type | Business reason of the posting (external acquisition) |
+| Asset value date | Date for depreciation calculation |
+| Capitalization date | When the asset starts to be used |
+| Cost assignment | For example cost center |
+
+## Incidental costs
+Freight, installation and duties are capitalized on the same asset if they are directly attributable. Post them as additional acquisitions with the same asset.
+
+## Low value assets
+Items below a threshold can be written off immediately or managed in a collective class, according to policy.
+
+## Controls
+- Approval for capital expenditure before the order.
+- Check that capitalization and repair expense are separated.
+- Review assets without a capitalization date or in the wrong class.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Invoice cannot be posted to asset | Asset blocked or not capitalized |
+| Wrong year | Asset value date in a closed fiscal year |

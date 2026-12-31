@@ -1,0 +1,66 @@
+---
+title: Cost Object Controlling
+description: Cost analysis for products and orders
+---
+
+# Cost Object Controlling
+
+## Purpose
+Cost object controlling collects the costs of **products, production orders and projects**, compares them with plan, and settles the result to inventory, cost of sales or other receivers.
+
+## Flow
+```mermaid
+flowchart TD
+    A["Product cost estimate: planned cost"] --> B["Production order"]
+    B --> C["Actual costs: materials, activities, overheads"]
+    C --> D["Work in process at period end"]
+    C --> E["Variance calculation"]
+    E --> F["Settlement to inventory, COGS or price difference"]
+    D --> F
+```
+
+## Main objects
+| Object | Use |
+|---|---|
+| Product cost estimate | Planned cost of a material (CK11N) |
+| Production order | Actual cost of a production run |
+| Product cost collector | Costs for repetitive manufacturing |
+| WBS element | Project costs |
+| Sales order item | Costs of make-to-order items |
+
+## Cost components
+| Component | Source |
+|---|---|
+| Material | Goods issues to the order |
+| Activities | Machine and labor hours from activity types |
+| Overheads | Overhead surcharges or allocations |
+| Subcontracting | External processing |
+
+## Period-end tasks
+| Task | Purpose |
+|---|---|
+| Work in process calculation (KKAO) | Value unfinished orders |
+| Variance calculation (KKS1) | Compare actual and target cost |
+| Settlement (CO88) | Post the results to FI |
+
+## Example
+| Item | Amount |
+|---|---|
+| Target cost for output | 100,000 |
+| Actual cost | 108,000 |
+| Variance | 8,000 |
+| Settled to | Price difference account or stock, according to price control |
+
+## Accounting effect
+Settlement creates postings in the Universal Journal, so inventory, work in process and variance accounts are updated.
+
+## Controls
+- Complete goods receipts and confirmations before the settlement.
+- Review large variances by category.
+- Reconcile inventory and work in process.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Settlement fails | Missing settlement rule or account determination |
+| High variance | Standard cost out of date |

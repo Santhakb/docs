@@ -1,0 +1,62 @@
+---
+title: Dunning Troubleshooting
+description: Why a customer is not selected
+---
+
+# Dunning Troubleshooting
+
+## Diagnosis tree
+```mermaid
+flowchart TD
+    A["Customer not in dunning proposal"] --> B{"Dunning procedure in BP?"}
+    B -->|No| C["Maintain procedure"]
+    B -->|Yes| D{"Customer or item blocked?"}
+    D -->|Yes| E["Review and remove block if valid"]
+    D -->|No| F{"Items overdue after grace period?"}
+    F -->|No| G["Expected, not yet overdue"]
+    F -->|Yes| H{"Overdue amount above minimum?"}
+    H -->|No| I["Expected, below minimum"]
+    H -->|Yes| J{"Interval since last dunning passed?"}
+    J -->|No| K["Expected, wait for interval"]
+    J -->|Yes| L["Check selection parameters and dunning area"]
+```
+
+## Common reasons
+| Reason | Check |
+|---|---|
+| No dunning procedure | BP company code data |
+| Dunning block on customer or item | BP and line items |
+| Not overdue after grace periods | Due dates and grace periods |
+| Days in arrears below the level minimum | Procedure settings |
+| Below the minimum amount | Amount in the currency |
+| Interval not passed | Last dunning date |
+| Special G/L items not dunned | Procedure setting for special G/L |
+| Items posted after the cut-off date | Documents posted up to date |
+| Wrong company code or account range | Run parameters |
+| Dunning area not selected | Run parameters and item area |
+| Item has a dunning key that excludes it | Item data |
+| Customer already paid | Cleared items |
+
+## Using the additional log
+On the parameters tab of F150, switch on the additional log for a customer and read the messages. They explain, step by step, why the customer or items were or were not selected.
+
+## Step by step
+1. Open the customer in BP and check the dunning procedure and blocks.
+2. Open FBL5N for the customer and check due dates, blocks, dunning keys and levels.
+3. Check the procedure in FBMP for grace periods, days in arrears, minimum amounts and the interval.
+4. Check the run parameters in F150.
+5. Run a new proposal with the additional log.
+6. Correct data and rerun.
+
+## Typical fixes
+| Problem | Fix |
+|---|---|
+| Missing procedure | Assign a procedure |
+| Unwanted block | Remove the block with the proper reason |
+| Wrong due date | Correct baseline date or terms (with authority) |
+| Selection too narrow | Change the parameters |
+
+## Prevention
+- Report monthly on customers with overdue items and no procedure.
+- Test the procedure after any change.
+- Document the rules of the procedure for the collections team.

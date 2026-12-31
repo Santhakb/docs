@@ -1,0 +1,61 @@
+---
+title: Bank Account Configuration
+description: Bank account and G/L assignment
+---
+
+# Bank Account Configuration
+
+## Goal
+Each statement account must point to the right **bank G/L account**, **clearing accounts** and **EBS rules**.
+
+## Components
+| Component | Description |
+|---|---|
+| Bank G/L (main) account | Balance equals the statement |
+| Incoming clearing account | Receipts waiting for clearing |
+| Outgoing clearing account | Payments waiting for clearing |
+| House bank and account ID in the G/L master | Link to FI12 |
+| Account symbol assignment | Links symbols to these accounts |
+| Transaction type assignment | Links the account to the mapping of external codes |
+
+## Flow of setup
+```mermaid
+flowchart TD
+    A["Create bank G/L accounts"] --> B["Define house bank and account ID in FI12"]
+    B --> C["Enter house bank and account ID in the G/L master"]
+    C --> D["Assign accounts to account symbols"]
+    D --> E["Assign the transaction type to the bank account"]
+    E --> F["Test with a sample statement"]
+```
+
+## G/L master settings
+| Account | Settings |
+|---|---|
+| Bank main | Balance sheet, house bank and account ID, line item display, sort key |
+| Incoming clearing | Open item management, line item display |
+| Outgoing clearing | Open item management, line item display |
+| Bank charges | P&L account, field status for cost center |
+
+## Example for HDFC1 MAIN
+| Symbol | Meaning | Account |
+|---|---|---|
+| BANK | Bank main account | 113100 |
+| INCLR | Incoming payments clearing | 113190 |
+| OUTCLR | Outgoing payments clearing | 113195 |
+| CHARGES | Bank charges | 650100 |
+
+Account numbers are illustrations.
+
+## Foreign currency accounts
+A foreign currency bank account uses the same currency in the G/L as in the bank account and has its own set of symbols.
+
+## Controls
+- One G/L account for each bank account.
+- Block unused accounts for posting.
+- Include the configuration check in the change process for new accounts.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Statement posts to the wrong account | Symbol assignment error |
+| Currency mismatch | Bank account and G/L currency differ |

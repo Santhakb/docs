@@ -1,0 +1,47 @@
+---
+title: Document Entry
+description: Field control during postings
+---
+
+# Document Entry
+
+## How the screen is built
+When a user enters a line item, the system:
+1. Reads the account and posting key.
+2. Gets the **field status group** of the account and the **field status** of the posting key.
+3. Adds the master data field control for customer and vendor lines.
+4. Combines the statuses using the priority rules.
+5. Builds the entry screen or the fields of the Fiori app accordingly.
+
+## Entry transactions
+| Transaction | Field control behavior |
+|---|---|
+| FB50 | G/L document, shows fields according to account and key |
+| F-02 | General posting with posting keys and full screen set |
+| FB60 and FB70 | Enjoy screens for vendor and customer invoices |
+| FV50, FV60, FV70 | Parked entries, same field control |
+| Fiori: Post General Journal Entries | Shows required fields per line and extra fields in details |
+
+## Required account assignments
+Account assignment fields such as cost center or order can also be enforced by Controlling:
+- Primary cost elements need a CO object.
+- Default account assignment (OKB9) can supply a cost center automatically.
+- CO validation checks combinations.
+
+## Defaults and derivation
+| Mechanism | Effect |
+|---|---|
+| User parameters | Default company code, currency, ledger group |
+| Sort key | Default assignment |
+| OKB9 | Default cost center or profit center |
+| Derivation rules | Profit center, segment, functional area |
+| Substitution | Rule-based field values |
+
+## Batch and interface postings
+Programs and interfaces that post documents also face the field status checks:
+- Required fields must be filled.
+- Suppressed fields can be filled by the program but may be rejected by checks.
+- Errors appear in the interface log or in the batch session.
+
+## Testing
+Test each account class with typical posting keys and document types in all channels: dialog, Fiori, interface and logistics postings.

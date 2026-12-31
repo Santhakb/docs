@@ -1,0 +1,66 @@
+---
+title: Margin Analysis
+description: Profitability by dimensions
+---
+
+# Margin Analysis
+
+## Concept
+**Margin Analysis** is the account-based profitability analysis of S/4HANA. Revenue and costs are posted with **G/L accounts** and carry **profitability characteristics** in the Universal Journal. Reports show margin by any combination of dimensions in real time.
+
+## How data gets its dimensions
+```mermaid
+flowchart LR
+    A["Posting with revenue or cost account"] --> B["Derivation of characteristics"]
+    B --> C["Customer, product, region, sales organization"]
+    C --> D["Profitability segment in ACDOCA"]
+    D --> E["Margin analysis reports"]
+```
+
+## Derivation
+| Source | Characteristics |
+|---|---|
+| Sales order and billing | Customer, material, sales area |
+| Material master | Product group |
+| Customer master | Region, customer group |
+| Derivation rules | Additional characteristics (KEDR) |
+
+## Dimensions and measures
+| Dimension | Example |
+|---|---|
+| Customer | Customer group or key accounts |
+| Product | Product group or line |
+| Geography | Region or country |
+| Organization | Sales organization, division |
+| Time | Period or year |
+
+| Measure | Source |
+|---|---|
+| Revenue | Revenue accounts |
+| Sales deductions | Discount and rebate accounts |
+| Cost of goods sold | COGS accounts |
+| Margin | Revenue minus costs |
+
+## Reporting
+Fiori apps and analytical queries allow drill-down from total margin to customer, product and document. Reports use the same data as the financial statements, so they reconcile.
+
+## Example drill-down
+| Level | Revenue | Margin percent |
+|---|---|---|
+| Company | 10,000,000 | 27 |
+| Region North | 4,500,000 | 31 |
+| Region South | 5,500,000 | 24 |
+
+## Allocation
+Overheads can be allocated to profitability segments by cycles, so that the margin includes indirect costs.
+
+## Controls
+- Reconcile the margin report with the P&L each month.
+- Review the proportion of unassigned segments.
+- Document derivation rules for audit.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Segment missing | Derivation does not find the characteristic |
+| Cost not assigned | Goods issue without sales document reference |

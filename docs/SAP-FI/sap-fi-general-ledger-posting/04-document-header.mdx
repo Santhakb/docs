@@ -1,0 +1,45 @@
+---
+title: Document Header
+description: Header information
+---
+
+# Document Header
+
+## Role
+The header holds data that applies to the whole document. It is stored in BKPF.
+
+## Header fields in posting
+| Field | Purpose |
+|---|---|
+| Company code | Legal entity of the posting |
+| Document date | Date of the source document |
+| Posting date | Determines fiscal year and period |
+| Document type | Classification and number range |
+| Reference | External number, up to 16 characters |
+| Document header text | Description for the whole document |
+| Currency and exchange rate | Transaction currency and rate |
+| Translation date | Date for the exchange rate |
+| Ledger group | Ledgers receiving the posting |
+| Trading partner | Related company for intercompany |
+| Cross-company code number | Links documents across company codes |
+
+## System-filled fields
+| Field | Value |
+|---|---|
+| Document number | From the number range |
+| Fiscal year | From posting date and fiscal year variant |
+| Entry date and time | System date and time |
+| User | Posting user |
+| Reversal fields | Filled when reversed |
+| Reference transaction and key | Origin of automatic postings |
+
+## Header text
+Use it to describe the purpose and period, for example: Accrual for December utilities.
+
+## Tips
+- Keep reference unique for audit and for duplicate checks.
+- Use the header text consistently so reports can be filtered.
+- Do not put business data that belongs in the line items into the header.
+
+## Changing after posting
+Few header fields can be changed after posting (for example header text and reference), depending on the document change rules.

@@ -1,0 +1,49 @@
+---
+title: Foreign Currency Posting
+description: Exchange rate handling
+---
+
+# Foreign Currency Posting
+
+## Posting at the rate of the day
+The document currency amount is translated at the exchange rate valid on the translation date. The rate comes from the exchange rate table for the rate type of the document.
+
+## Worked example: vendor invoice and payment
+Invoice USD 1,000 at 83.00, payment at 83.60.
+
+| Step | Entry (INR) |
+|---|---|
+| Invoice | Dr Expense 83,000 / Cr Vendor 83,000 |
+| Payment | Dr Vendor 83,000 / Dr Exchange loss 600 / Cr Bank 83,600 |
+
+The loss is **realized** when the payment clears the invoice.
+
+## Customer example
+Invoice USD 1,000 at 83.00, receipt at 83.60:
+Dr Bank 83,600 / Cr Customer 83,000 / Cr Exchange gain 600.
+
+## Foreign currency bank account
+A bank account in USD keeps balances in USD and local currency. Valuation at period-end revalues the USD balance.
+
+## Month-end valuation
+- Program **FAGL_FCV** revalues open items and foreign currency balances at the closing rate.
+- The result posts as an unrealized gain or loss and is reversed at the start of the next period.
+
+## Configuration to check
+| Item | Setting |
+|---|---|
+| Exchange rate types and rates | OB07, OB08 |
+| Exchange difference accounts | OB09 |
+| Valuation methods | OB59 |
+| Account currency | G/L master data |
+
+## Controls
+- Maintain rates daily or at agreed intervals.
+- Reconcile the realized and unrealized difference accounts.
+- Use the same rate type for similar postings.
+
+## Common errors
+| Message idea | Cause |
+|---|---|
+| No rate found | Rate missing for the date |
+| Different rates between company codes | Different rate type or translation date |

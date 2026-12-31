@@ -1,0 +1,45 @@
+---
+title: Required Fields
+description: Mandatory information
+---
+
+# Required Fields
+
+## Definition
+A **required entry** field must contain a value before the document can be posted. If it is empty, the system shows an error and blocks the posting.
+
+## Typical required fields
+| Account type | Required field | Reason |
+|---|---|---|
+| Expense G/L account | Cost center, internal order or WBS element | Cost control in CO |
+| Revenue account | Profit center or sales order | Profitability reporting |
+| Bank clearing account | Assignment or reference | Allows clearing |
+| Accrual account | Item text | Documentation |
+| Vendor invoice | Reference, baseline date through payment terms | Duplicate check and due date |
+| Asset line | Asset number and transaction type | Asset update |
+
+## Where requirement is set
+- **Field status group** of the account
+- **Posting key**
+- **Document type** (reference number required)
+- **Account group** for master data
+- CO account assignment logic for cost elements
+
+## Design rules
+1. Make a field required only if it is always needed for that account class.
+2. Make dimensions required where reporting depends on them (profit center, segment, assignment).
+3. Do not mark too many fields as required, since users may enter dummy values to get past the error.
+4. Prefer defaults and substitution over required fields where the value can be derived.
+
+## Required vs validation
+| Required entry | Validation |
+|---|---|
+| Checks only that the field is filled | Checks the value or combinations |
+| Set per account class | Set by rule and condition |
+| Standard message | Custom message |
+
+## Messages
+The standard message states which field is required. Pressing F1 on the field and the long text of the message help to find the source.
+
+## Troubleshooting tip
+If a field is required but you cannot see it, another source (usually the posting key or account) suppresses it. The conflict is explained under Field Status Combination.

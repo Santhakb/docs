@@ -1,0 +1,59 @@
+---
+title: Primary Cost Elements
+description: Expense-related cost postings
+---
+
+# Primary Cost Elements
+
+## Definition
+A **primary cost element** is a G/L account that carries costs or revenues from outside the company: expenses paid to vendors, salaries, depreciation, material consumption and revenue. In S/4HANA it is simply a **G/L account of type "Primary Costs or Revenue"**.
+
+## Characteristics
+| Property | Description |
+|---|---|
+| Created in | The G/L master (FS00), not in a separate cost element master |
+| G/L account type | Primary Costs or Revenue |
+| Cost element category | For example 1 for primary costs, 11 for revenue |
+| Account assignment | Required: cost center, order, WBS or profitability segment |
+| Posting | FI posting with CO assignment |
+
+## Examples
+| Account | Use |
+|---|---|
+| Salaries | Personnel cost, cost center required |
+| Rent | Facility cost, cost center required |
+| Depreciation | Posted by asset accounting to cost centers |
+| Material consumption | From goods issues |
+| Sales revenue | Profitability segment or profit center |
+
+## Posting flow
+```mermaid
+flowchart TD
+    A["Expense posting"] --> B{"Primary cost element?"}
+    B -->|Yes| C["CO assignment required"]
+    C --> D["Cost center, order or WBS valid and unlocked"]
+    D --> E["Posted in Universal Journal"]
+    B -->|No| F["Posted without CO assignment"]
+    C -->|"Missing"| G["Error: account assignment obligatory"]
+```
+
+## Default account assignment
+If a line has no CO object, a default cost center can be derived for the account (OKB9). Use it carefully and monitor the results.
+
+## Design rules
+- One account per type of cost, with the detail in the cost center.
+- Use the same account for the same cost across entities.
+- Keep revenue accounts separate from cost accounts.
+
+## Checks
+| Check | Purpose |
+|---|---|
+| Primary cost elements have valid cost element categories | Correct CO behavior |
+| P&L accounts used for expenses are cost elements | Complete cost reporting |
+| Cost elements by cost center vs G/L balances | Reconciliation |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Cost center required | Account is a primary cost element |
+| Cost element not valid | Validity period or category setting |

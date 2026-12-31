@@ -1,0 +1,50 @@
+---
+title: Payment Run
+description: Parameters, proposal and execution
+---
+
+# Payment Run
+
+## Identification
+Each run is identified by the **run date** and an **identification** (up to five characters). The same combination cannot be used twice, so the identification should carry meaning, for example the payment method or bank.
+
+## Parameters tab
+| Parameter | Meaning |
+|---|---|
+| Posting date | Date of the payment documents |
+| Documents entered up to | Latest entry date of items to include |
+| Settlement period | Optional, for specific selections |
+| Company codes | Paying company codes in the run |
+| Payment methods | Methods to be used in this run |
+| Next payment date | Date of the next run, used for due date logic |
+| Vendor accounts | Selection range of suppliers |
+| Free selection | Additional criteria on the items |
+| Additional log | Detailed analysis checkboxes |
+
+## Due date logic
+An item is paid in a run if it would fall due, or lose its cash discount, **before the next payment run date**. So the next payment date matters as much as the run date.
+
+## Status messages
+| Status | Meaning |
+|---|---|
+| Parameters have been entered | Ready to create a proposal |
+| Payment proposal has been created | Review and edit |
+| Payment run has been carried out | Documents are posted |
+| Payment media created | Files or forms exist |
+
+## Steps
+1. Enter run date and identification.
+2. Maintain the parameters and save.
+3. Schedule the proposal (start immediately or in background).
+4. Review and edit the proposal.
+5. Schedule the payment run.
+6. Schedule the printout or payment medium.
+7. Check the logs.
+
+## Scheduling
+Runs can be scheduled in the background with a start date and time. Use a fixed schedule for regular runs and a separate identification for urgent runs.
+
+## Good practices
+- One identification convention across the team.
+- Use the same posting date policy for all runs.
+- Keep proposals and runs separate steps with different authorizations.

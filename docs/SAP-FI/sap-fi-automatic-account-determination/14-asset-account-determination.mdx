@@ -1,0 +1,65 @@
+---
+title: Asset Account Determination
+description: Asset acquisition and depreciation accounts
+---
+
+# Asset Account Determination
+
+## Lookup (AO90)
+Asset postings find their accounts through the **account determination key** of the **asset class**, together with the **chart of depreciation** and the **depreciation area**.
+
+| Element | Source |
+|---|---|
+| Chart of depreciation | Company code |
+| Account determination key | Asset class |
+| Depreciation area | Area that posts to the G/L |
+| Account type | Cost, accumulated depreciation, expense, gain, loss, clearing |
+
+## Flow
+```mermaid
+flowchart TD
+    A["Asset class 3000 Machinery"] --> B["Account determination key 30000"]
+    B --> C["AO90 for area 01"]
+    C --> D["Acquisition cost account"]
+    C --> E["Accumulated depreciation account"]
+    C --> F["Depreciation expense account"]
+    C --> G["Gain and loss accounts"]
+    C --> H["Asset retirement clearing"]
+```
+
+## Accounts per key and area
+| Account | Use |
+|---|---|
+| Acquisition and production costs | Balance sheet cost |
+| Accumulated ordinary depreciation | Balance sheet contra account |
+| Accumulated unplanned depreciation | Optional |
+| Depreciation expense | P&L, cost center required |
+| Revaluation accounts | Where used |
+| Asset purchase clearing | Non-integrated acquisition |
+| Revenue from asset sale | Proceeds |
+| Gain and loss on asset sale | P&L |
+
+## Example
+| Class | Cost account | Accumulated depreciation | Depreciation expense |
+|---|---|---|---|
+| Machinery | 150000 | 155000 | 650000 |
+| Vehicles | 151000 | 156000 | 651000 |
+
+Account numbers are illustrations.
+
+## Reconciliation accounts
+The cost and accumulated depreciation accounts are reconciliation accounts for account type assets, and cannot be posted manually.
+
+## Parallel areas
+Each posting depreciation area needs its own accounts, or shared accounts used with different ledgers.
+
+## Checks
+- All classes in use have a key and all areas have accounts.
+- Depreciation expense accounts are cost elements, with a valid cost center on assets.
+- Reconcile the asset subledger to the G/L (ABST2).
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not determined | Missing AO90 entry for the area |
+| Depreciation expense without cost center | Asset master data incomplete |

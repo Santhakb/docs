@@ -1,0 +1,46 @@
+---
+title: Foreign Currency
+description: Currency transactions and valuation
+---
+
+# Foreign Currency
+
+## Currencies in a document
+- **Document (transaction) currency** entered by the user.
+- **Local currency** of the company code (always stored).
+- **Group and other currencies** per the ledger setup.
+
+Amounts are converted with the **exchange rate** valid on the translation date (normally the posting date or document date), using rate type M by default.
+
+## Exchange rate maintenance
+| Activity | T-code |
+|---|---|
+| Maintain rate types | OB07 |
+| Maintain rates | OB08 |
+| Display rates | TCURR via SE16N or Fiori |
+
+## Realized exchange differences
+Arise when a foreign currency item is **cleared** at a rate different from the posting rate.
+- Gain or loss is posted automatically to the exchange difference accounts (OB09 / OBA1).
+
+## Unrealized exchange differences
+Arise at period-end when open foreign currency items and balances are **revalued** at the closing rate.
+- Program: **FAGL_FCV** (Foreign Currency Valuation).
+- Configure valuation method and accounts in OB59 and OBA1.
+- Postings are normally reversed on the first day of the next period.
+
+## Account currency effect
+| Account setting | Valuation |
+|---|---|
+| Local currency | Open items valued by item |
+| Foreign currency account | Balance valued as a whole (bank accounts) |
+| Balances in local currency only | Open items valued if open item management is active |
+
+## Example
+Invoice USD 1,000 posted at 80.00 INR = 80,000. At month-end the rate is 82.00, so the open item is worth 82,000. The valuation posts an unrealized loss (vendor) or gain (customer) of 2,000 to the valuation accounts and reverses it next period.
+
+## Good practices
+- Maintain daily or monthly rates before posting.
+- Keep separate accounts for realized and unrealized differences.
+- Run valuation after all documents are posted and before closing the period.
+- Check that the valuation area, method and ledger are correct.

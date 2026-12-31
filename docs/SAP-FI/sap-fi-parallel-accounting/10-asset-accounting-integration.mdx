@@ -1,0 +1,59 @@
+---
+title: Asset Accounting Integration
+description: Different depreciation values
+---
+
+# Asset Accounting Integration
+
+## Concept
+Asset Accounting is the main source of different values in parallel accounting. Acquisitions are the same in most principles, but depreciation, useful life and valuation often differ.
+
+## Depreciation areas and ledgers
+Each **depreciation area** that posts to the G/L is linked to a **ledger group** and thus to an accounting principle.
+
+| Area | Principle | Ledger group | Posting |
+|---|---|---|---|
+| 01 | IFRS | IFRS (0L) | Cost and depreciation in real time |
+| 02 | Local GAAP | LGAAP (L2) | Cost and depreciation in real time |
+| 15 | Tax | None | Statistical, values for the tax return |
+
+## Flow
+```mermaid
+flowchart TD
+    A["Asset acquisition"] --> B["Area 01 IFRS"]
+    A --> C["Area 02 Local GAAP"]
+    A --> D["Area 15 Tax statistical"]
+    B --> E["Depreciation run AFAB"]
+    C --> E
+    D --> E
+    E --> F["Postings to ledger 0L"]
+    E --> G["Postings to ledger L2"]
+    E --> H["No posting, values only"]
+```
+
+## Posting behavior
+| Event | Behavior |
+|---|---|
+| Acquisition | Posted to all areas at once |
+| Retirement and transfer | Posted to all areas |
+| Depreciation run | Calculates and posts for each area to its ledger |
+| Unplanned depreciation | Per area, with area-specific entry |
+
+## Differences handled in areas
+| Difference | Treatment |
+|---|---|
+| Useful life | Different life per area |
+| Depreciation method | Different key per area |
+| Start date | Different capitalization or start settings |
+| Revaluation | Area for the principle that allows it |
+
+## Delta areas
+Where the second principle differs only slightly, a **delta area** can post only the **difference** from the base area to an extension ledger. This reduces the data and keeps the base area as the main source. Check whether your design uses full areas or delta areas.
+
+## Reconciliation
+Run **ABST2** for each posting area and ledger. The asset subledger must agree with the reconciliation accounts in each ledger.
+
+## Controls
+- Use a matrix of areas, ledgers and principles.
+- Check that the same asset has valid values in all areas.
+- Review depreciation differences between ledgers every month.

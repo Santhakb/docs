@@ -1,0 +1,46 @@
+---
+title: Functional Area
+description: Classification of expenses by function
+---
+
+# Functional Area
+
+## Definition
+A **functional area** classifies expenses by the **function** they serve, such as Production, Administration, Sales and Distribution, or Research and Development.
+
+## Purpose
+- Supports the **cost-of-sales method** of the Profit and Loss statement.
+- Under the cost-of-sales (function) format, expenses are grouped by function; under the nature of expense (period accounting) format they are grouped by account type.
+- Needed where statutory reporting requires an expense-by-function view (for example IFRS or US GAAP).
+
+## Where it is derived
+The functional area is determined automatically on postings from the **account assignment**:
+- Cost center (functional area in cost center master)
+- Internal order or WBS element
+- Manual entry or derivation rules for special cases
+
+The value is stored on the line item in the Universal Journal.
+
+## Configuration
+| Activity | T-code / path |
+|---|---|
+| Define functional areas | OKBD |
+| Assign to cost center master | Cost center master data |
+| Activate functional area | In the controlling and company code settings, as part of reporting configuration |
+
+## Example
+| Expense | Nature (G/L account) | Functional area |
+|---|---|---|
+| Salary of factory worker | Salary expense | Production |
+| Salary of accountant | Salary expense | Administration |
+| Advertising | Marketing expense | Sales |
+
+The same G/L account can be reported under different functions.
+
+## Reporting
+- Financial statement versions can be built by functional area.
+- Reports of the P&L by function are available in Fiori and classic reporting.
+
+## Key points
+- Functional area is a **reporting** dimension; it does not change the G/L account.
+- Define it early, because changing it later affects historical comparatives.

@@ -1,0 +1,61 @@
+---
+title: Inventory Valuation
+description: Valuation of stock
+---
+
+# Inventory Valuation
+
+## Valuation level
+Stock is valued per **valuation area**, usually the plant. Each material has accounting data per valuation area, with its price and valuation class.
+
+## Valuation principles
+| Principle | Description |
+|---|---|
+| Cost basis | Standard price or moving average price |
+| Lowest value | Reduce value when market value is lower |
+| Valuation method | FIFO or LIFO methods where allowed by law |
+| Revaluation | Price changes and revaluation postings |
+
+## Period-end valuation flow
+```mermaid
+flowchart LR
+    A["Stock list MB5L"] --> B["Compare with G/L inventory accounts"]
+    B --> C{"Differences?"}
+    C -->|Yes| D["Analyze and correct"]
+    C -->|No| E["Lowest value check"]
+    E --> F["Post write-down if needed"]
+    F --> G["Close MM period MMPV"]
+```
+
+## Reports
+| Report | Use |
+|---|---|
+| MB5L | List of stock values with balance sheet valuation, for reconciliation |
+| MB52 | Stock quantities and values by material |
+| MC.9 or Fiori stock analysis | Analysis of stock and movements |
+| FAGLB03 | Inventory account balances |
+
+## Reconciliation
+Totals in the stock value list by valuation class must agree with the inventory accounts in the G/L. Differences come from manual postings, missing account assignments or incorrect periods.
+
+## Write-downs
+Slow-moving and obsolete stock is written down according to policy. Post the write-down by price change or by an inventory provision, as the company policy requires. Keep documentation of the method.
+
+## Periodic tasks
+| Task | Description |
+|---|---|
+| Physical inventory | Count and post differences (movement types 701, 702) |
+| Revaluation | Price changes and standard cost update |
+| Material Ledger closing | If actual costing is used |
+| Period closing | MMPV moves the period |
+
+## Controls
+- Reconcile MB5L to the G/L every month.
+- Approve inventory differences above a threshold.
+- Review negative stock and zero-value stock.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Stock list differs from G/L | Manual postings or wrong period |
+| Negative stock value | Issues before receipts |

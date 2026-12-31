@@ -1,0 +1,56 @@
+---
+title: Accrual Accounting
+description: Unbilled expenses and income
+---
+
+# Accrual Accounting
+
+## Concept
+Accruals record expenses and income in the period they belong to, even if the invoice has not yet been received or sent.
+
+## Types
+| Type | Example |
+|---|---|
+| Accrued expense | Electricity used in the month, invoice arrives later |
+| Prepaid expense | Insurance paid for the year, spread monthly |
+| Accrued income | Services delivered, invoice sent next month |
+| Deferred income | Subscription paid in advance, earned monthly |
+
+## Process
+1. Collect information from budget owners and purchasing.
+2. Estimate amounts using contracts, receipts or history.
+3. Post the accrual with a **reversal date** in the next period (FBS1).
+4. Run **F.81** at the start of the next period to reverse.
+5. Post the actual invoice.
+6. Review that accruals have reversed.
+
+## Example entries
+| Case | Debit | Credit |
+|---|---|---|
+| Accrued expense of 40,000 | Expense | Accrued liabilities |
+| Prepaid expense amortization 5,000 | Expense | Prepaid expenses |
+| Accrued income 70,000 | Accrued income | Revenue |
+| Deferred income release 10,000 | Deferred income | Revenue |
+
+## Accrual engine
+Where rules apply to contracts and recurring items, the accrual engine calculates and posts accruals automatically with periodic runs.
+
+## Documentation
+| Item | Content |
+|---|---|
+| Accrual list | Owner, vendor, description, amount, basis |
+| Approval | Above a threshold |
+| Evidence | Contract, goods receipt, timesheet or quote |
+| Reversal check | Confirmation of reversal |
+
+## Review
+- Compare last month's accruals to invoices received.
+- Investigate accrual balances that did not reverse.
+- Check that cost center and profit center are filled.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Accrual doubled in the next month | Reversal not run |
+| Accrual in the wrong period | Posting date and reversal date mistakes |
+| Missing accruals | Late information from owners |

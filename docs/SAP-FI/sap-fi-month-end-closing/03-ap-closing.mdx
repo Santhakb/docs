@@ -1,0 +1,47 @@
+---
+title: AP Closing
+description: Supplier reconciliation
+---
+
+# AP Closing
+
+## Aim
+Make sure all supplier liabilities of the period are recorded in the right period and that the vendor subledger agrees with the G/L.
+
+## Tasks
+| Task | Description | Tool |
+|---|---|---|
+| Cut-off | Invoices received up to month-end are posted | Invoice inbox, FBL1N |
+| Parked invoices | Review, post or reject | FBV0 |
+| Blocked invoices | Review items blocked for payment | MRBR, FBL1N |
+| GR/IR | Goods received not invoiced, see GR/IR Clearing | MB5S |
+| Accrue unbilled services | Services received without an invoice | FBS1 |
+| Down payments | Review open advance payments | FBL1N special G/L |
+| Foreign currency valuation | Revalue open items | FAGL_FCV |
+| Debit balances | Reclassify to receivables | F101 |
+| Reconciliation | Compare vendor balances with reconciliation accounts | S_ALR_87012082 |
+| Aging | Check overdue items | S_ALR_87012078 |
+| Close the period | Close account type K | OB52 |
+
+## Reconciliation example
+| Item | Amount |
+|---|---|
+| Vendor balance list total | 3,420,000 |
+| Trade payables reconciliation accounts | 3,420,000 |
+| Difference | 0 |
+
+## Checks
+- No unusual debit balances on vendors.
+- No duplicate invoices.
+- Items older than a defined age have an explanation.
+- Payment run results for the last days of the month are posted.
+
+## Cut-off issues
+| Issue | Treatment |
+|---|---|
+| Invoice for December service received in January | Accrue in December, post the invoice in January |
+| Invoice posted in the wrong period | Reverse and repost, or correct by a manual entry |
+| Goods received but no invoice | Covered by the GR/IR account |
+
+## Sign-off
+The AP lead signs the reconciliation and the list of open issues before the vendor period is closed.

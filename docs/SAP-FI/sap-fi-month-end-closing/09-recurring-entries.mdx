@@ -1,0 +1,46 @@
+---
+title: Recurring Entries
+description: Regular monthly postings
+---
+
+# Recurring Entries
+
+## Role in the close
+Recurring entries post fixed monthly items such as rent, insurance amortization, lease costs and standard allocations. They should run **early** in the close, because later steps depend on them.
+
+## Run
+| Step | Action |
+|---|---|
+| 1 | Confirm the list of recurring templates (FBD3) |
+| 2 | Update templates for changed amounts or ended contracts (FBD2) |
+| 3 | Run F.14 in test mode and read the log |
+| 4 | Run F.14 for the period |
+| 5 | Process the batch input session if one is created (SM35) |
+| 6 | Check the resulting documents |
+
+## Example
+| Template | Amount | Interval |
+|---|---|---|
+| Office rent | 50,000 | Monthly |
+| Insurance amortization | 8,000 | Monthly |
+| Software license | 30,000 | Quarterly |
+
+## Checks
+| Check | Reason |
+|---|---|
+| Next run date moved forward | Template is active |
+| No error in the log | Closed periods and blocked accounts stop postings |
+| Amounts agree with contracts | Avoid wrong recurring values |
+| Ended contracts removed | Stop outdated postings |
+
+## Related tools
+| Tool | Use |
+|---|---|
+| Sample documents | Reusable templates with varying amounts |
+| Accrual engine | Contract-based amounts |
+| Asset depreciation | Not done by recurring entries |
+
+## Controls
+- Maintain templates under change control.
+- Review the list of templates each quarter.
+- Schedule F.14 in the closing calendar as an automated task.

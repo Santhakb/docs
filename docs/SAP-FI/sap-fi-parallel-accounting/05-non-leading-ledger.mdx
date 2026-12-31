@@ -1,0 +1,54 @@
+---
+title: Non-Leading Ledger
+description: Additional accounting views
+---
+
+# Non-Leading Ledger
+
+## Definition
+A **non-leading ledger** is an additional full ledger that holds the postings of the company code under another accounting principle, for example local GAAP.
+
+## How it receives data
+| Posting | Result |
+|---|---|
+| Normal postings (no ledger group) | Written to the leading ledger and to every non-leading ledger |
+| Ledger-specific postings | Written only to the selected ledger group |
+| Subledger, logistics, CO postings | Written to all ledgers |
+
+```mermaid
+flowchart TD
+    A["Normal posting"] --> B["Leading ledger 0L"]
+    A --> C["Non-leading ledger L2"]
+    D["Ledger-specific posting for L2"] --> C
+    D -. "not posted" .-> B
+```
+
+## Settings
+| Setting | Description |
+|---|---|
+| Ledger key and name | For example L2 for local GAAP |
+| Accounting principle | Link to the principle |
+| Fiscal year variant | May differ from the leading ledger |
+| Currency types | Company code currency plus others as needed |
+| Company code assignment | The entities that report under this principle |
+| Document splitting | Follows the company code setup |
+
+## Typical uses
+| Use | Example |
+|---|---|
+| Local statutory accounts | Filing in the country |
+| Tax reporting | Tax depreciation and provisions |
+| Management view | Cost-based adjustments |
+
+## Fiscal year variant
+If the principle uses a different fiscal year, the ledger has its own variant for the company code. Periods then differ by ledger, and postings must be valid in each.
+
+## Limitations
+- All ledgers share the same chart of accounts and the same business partners.
+- Changes to a posted document after the fact are limited, because it already exists in all ledgers.
+- Each added ledger increases storage and reconciliation effort.
+
+## Controls
+- Approval of ledger-specific adjustments.
+- A regular review of the differences between ledgers.
+- Clear naming and documentation of each non-leading ledger.

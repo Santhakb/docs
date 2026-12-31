@@ -1,0 +1,54 @@
+---
+title: Ledger Reporting
+description: Reporting across ledgers
+---
+
+# Ledger Reporting
+
+## Concept
+Different ledgers provide different views of the same business under different accounting principles. Every report has a ledger selection.
+
+## Ledger types in reports
+| Ledger | Use in reporting |
+|---|---|
+| Leading ledger | Group statements, standard for all integrated reports |
+| Non-leading ledger | Local statutory statements and tax books |
+| Extension ledger | Base ledger plus adjustments, for example management adjustments |
+
+## Selecting the ledger
+| Place | How |
+|---|---|
+| Fiori apps | Ledger field in the selection |
+| F.01 and classic reports | Ledger or ledger group in the selection screen |
+| Default | The leading ledger |
+
+## Typical analysis
+| Question | Approach |
+|---|---|
+| Local GAAP versus IFRS result | Run the same report for two ledgers and compare |
+| Which adjustments differ | List ledger-specific documents using the ledger group |
+| Currency differences | Use the ledger's currency types |
+| Extension ledger | Report the extension ledger to see base plus adjustments |
+
+## Comparison view
+| Item | Leading ledger | Non-leading ledger | Difference |
+|---|---|---|---|
+| Depreciation | 600,000 | 750,000 | 150,000 |
+| Provision | 100,000 | 125,000 | 25,000 |
+| Profit | 900,000 | 725,000 | -175,000 |
+
+The difference is explained by the ledger-specific postings and different depreciation areas.
+
+## Currency types
+Each ledger can have different currency types, so check that the report uses the currency type that the statement requires.
+
+## Controls
+- Reconcile the differences between ledgers regularly.
+- Keep a list of ledger-specific postings and approval.
+- Make sure the right ledger is used for each external statement.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Different results in two reports | Different ledger or currency type selected |
+| Missing data | The company code is not assigned to the ledger |

@@ -1,0 +1,59 @@
+---
+title: Search Strings
+description: Identify payment references
+---
+
+# Search Strings
+
+## Purpose
+Search strings are text patterns that the interpretation algorithm looks for in the **note to payee** and reference fields of a statement line. They find the invoice number, the customer or the payment run reference.
+
+## How they work
+```mermaid
+flowchart TD
+    A["Statement note to payee"] --> B["Search for configured strings"]
+    B --> C{"String found?"}
+    C -->|Yes| D["Read the value after the string"]
+    D --> E["Look up in open items or master data"]
+    E --> F{"Match found?"}
+    F -->|Yes| G["Clear item or identify partner"]
+    F -->|No| H["Post-processing"]
+    C -->|No| H
+```
+
+## Typical strings (examples)
+| Use | Example text in the statement | String |
+|---|---|---|
+| Invoice number | PAYMENT FOR INV 1800012345 | INV |
+| Customer number | CUST 100234 | CUST |
+| Payment run | RUN 20261201 PAY 4700001234 | RUN |
+| Document number | REF 1900004567 | REF |
+| Cheque | CHQ 556677 | CHQ |
+
+## Configuration
+Search strings are part of the interpretation settings in the IMG: define the string, the type of object it identifies (document number, customer, vendor, reference) and the algorithm that uses it.
+
+## Design guidelines
+| Guideline | Reason |
+|---|---|
+| Ask customers to include the invoice number | Best result |
+| Use short unique labels | Avoid false matches |
+| Test with real statement samples | Realistic results |
+| Keep a list of strings and examples | Support |
+
+## Virtual accounts and references
+Where the bank supports it, use customer-specific virtual accounts or structured references. They identify the customer without text parsing.
+
+## Maintenance
+Review unmatched lines regularly for new patterns, and add strings for customers or banks that send many payments.
+
+## Controls
+- Test after each change with a standard sample file.
+- Track the auto-clearing rate.
+- Do not use strings that can match unrelated numbers.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Wrong customer cleared | Search string too general |
+| No match | Bank truncated the reference |

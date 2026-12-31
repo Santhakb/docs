@@ -1,0 +1,69 @@
+---
+title: Payment Formats
+description: ISO 20022 and bank formats
+---
+
+# Payment Formats
+
+## ISO 20022 messages
+ISO 20022 is the XML standard for bank messages. The most used ones for payments are:
+| Message | Name | Direction |
+|---|---|---|
+| pain.001 | Customer credit transfer initiation | Company to bank |
+| pain.002 | Payment status report | Bank to company |
+| pain.008 | Customer direct debit initiation | Company to bank |
+| camt.052 | Intraday account report | Bank to company |
+| camt.053 | Bank to customer statement | Bank to company |
+| camt.054 | Debit and credit notification | Bank to company |
+| camt.056 | Payment cancellation request | Company to bank |
+
+## Message flow
+```mermaid
+sequenceDiagram
+    participant C as Company
+    participant B as Bank
+    C->>B: pain.001 credit transfer
+    B-->>C: pain.002 status: accepted or rejected
+    B-->>C: camt.054 notification of booking
+    B-->>C: camt.053 end of day statement
+    C->>B: camt.056 cancellation request if needed
+```
+
+## Structure of pain.001
+```mermaid
+flowchart TD
+    A["Group header: message id, creation time, number of payments, control sum"] --> B["Payment information: debtor, execution date, debtor account"]
+    B --> C["Credit transfer transaction: end-to-end id, amount, creditor, creditor account, remittance information"]
+```
+
+## Other formats
+| Format | Use |
+|---|---|
+| Local domestic formats | Bank or country specific |
+| Legacy formats such as MT101 | Older SWIFT instructions |
+| Cheque and positive pay files | Cheque issuing |
+
+## In SAP
+- Formats are created with the **Payment Medium Workbench (PMW)** using DMEE format trees.
+- Each payment method points to a format.
+- Banks publish **implementation guidelines** for pain.001 that define required fields.
+
+## Practical points
+| Point | Advice |
+|---|---|
+| Version | Use the message version agreed with the bank |
+| Mandatory fields | Check name, address and purpose requirements |
+| Character set | Restrict to allowed characters |
+| Testing | Test with the bank before production |
+| Unique identifiers | Use message id and end-to-end id for tracking |
+
+## Controls
+- Validate the XML against the schema.
+- Compare control sums with the payment list.
+- Archive files with their hash.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| File rejected by the bank | Missing or invalid field |
+| Status cannot be matched | End-to-end id not stored |

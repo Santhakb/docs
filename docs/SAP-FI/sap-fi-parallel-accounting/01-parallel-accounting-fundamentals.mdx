@@ -1,0 +1,58 @@
+---
+title: Parallel Accounting Fundamentals
+description: Why multiple accounting principles are needed
+---
+
+# Parallel Accounting Fundamentals
+
+## The need
+A company often has to report the same business under **more than one accounting principle**:
+- A group parent may require IFRS or US GAAP.
+- The local law of a subsidiary may require local GAAP for statutory accounts.
+- Tax authorities may require tax accounting rules.
+
+Each principle values assets, liabilities, income and expenses differently, so the figures differ.
+
+## Approaches in SAP
+| Approach | Description | Status |
+|---|---|---|
+| **Ledger approach** | One ledger for each principle, all in the Universal Journal | Recommended in S/4HANA |
+| Account approach | Separate G/L accounts for each principle in one ledger | Possible, but complex |
+| Company code approach | One company code for each principle | Rarely used, creates duplicate data |
+
+```mermaid
+flowchart TD
+    A["Same business transaction"] --> B["Ledger approach"]
+    A --> C["Account approach"]
+    A --> D["Company code approach"]
+    B --> B1["One document, several ledgers, one set of accounts"]
+    C --> C1["Extra accounts for each principle, harder reporting"]
+    D --> D1["Duplicate company codes and postings"]
+```
+
+## How the ledger approach works
+1. Every posting is made once as a document.
+2. The system writes the document lines to the **leading ledger** and to each **non-leading ledger**.
+3. Adjustments needed for only one principle are posted to that ledger only.
+4. Reports select the ledger to show the result under the chosen principle.
+
+## Benefits
+| Benefit | Description |
+|---|---|
+| One set of accounts | Fewer accounts and mappings |
+| Real-time | All views are available at once |
+| Clear reconciliation | Differences are in ledger-specific documents |
+| Fewer interfaces | No separate data transfer between systems |
+
+## Main building blocks
+| Block | Section |
+|---|---|
+| Ledgers and ledger groups | Ledger Architecture, Ledger Groups |
+| Accounting principles | Accounting Principles |
+| Currencies per ledger | Currency Settings |
+| Asset depreciation areas | Asset Accounting Integration |
+| Valuation | Foreign Currency Valuation |
+| Reporting and closing | Financial Reporting, Period-End Closing |
+
+## Key rule
+Only differences are posted separately. If a transaction is the same under every principle, one posting serves all ledgers.

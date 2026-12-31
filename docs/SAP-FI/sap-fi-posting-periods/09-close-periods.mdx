@@ -1,0 +1,49 @@
+---
+title: Close Periods
+description: Restrict financial postings
+---
+
+# Close Periods
+
+## Purpose
+Closing a period stops further postings into it, so the reported figures stay stable after review and approval.
+
+## When to close
+Close after:
+1. All postings and interfaces for the period are complete.
+2. Subledgers are reconciled to the G/L.
+3. Depreciation, accruals, valuation and allocations are posted.
+4. The trial balance and financial statements are reviewed.
+5. Management approval is recorded.
+
+## How to close
+| Method | Steps |
+|---|---|
+| OB52 | Remove the period from the open interval for each account type, save |
+| Fiori | Manage Posting Periods, change the interval |
+| MM | Move the material period with MMPV |
+| CO | Lock the period with OKP1 |
+| Assets | Complete depreciation and period closing in Asset Accounting |
+
+## Staged closing
+| Stage | Action |
+|---|---|
+| Soft close | Keep interval 2 open for the close team only |
+| Subledger close | Close K, D, A and M first |
+| Final close | Close G/L (S) and remove interval 2 |
+
+## After closing
+- Corrections are posted in the current open period.
+- A reopening needs approval and a reason.
+- Reports for the closed period should not change; any change means a posting was made after closing and should be investigated.
+
+## Controls
+- Keep a closing checklist with owners and sign-offs.
+- Review documents posted with authorization group access after closing.
+- Check for parked documents still pending for the closed period.
+
+## Common issues
+| Issue | Action |
+|---|---|
+| Late invoice for a closed period | Post in the current period with an accrual in the prior one if material and approved |
+| Interface keeps posting in the closed period | Fix the posting date logic of the interface |

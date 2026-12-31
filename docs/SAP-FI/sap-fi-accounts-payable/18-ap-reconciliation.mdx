@@ -1,0 +1,45 @@
+---
+title: AP Reconciliation
+description: Subledger versus G/L
+---
+
+# AP Reconciliation
+
+## Goal
+Show that the total of vendor balances equals the balance of the payables reconciliation accounts, and that the open items are valid and complete.
+
+## Steps
+1. Run the **trial balance** or FAGLB03 for the reconciliation accounts at the key date.
+2. Run the **vendor balances** report (S_ALR_87012082) for the same key date and currency type.
+3. Compare totals per reconciliation account.
+4. Investigate differences by listing documents with FBL1N and the G/L line items.
+5. Document the result and sign it off.
+
+## Why differences can appear
+| Cause | Note |
+|---|---|
+| Migration or conversion | Items loaded without proper link |
+| Manual changes in tables | Not allowed in production |
+| Different dates or ledgers | Report parameters differ |
+| Special G/L balances | Compared against alternative reconciliation accounts |
+| Foreign currency valuation | Valuation postings affect the G/L view |
+
+## Review of content
+| Check | Why |
+|---|---|
+| Debit balances in vendor accounts | Possible overpayments or missing invoices |
+| Old open items | Payment issues or unprocessed credit memos |
+| Items on blocked or one-time vendors | Risk of error |
+| Cut-off | Invoices received after period-end but relating to it |
+
+## Reclassification
+Use **F101** at the balance sheet date to present vendor debit balances as receivables and to classify payables by remaining term.
+
+## Related reconciliations
+- GR/IR clearing account against MM open receipts and invoices
+- Withholding tax payable against tax returns
+- Bank clearing against the bank statement
+- Intercompany payables against partner receivables
+
+## Documentation
+Keep the reports, the reconciliation sheet and approvals as evidence for the audit.

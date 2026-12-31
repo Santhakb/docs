@@ -1,0 +1,52 @@
+---
+title: Document Substitution
+description: Automatically replace field values
+---
+
+# Document Substitution
+
+## Purpose
+**Substitution** fills or replaces field values in a document automatically when the document is entered or posted, based on rules.
+
+## Call-up points
+Same as validation:
+- 1: header
+- 2: line item
+- 3: complete document
+
+## Rule structure
+| Part | Description |
+|---|---|
+| Prerequisite | Condition for the rule (for example account in range 600000 to 699999) |
+| Substitution | Field to be changed and the value source |
+
+## Value sources
+| Source | Example |
+|---|---|
+| Constant | Set the profit center to a fixed value |
+| Field | Copy another field, such as assignment from reference |
+| Exit | Value derived by custom logic |
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define substitution | GGB1 |
+| Activate substitution for company code | OBBH |
+
+## Examples
+| Case | Substitution |
+|---|---|
+| Assignment is empty | Copy the reference into assignment |
+| Account is a specific freight account | Set cost center to logistics cost center |
+| Item text empty | Fill with the header text |
+| Document type is manual accrual | Set a standard reference |
+
+## Substitution vs derivation
+- **Substitution** changes values in the document entry process.
+- **Derivation** (for example of profit center, segment or functional area) is part of the account assignment logic in CO and the Universal Journal.
+
+## Good practices
+- Use substitution for simple default values and let master data carry other defaults.
+- Execute validation after substitution, so that checks run on the final values.
+- Document each rule, the reason and the owner.
+- Test with all posting sources: dialog, interface and logistics.

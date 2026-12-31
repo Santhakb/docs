@@ -1,0 +1,62 @@
+---
+title: Splitting Rules
+description: Rules for distributing document items
+---
+
+# Splitting Rules
+
+## Definition
+A **splitting rule** defines how a line item of a given **item category** is split. It names the **base item category** that supplies the proportions and the characteristics.
+
+## Item categories
+G/L accounts and subledger lines are classified into item categories for splitting. Examples:
+| Item category | Example accounts |
+|---|---|
+| Expense | Cost accounts |
+| Revenue | Sales accounts |
+| Vendor | Payables |
+| Customer | Receivables |
+| Bank | Bank accounts |
+| Tax on purchases | Input tax |
+| Tax on sales | Output tax |
+| Clearing | Clearing and transitory accounts |
+
+## Rule components
+| Component | Meaning |
+|---|---|
+| Item category to be edited | The line to be split, for example vendor |
+| Base item category | The lines that provide proportions, for example expense |
+| Characteristics | Which values are taken from the base |
+| Zero-balance flag | Whether the line should balance by characteristic |
+| Constant or default | Fallback if no base exists |
+
+## Active splitting flow
+```mermaid
+flowchart TD
+    A["Line to split: vendor 177,000"] --> B["Find rule for item category vendor"]
+    B --> C["Base item category expense"]
+    C --> D["Read base lines A 100,000 and B 50,000"]
+    D --> E["Compute proportions 2 to 1"]
+    E --> F["Create split lines A 118,000 and B 59,000"]
+```
+
+## Result
+| Line | Entered | After splitting |
+|---|---|---|
+| Vendor | 177,000 Cr | A: 118,000 Cr, B: 59,000 Cr |
+| Input tax | 27,000 Dr | A: 18,000 Dr, B: 9,000 Dr |
+
+## Writing rules
+- Every item category that can occur in the transaction needs a rule.
+- Keep bases simple: usually expense or revenue lines.
+- Document the intended result for each rule with a sample.
+
+## Limitations
+- If no base line exists, the system uses the default account assignment.
+- Rules do not change the amounts of the entered lines, only add split lines.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Rule not found | Item category missing in the variant |
+| Result not proportional as expected | Base items not as planned |

@@ -1,0 +1,58 @@
+---
+title: Profit Center
+description: Internal responsibility reporting
+---
+
+# Profit Center
+
+## Definition
+A **profit center** is an organizational unit for internal reporting of profitability. It represents an area of responsibility (a product line, a plant, a region) for which revenues and costs are tracked.
+
+## Features in S/4HANA
+- Profit center data is stored directly in the **Universal Journal**.
+- It exists in the **controlling area** and is assigned to a **standard hierarchy**.
+- Balance sheet reporting by profit center works with **document splitting**.
+- A segment is derived from the profit center for external segment reporting.
+
+## Profit center assignment
+Objects are assigned to a profit center so that postings carry it automatically:
+- Cost centers
+- Internal orders
+- WBS elements
+- Materials (plant-specific master data)
+- Sales orders and sales documents
+- Assets
+- Business Partner (indirect, through account assignment)
+
+## Configuration
+| Activity | T-code / app |
+|---|---|
+| Create profit center | KE51 / Fiori: Manage Profit Centers |
+| Edit / display | KE52, KE53 |
+| Standard hierarchy | KCH1 |
+| Dummy profit center | Controlling settings (OKB9 for default) |
+| Controlling area settings | OKKP |
+
+## Profit center master data
+- Profit center ID and name
+- Validity dates
+- Person responsible
+- Company code assignment
+- Segment
+- Hierarchy node
+
+## Profit center vs cost center
+| Profit center | Cost center |
+|---|---|
+| Revenue and cost, balance sheet items | Costs only |
+| Profitability and return | Cost control and budgeting |
+| Segment reporting basis | Allocation sender or receiver |
+
+## Reporting
+- P&L and Balance Sheet by profit center (with document splitting)
+- Profit center comparison and drill-down in Fiori
+- Allocation of overheads to profit centers
+
+## Key points
+- Always define a **dummy profit center** for items with no assignment.
+- Design the profit center structure with the business, because it is hard to restructure after go-live.

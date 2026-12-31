@@ -1,0 +1,48 @@
+---
+title: Chart of Depreciation
+description: Depreciation framework
+---
+
+# Chart of Depreciation
+
+## Definition
+The **chart of depreciation** is the top-level structure in Asset Accounting. It is an independent list of **depreciation areas** and rules that applies to a country or a group of company codes.
+
+## What it contains
+| Element | Description |
+|---|---|
+| Depreciation areas | Valuation views (book, tax, group) |
+| Asset classes | Classes are defined within the chart |
+| Depreciation keys | Calculation methods |
+| Screen layout rules | Fields shown in the asset master |
+| Number ranges | Asset number intervals |
+| Transaction types | Types of business transactions |
+
+## Setup
+| Step | Description |
+|---|---|
+| 1 | Copy a delivered reference chart for your country (for example the sample charts 1US, 1DE or 1IN) |
+| 2 | Adapt depreciation areas and keys |
+| 3 | Assign the chart to the company code |
+| 4 | Create asset classes and account determination |
+
+Copying and assignment are done in the IMG under Financial Accounting, Asset Accounting, Organizational Structures. The chart is assigned to each company code, normally with transaction OAOB.
+
+## Chart of depreciation vs chart of accounts
+| Chart of accounts | Chart of depreciation |
+|---|---|
+| List of G/L accounts | Rules and areas for asset valuation |
+| Assigned to the company code | Assigned to the company code |
+| One per company code | One per company code |
+
+## Design points
+- One chart per country is common, since tax rules differ.
+- Company codes in the same country can share the chart.
+- Changes to the chart after go-live are difficult, so design carefully.
+
+## Fiscal year
+The chart works with the fiscal year variant of the company code and the ledgers that the depreciation areas post to.
+
+## Typical issues
+- A company code cannot create assets because no chart is assigned.
+- Asset classes are missing because they were defined in another chart.

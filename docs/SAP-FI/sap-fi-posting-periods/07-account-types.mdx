@@ -1,0 +1,50 @@
+---
+title: Account Types
+description: G/L, customer, vendor, asset and material controls
+---
+
+# Account Types
+
+## Concept
+In OB52 each row of open periods is valid for an **account type**. This lets you close subledger periods before the G/L, or keep materials open longer than other areas.
+
+## Account types
+| Key | Applies to |
+|---|---|
+| + | All account types, a general row |
+| A | Assets |
+| D | Customers |
+| K | Vendors |
+| M | Materials (valuation postings) |
+| S | G/L accounts |
+
+## How the check works
+When a document is posted, each line is checked against the intervals of its own account type. A document with a vendor line and an expense line must pass both the K and S checks. If the period is closed for one of them, the whole document fails.
+
+## Row structure
+Each row contains:
+- Variant and account type
+- Interval 1: from period, year, to period, year
+- Interval 2: from period, year, to period, year, and an authorization group
+
+## Example setup (current period November 2026)
+| Account type | Interval 1 | Interval 2 (authorization group CLS) |
+|---|---|---|
+| + | 10/2026 to 11/2026 | 09/2026 to 11/2026 |
+| A | 10/2026 to 11/2026 | |
+| M | 11/2026 to 11/2026 | |
+
+Many companies use the row with "+" for all account types and add specific rows only when one type should differ.
+
+## Closing order
+| Order | Area | Action |
+|---|---|---|
+| 1 | Materials and logistics | Close MM and SD postings |
+| 2 | Assets | Run depreciation, close asset period |
+| 3 | Vendors, customers | Close K and D |
+| 4 | G/L | Close S last |
+
+## Notes
+- Special G/L, GR/IR and tax accounts are G/L accounts, so they follow type S.
+- CO has separate locks, and MM has its own period control, which must match.
+- The account type of a line is determined by the posting key.

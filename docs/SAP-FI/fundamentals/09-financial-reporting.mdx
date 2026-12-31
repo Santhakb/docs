@@ -1,0 +1,47 @@
+---
+title: Financial Reporting
+description: Balance Sheet, P&L and Trial Balance
+---
+
+# Financial Reporting
+
+## Core statements
+### Trial Balance
+Lists all G/L accounts with opening balance, period debits, period credits and closing balance. Total debits must equal total credits.
+
+### Balance Sheet
+Financial position at a date.
+- **Assets**: fixed assets, inventory, receivables, cash
+- **Liabilities**: payables, loans, provisions
+- **Equity**: share capital, reserves, retained earnings
+
+### Profit and Loss (P&L)
+Performance over a period: revenue minus cost of sales and expenses gives profit or loss.
+
+## Financial Statement Version (FSV)
+A hierarchy that groups G/L accounts into report lines. It is defined in **OB58** and used in reports such as the Balance Sheet / P&L.
+- Separate nodes for Assets, Liabilities and Equity, and for Revenue and Expenses.
+- Has an "Unassigned items" node to catch accounts not yet mapped.
+- Can be adjusted for IFRS or local formats.
+
+## Tools
+| Tool | Use |
+|---|---|
+| Fiori: Trial Balance | Balances by account with drill-down |
+| Fiori: Display G/L Account Balances | Account balances by period |
+| Fiori: Display Line Items in General Ledger | Detailed items |
+| Fiori: Balance Sheet / Income Statement | Reports by FSV |
+| F.01 (classic) | Financial statements |
+| FAGLB03 | G/L account balance display |
+| FBL3N / FAGLL03 | G/L line items |
+
+## Reporting dimensions
+Reports can be filtered by ledger, company code, fiscal year/period, profit center, segment, cost center and currency type.
+
+## Retained earnings at year-end
+P&L balances are carried forward to a **retained earnings account** (one account assigned to the P&L statement account type). The Balance Sheet accounts carry forward their own balances.
+
+## Good practices
+- Run Trial Balance after every major posting batch and before closing.
+- Validate that Balance Sheet = P&L result plus equity movements.
+- Keep the FSV up to date when new G/L accounts are created.

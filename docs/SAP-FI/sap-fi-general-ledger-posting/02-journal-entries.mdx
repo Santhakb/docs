@@ -1,0 +1,52 @@
+---
+title: Journal Entries
+description: Debit and credit
+---
+
+# Journal Entries
+
+## Definition
+A **journal entry** records the debit and credit effect of a transaction. In SAP it is the accounting document.
+
+## Rules recap
+| Category | Debit | Credit |
+|---|---|---|
+| Assets | Increase | Decrease |
+| Expenses | Increase | Decrease |
+| Liabilities | Decrease | Increase |
+| Equity | Decrease | Increase |
+| Revenue | Decrease | Increase |
+
+## Common entries
+| Event | Debit | Credit |
+|---|---|---|
+| Rent paid from bank | Rent expense | Bank |
+| Provision for audit fee | Audit fee expense | Provisions |
+| Bank charges | Bank charges expense | Bank |
+| Transfer between banks | Bank 2 | Bank 1 |
+| Reclassify cost | Expense B | Expense A |
+| Correct posting to wrong account | Right account | Wrong account |
+
+## Compound entry
+One document can have many lines.
+
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Salary expense | 100,000 | |
+| 2 | Provident fund expense | 12,000 | |
+| 3 | Salary payable | | 88,000 |
+| 4 | Statutory payable | | 24,000 |
+
+## Tools
+| Tool | Use |
+|---|---|
+| FB50 | Enter G/L account document |
+| F-02 | General posting by posting key |
+| Fiori: Post General Journal Entries | Modern entry app |
+| Fiori: Manage Journal Entries | Search, display, reverse and review |
+
+## Good practice
+- One clear business purpose per document.
+- Header text states what and why; item text gives detail.
+- Reference the supporting document.
+- Avoid netting different transactions in one line.

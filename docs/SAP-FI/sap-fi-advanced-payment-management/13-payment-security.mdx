@@ -1,0 +1,66 @@
+---
+title: Payment Security
+description: Secure payment authorization
+---
+
+# Payment Security
+
+## Layers of protection
+```mermaid
+flowchart TD
+    A["Master data controls: bank details changes approved"] --> B["Request controls: validation, duplicate check, sanctions screening"]
+    B --> C["Approval controls: four-eyes, limits, separation of duties"]
+    C --> D["Transmission controls: encryption, signatures, integrity"]
+    D --> E["Bank controls: second approval, confirmation"]
+    E --> F["Monitoring: status, alerts, reconciliation"]
+```
+
+## Controls by area
+| Area | Measures |
+|---|---|
+| Master data | Approval of changes to supplier bank details, call-back verification |
+| Requests | Validation, duplicate payment check, blocked suppliers |
+| Approval | Dual approval, limits, no self-approval |
+| Roles | Separate roles for creating, approving and sending payments |
+| Transmission | TLS encryption, digital signatures or SWIFT and EBICS signatures |
+| Files | Hash or control totals, restricted access to payment files |
+| Bank | Bank-side approval and positive pay |
+| Monitoring | Alerts on changes and unusual payments |
+
+## Common fraud scenarios
+| Scenario | Defence |
+|---|---|
+| Changed supplier bank account | Verified change process with call-back |
+| Duplicate invoices | Duplicate checks and review |
+| Fake urgent payment request | Approval policy for urgent payments |
+| Tampered payment file | Signatures and control totals |
+| Insider with too many rights | Role design and regular review |
+
+## Authorizations
+| Object | Use |
+|---|---|
+| Payment run and proposal | Separate users |
+| Release of payment batches | Approvers only |
+| Bank account maintenance | Treasury |
+| Connectivity settings | IT and treasury with dual control |
+
+## Logging and audit
+All changes to master data, approvals and status changes are logged, and logs are kept as required by policy.
+
+## Compliance
+| Area | Example |
+|---|---|
+| Sanctions and anti-money laundering | Screening of beneficiaries where required |
+| Data protection | Protection of personal data in payment files |
+| Internal control framework | Documented control matrix |
+
+## Controls
+- Regular access review of payment roles.
+- Penetration and process tests of the payment chain.
+- Incident response plan for suspected fraud.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Approver also creates payments | Role conflict |
+| Payment released outside business hours | No alert rule |

@@ -1,0 +1,57 @@
+---
+title: Normal Posting Periods
+description: Regular financial periods
+---
+
+# Normal Posting Periods
+
+## Definition
+**Normal periods** are the regular periods of the fiscal year, numbered 1 to 12 (or fewer or more if the variant defines it). A posting date falls into exactly one normal period.
+
+## Characteristics
+- Each normal period has an end date in the fiscal year variant; the start is the day after the previous period ends.
+- Period balances are stored in the Universal Journal by period (field POPER).
+- Most months use one period per calendar month, but other patterns such as 4-4-5 week calendars are possible with a custom variant.
+
+## Period 0
+Period 0 is not a regular posting period. It holds the **balance carryforward** from the previous year (opening balances of balance sheet accounts and the transfer of the P&L result).
+
+## Typical calendar year mapping
+| Period | Calendar month |
+|---|---|
+| 1 | January |
+| 2 | February |
+| 3 | March |
+| 4 | April |
+| 5 | May |
+| 6 | June |
+| 7 | July |
+| 8 | August |
+| 9 | September |
+| 10 | October |
+| 11 | November |
+| 12 | December |
+
+## April to March mapping
+| Period | Month |
+|---|---|
+| 1 | April |
+| 2 | May |
+| 3 | June |
+| 4 | July |
+| 5 | August |
+| 6 | September |
+| 7 | October |
+| 8 | November |
+| 9 | December |
+| 10 | January |
+| 11 | February |
+| 12 | March |
+
+## Reporting
+Reports use period ranges (from period and to period), cumulative balances and period comparisons. Quarter reports select period 1 to 3, 4 to 6, 7 to 9 and 10 to 12.
+
+## Controls
+- Keep normal periods open for a short window only.
+- Close each period after reconciliation and approval.
+- Use the closing calendar to schedule opening and closing dates.

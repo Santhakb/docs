@@ -1,0 +1,62 @@
+---
+title: Profitability Analysis
+description: CO-PA fundamentals
+---
+
+# Profitability Analysis
+
+## Purpose
+Profitability Analysis (CO-PA) shows **where the company makes money**: by customer, product, region, sales channel or other characteristics.
+
+## Two forms
+| Form | Description |
+|---|---|
+| Account-based (Margin Analysis) | Based on G/L accounts, integrated in the Universal Journal |
+| Costing-based | Based on value fields and costing data, with separate tables |
+
+In S/4HANA the **account-based** form is the default and is part of the journal. Costing-based CO-PA remains available for specific needs.
+
+## Structure
+```mermaid
+flowchart TD
+    A["Operating concern"] --> B["Characteristics: customer, product, region"]
+    A --> C["Values: revenue, cost, margin"]
+    D["SD billing"] --> E["Revenue and deductions to profitability segment"]
+    F["Goods issue"] --> G["Cost of goods sold to profitability segment"]
+    E --> H["Profitability report"]
+    G --> H
+```
+
+## Operating concern
+The **operating concern** is the organizational unit of CO-PA. It is assigned to the controlling area (OKKP) and holds the characteristics.
+
+| Element | Description |
+|---|---|
+| Characteristics | Analysis dimensions such as customer group, product group, country |
+| Value fields | Amounts such as revenue and costs (costing-based) |
+| Profitability segment | Combination of characteristic values |
+
+## Data sources
+| Source | Content |
+|---|---|
+| SD billing | Revenue, discounts, freight |
+| Goods issue | Cost of goods sold |
+| Other FI postings | Expenses with profitability segments |
+| Allocations | Overheads assigned to segments |
+
+## Example
+| Customer group | Revenue | Cost of sales | Margin | Margin percent |
+|---|---|---|---|---|
+| Retail | 6,000,000 | 4,200,000 | 1,800,000 | 30 |
+| Wholesale | 4,000,000 | 3,100,000 | 900,000 | 22.5 |
+
+## Controls
+- Agree characteristics with sales and finance.
+- Keep derivation rules under change control.
+- Reconcile total margin to the P&L.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Missing characteristic value | Derivation rule gap |
+| Totals differ from the P&L | Unassigned items |

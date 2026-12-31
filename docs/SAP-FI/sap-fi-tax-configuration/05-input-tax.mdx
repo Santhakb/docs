@@ -1,0 +1,50 @@
+---
+title: Input Tax
+description: Tax on purchases
+---
+
+# Input Tax
+
+## Concept
+Input tax is the tax charged by suppliers on purchases. When it is recoverable, it is posted to an **input tax account** and offset against output tax in the tax return.
+
+## Posting example
+Vendor invoice for services of 100,000 plus 18 percent tax:
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Expense | 100,000 | |
+| 2 | Input tax | 18,000 | |
+| 3 | Vendor | | 118,000 |
+
+## Where input tax arises
+| Source | Tool |
+|---|---|
+| Direct FI invoice | FB60 with a tax code of type V |
+| Logistics invoice verification | MIRO with tax from the order |
+| Asset acquisition | Input tax on the asset invoice |
+| Expense reports and bank postings | G/L posting with tax code |
+
+## Conditions for recovery
+- Valid tax invoice with the supplier's tax number.
+- Goods or services used for taxable business.
+- No legal block on the type of expense.
+- Return period and reporting rules are met.
+
+## Not or partly recoverable
+Some input tax cannot be recovered, for example on certain personal or entertainment costs. See Non-Deductible Tax.
+
+## Accounts
+Input tax accounts are found through the process key for input tax, for the tax code. They are balance sheet accounts (receivable from tax authority) and are reconciled with the tax return.
+
+## Reports
+| Report | Purpose |
+|---|---|
+| Tax reports for purchases | Input tax by tax code and period |
+| Line items on input tax accounts | Documents behind the balance |
+| Vendor invoice listings | Source for return details |
+
+## Controls
+- Check supplier tax numbers and invoice validity before posting.
+- Use tax codes consistently by transaction type.
+- Review input tax claims against the return.
+- Reconcile input tax accounts each period.

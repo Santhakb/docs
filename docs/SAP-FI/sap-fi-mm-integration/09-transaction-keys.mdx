@@ -1,0 +1,56 @@
+---
+title: Transaction Keys
+description: BSX, WRX, GBB, PRD
+---
+
+# Transaction Keys
+
+## Overview
+A **transaction key** (process key) names the type of account in a posting, such as stock, GR/IR or price difference. It is the first level in OBYC.
+
+## Main keys
+| Key | Meaning | Typical posting |
+|---|---|---|
+| BSX | Inventory postings | Stock account on goods receipt and issue |
+| WRX | GR/IR clearing | Goods receipt and invoice receipt |
+| GBB | Offsetting entry for inventory postings | Consumption, scrapping, initial stock, sales COGS |
+| PRD | Price differences | Standard price variances |
+| UMB | Revaluation | Price changes |
+| KDM | Exchange rate differences | Invoice in foreign currency |
+| KON | Consignment liabilities | Vendor consignment |
+| FR1 and others | Freight and delivery costs | Delivery cost clearing |
+
+Check the keys available in your system.
+
+## GBB and account modifiers
+GBB is used with account modifiers, which depend on the movement type.
+| Modifier (examples) | Use |
+|---|---|
+| VBR | Consumption (goods issue to cost center) |
+| VNG | Scrapping |
+| BSA | Initial stock entry |
+| AUF | Goods receipt for production order |
+| VAX and VAY | Cost of goods sold for sales deliveries |
+
+## How keys connect to events
+```mermaid
+flowchart LR
+    A["GR for PO 101"] --> B["BSX and WRX"]
+    C["Invoice receipt"] --> D["WRX, PRD and KDM"]
+    E["Issue to cost center 201"] --> F["BSX and GBB with VBR"]
+    G["Delivery to customer 601"] --> H["BSX and GBB with VAX or VAY"]
+    I["Price change"] --> J["BSX and UMB"]
+    K["Consignment withdrawal"] --> L["KON"]
+```
+
+## Example: issue to cost center
+Issue of 5 units valued at 50 each.
+| Account | Key | Debit | Credit |
+|---|---|---|---|
+| Consumption expense | GBB with VBR | 250 | |
+| Inventory | BSX | | 250 |
+
+## Good practices
+- Keep one account per key and class unless a business reason exists.
+- Use separate accounts for scrapping and consumption to support analysis.
+- Test each key and modifier with the movement types in use.

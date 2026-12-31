@@ -1,0 +1,53 @@
+---
+title: Asset Retirement
+description: Asset disposal
+---
+
+# Asset Retirement
+
+## Types
+| Type | Description |
+|---|---|
+| Retirement by scrapping | The asset is discarded without revenue |
+| Partial retirement | Part of the cost, as an amount or percentage |
+| Retirement with revenue | The asset is sold (see Asset Sale) |
+| Complete retirement | The whole asset is removed |
+
+## Transaction
+**ABAVN** retires an asset by scrapping, without revenue. The posting date should be the date of the actual retirement.
+
+## Accounting entry
+Scrapping an asset with cost 100,000 and accumulated depreciation 90,000:
+| Account | Debit | Credit |
+|---|---|---|
+| Accumulated depreciation | 90,000 | |
+| Loss on retirement | 10,000 | |
+| Acquisition cost | | 100,000 |
+
+## Process
+1. Check the asset status and the book value.
+2. Run ABAVN with the posting date and transaction type.
+3. Choose complete or partial retirement.
+4. Check the simulated document and post.
+5. After posting, the asset is deactivated and blocked for postings.
+
+## Depreciation
+Depreciation stops from the retirement date. Depreciation for the retirement year up to the date is calculated at the next run or posted before the retirement according to the key.
+
+## Partial retirement
+Enter the amount, percentage or quantity to retire. The system reduces cost and accumulated depreciation proportionally.
+
+## Reporting
+The asset stays in the history sheet for the year of retirement and is shown as a disposal. In following years it is not part of balances.
+
+## Controls
+- Approval of retirement with documentation (scrap certificate or insurance claim).
+- Check that the asset is physically removed.
+- Review losses on retirement each period.
+- Consider tax effects and insurance.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Retirement not possible | Asset is blocked or has unposted depreciation |
+| Wrong period | Posting date in a closed period |

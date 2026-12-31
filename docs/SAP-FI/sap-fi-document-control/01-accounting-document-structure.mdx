@@ -1,0 +1,55 @@
+---
+title: Accounting Document Structure
+description: Header and line items of an accounting document
+---
+
+# Accounting Document Structure
+
+## Overview
+Every posting in SAP FI creates an **accounting document**. It has one **header** and two or more **line items**, and it always balances to zero.
+
+## Unique key
+A document is identified by:
+1. Company code
+2. Document number
+3. Fiscal year
+
+## Header (BKPF)
+| Field | Meaning |
+|---|---|
+| Document type | Classification and number range |
+| Document date | Date of the original business document |
+| Posting date | Decides the period and fiscal year |
+| Entry date | System date of entry (set automatically) |
+| Reference | External document number |
+| Header text | Free text for the whole document |
+| Document currency | Currency of the transaction |
+| Exchange rate | Rate used for translation |
+| Reversal data | Reversal document number, reason |
+| User | Person who entered the document |
+
+## Line items
+| Field | Meaning |
+|---|---|
+| Posting key | Debit or credit and account type |
+| Account | G/L, customer, vendor, asset or material account |
+| Amount | In document currency and local currency |
+| Tax code | Tax applicable to the item |
+| Account assignment | Cost center, profit center, order, segment |
+| Payment terms, baseline date | Only for customer and vendor items |
+| Assignment, text | Sorting and description |
+
+## Storage in S/4HANA
+- Header data remains in **BKPF**.
+- Line items are stored in the Universal Journal **ACDOCA**, including FI, CO and asset information.
+- **BSEG** still exists for compatibility and subledger-specific line data.
+- Index tables such as BSIS and BSID are replaced by compatibility views.
+
+## Rules
+- At least two line items, balanced debit and credit.
+- All items in one document share the same company code (except cross-company code postings, where clearing lines are created).
+- The standard document entry screens have a limit of 999 line items per document.
+- Posted documents cannot be deleted, only reversed.
+
+## Related topics
+Document types, number ranges and posting keys decide how each document behaves. They are described in the next files of this section.

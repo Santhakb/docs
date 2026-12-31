@@ -1,0 +1,44 @@
+---
+title: Document Reversal
+description: Reverse incorrect postings
+---
+
+# Document Reversal
+
+## Principle
+Posted documents cannot be deleted or changed in amount. An incorrect posting is **reversed** by a reversal document with opposite debit and credit signs.
+
+## Transactions and apps
+| Activity | T-code | Fiori |
+|---|---|---|
+| Reverse single document | FB08 | Reverse Journal Entry |
+| Mass reversal | F.80 | Reverse Journal Entries |
+| Reverse cleared items | FBRA, then FB08 | Reset Cleared Items |
+| Reverse accrual or deferral documents | F.81 | Reverse G/L Account Postings |
+| Reverse cross-company code document | FBU8 | |
+
+## Reversal options
+- **Reversal reason**: defined in configuration (OBCR) and controls whether the posting date can differ and whether a negative posting is used.
+- **Posting date**: same period or a later period (when the original period is closed).
+- **Negative posting**: reverses by posting negative amounts instead of swapping debit and credit, useful when statutory reporting should not show the gross turnover. Set at company code level.
+
+## Rules
+1. Cleared documents must first be reset with FBRA.
+2. The posting period of the reversal must be open.
+3. A document can be reversed only once.
+4. Reversed documents are marked and link to the reversal document.
+5. Documents from other modules (such as billing or invoices) should be reversed through the originating process, not directly in FI.
+
+## Steps (single document)
+1. Open FB08, enter document number, company code and fiscal year.
+2. Select the reversal reason and posting date.
+3. Simulate and check.
+4. Post and note the reversal document number.
+
+## Common issues
+| Message | Cause |
+|---|---|
+| Document is already reversed | A reversal exists |
+| Document is cleared | Reset the clearing first |
+| Period is closed | Use an open posting date |
+| Document can only be reversed in the originating application | Reverse through MM, SD or Assets |

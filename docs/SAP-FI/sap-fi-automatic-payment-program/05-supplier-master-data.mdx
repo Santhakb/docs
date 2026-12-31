@@ -1,0 +1,45 @@
+---
+title: Supplier Master Data
+description: Payment methods and bank details
+---
+
+# Supplier Master Data
+
+## Fields used by the program
+In the Business Partner, supplier company code data, tab **Payment transactions**, and the general data bank tab:
+
+| Field | Role in the payment run |
+|---|---|
+| Payment methods | Allowed methods, in order of priority |
+| Payment terms | Default for invoices |
+| House bank | Optional preferred house bank |
+| Payment block | Blocks all payments for the supplier |
+| Individual payment | One payment per invoice, no grouping |
+| Grouping key | Items with the same key are grouped |
+| Alternative payee | Payment goes to another business partner |
+| Clearing with customer | Netting with receivables |
+| Tolerance group | Limits for differences |
+| Bank details | Account, bank key, IBAN, partner bank type |
+
+## Bank details
+- A supplier can have several bank accounts. The **partner bank type** distinguishes them.
+- The invoice can reference a specific partner bank type.
+- Missing bank details are a common reason why a transfer is not possible.
+
+## Payment grouping
+The program creates **one payment per supplier** by default, combining all items that share payment method, currency, house bank, due date rules and other key fields. Settings such as individual payment or grouping keys change this.
+
+## Alternative payee
+Payments can be made to a factoring company or a parent company. The alternative payee is set in the master data or in the document, and permission rules should apply.
+
+## Data quality controls
+- Validate bank details with the supplier before use.
+- Dual approval for changes to bank data and payment methods.
+- Report on changes before each payment run.
+- Review suppliers with payment blocks at least monthly.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Payment method not found | Not entered in master data or not valid for the country |
+| Bank selection fails | Bank details missing or wrong partner bank type |

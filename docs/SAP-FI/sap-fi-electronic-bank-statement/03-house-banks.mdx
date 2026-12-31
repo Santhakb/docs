@@ -1,0 +1,51 @@
+---
+title: House Banks
+description: Company bank relationships
+---
+
+# House Banks
+
+## Role in EBS
+The statement identifies the bank and the account (bank key and account number). SAP maps them to a **house bank** and an **account ID**, which determine the G/L accounts and the configuration to use.
+
+## Mapping
+```mermaid
+flowchart LR
+    A["Statement: bank key and account number"] --> B["House bank account table"]
+    B --> C["House bank HDFC1 and account ID MAIN"]
+    C --> D["Bank G/L account 113100"]
+    C --> E["Transaction type for the account"]
+    E --> F["EBS posting rules"]
+```
+
+## Configuration (FI12)
+| Item | Content |
+|---|---|
+| House bank | Short key, bank country and key |
+| Account ID | Key of the account within the house bank |
+| Bank account number | Number as in the statement |
+| Currency | Account currency |
+| G/L account | Main bank account |
+
+## Example
+| House bank | Account ID | Account number | Currency | G/L |
+|---|---|---|---|---|
+| HDFC1 | MAIN | 12345678901 | INR | 113100 |
+| HDFC1 | USD | 98765432101 | USD | 113110 |
+
+## Why exact data matters
+The import compares the account number and bank key of the file with the house bank data. If they differ in format (for example spaces, leading zeros, IBAN instead of the local number), the statement is rejected.
+
+## Several accounts
+A bank file can contain several accounts. Each account must exist in the house bank data and have its own EBS configuration.
+
+## Controls
+- Maintain house bank accounts before the first statement.
+- Document the exact account number format delivered by the bank.
+- Restrict changes to the house bank data.
+
+## Common issues
+| Message idea | Cause |
+|---|---|
+| Account not found | Bank account number not in the house bank data |
+| Bank key unknown | Bank master data missing |

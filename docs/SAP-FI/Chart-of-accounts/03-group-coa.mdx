@@ -1,0 +1,34 @@
+---
+title: Group COA
+description: Chart of accounts for consolidated group reporting
+---
+
+# Group COA
+
+## Definition
+The **group chart of accounts** (corporate chart) is a common chart used to harmonize the accounts of different company codes that use different operating charts. It supports group-wide reporting and consolidation.
+
+## Why it is needed
+- Subsidiaries may use different operating or local charts.
+- Consolidated statements need one consistent set of accounts.
+- Each operating account is mapped to a **group account number**.
+
+## How it works
+1. In the operating chart definition (**OB13**), enter the group chart of accounts.
+2. In each G/L account master record (chart level), enter the **group account number**.
+3. Reports and consolidation use the group account number to aggregate balances.
+
+| Operating account | Group account |
+|---|---|
+| 400100 Domestic sales | 800000 Revenue |
+| 400200 Export sales | 800000 Revenue |
+| 600100 Rent | 900100 Occupancy cost |
+
+## Group reporting in S/4HANA
+- In **SAP S/4HANA Group Reporting**, group reporting uses a **consolidation chart of accounts** and **FS items** (financial statement items) to which operating accounts are mapped.
+- The mapping can be maintained in the consolidation chart or in the G/L master data, depending on the design.
+
+## Key points
+- A group chart is optional if all entities share one operating chart.
+- Map all accounts before the first consolidation; unmapped accounts cause gaps in group reports.
+- Keep a mapping document under change control.

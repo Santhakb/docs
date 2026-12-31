@@ -1,0 +1,65 @@
+---
+title: Currency Settings
+description: Currency configuration by ledger
+---
+
+# Currency Settings
+
+## Concept
+Each ledger has its own list of **currency types**. The leading ledger and non-leading ledgers can therefore hold different currencies, as the accounting principle requires.
+
+## Configuration
+Maintain the settings in **FINSC_LEDGER** (settings for ledgers and currency types) and in the company code assignment of the ledger.
+
+| Setting | Meaning |
+|---|---|
+| Company code currency (type 10) | Required for every ledger |
+| Group currency (type 30) | Optional, for group reporting |
+| Hard currency (type 40) | For highly inflationary economies |
+| Global company currency (type 50) | Optional |
+| Freely defined currencies | Optional additional types |
+| Source currency and exchange rate type | For each currency type |
+| Translation date | Date used for translation |
+
+## Example
+| Ledger | Currency types |
+|---|---|
+| 0L (IFRS) | Company code currency INR, group currency EUR |
+| L2 (local GAAP) | Company code currency INR, hard currency USD |
+
+```mermaid
+flowchart TD
+    A["Document in USD 1,000"] --> B["Ledger 0L"]
+    A --> C["Ledger L2"]
+    B --> D["INR 83,000 type 10"]
+    B --> E["EUR 900 type 30"]
+    C --> F["INR 83,000 type 10"]
+    C --> G["USD 1,000 type 40"]
+```
+
+## Differences by ledger
+| Item | Leading ledger | Non-leading ledger |
+|---|---|---|
+| Company code currency | Mandatory | Mandatory |
+| Group currency | Often yes | Often not needed |
+| Local statutory currency | Not needed | May be added where the law requires it |
+| Rate type and date | Per policy | May differ per ledger |
+
+## Rules
+- The company code currency is the same for all ledgers of the company code.
+- Currency types of a ledger cannot be changed after postings.
+- Document the choice of currency types in the design.
+
+## Reporting
+Select the ledger and the currency type together. Different results across ledgers can come from different currency types or rates, not only from ledger-specific postings.
+
+## Controls
+- Check translation settings after adding a ledger.
+- Reconcile amounts of each currency type between ledgers.
+- Test posting in foreign currency before go-live.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Amount in group currency differs between ledgers | Different rate type or date |
+| Posting fails for a ledger | Missing rate for its currency type |

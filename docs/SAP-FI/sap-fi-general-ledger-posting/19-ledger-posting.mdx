@@ -1,0 +1,50 @@
+---
+title: Ledger Posting
+description: Ledger-specific accounting
+---
+
+# Ledger Posting
+
+## Principle
+Each posting updates the **leading ledger** and all **non-leading ledgers** of the company code by default. A **ledger group** in the header limits the posting to selected ledgers.
+
+## Ledger types
+| Ledger | Role |
+|---|---|
+| Leading | Main accounting principle, integrated with CO, MM, SD, assets |
+| Non-leading | Parallel accounting principle |
+| Extension | Adjustment layer on top of a base ledger |
+
+## Posting to a ledger group
+| Tool | How |
+|---|---|
+| FB50L | Enter G/L posting for a ledger group |
+| Fiori | Post General Journal Entries with the ledger group field, where available |
+| Header field | Ledger group blank means all ledgers |
+
+## Use cases
+| Case | Example |
+|---|---|
+| Local GAAP adjustment | Provision required only locally |
+| Different valuation | Alternative depreciation or revaluation |
+| Reclassification | Presentation differences by principle |
+| Correction | Fix an error in one ledger only |
+
+## Rules
+- A ledger-specific document must be reversed with the same ledger group.
+- Subledger postings (vendors, customers) always affect all ledgers.
+- Account determination and document splitting apply per ledger according to settings.
+- Fiscal year variants can differ between ledgers; the posting must be valid for each.
+
+## Example
+Local GAAP requires an additional provision of 25,000:
+
+| Ledger group | Account | Debit | Credit |
+|---|---|---|---|
+| Local GAAP | Provision expense | 25,000 | |
+| Local GAAP | Provisions | | 25,000 |
+
+The leading ledger is unaffected.
+
+## Reporting
+Select the ledger in the trial balance, line item reports and financial statements. Reconcile the differences between ledgers with the list of ledger-specific documents.

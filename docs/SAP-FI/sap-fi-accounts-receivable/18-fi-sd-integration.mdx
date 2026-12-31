@@ -1,0 +1,55 @@
+---
+title: FI-SD Integration
+description: Billing and revenue postings
+---
+
+# FI-SD Integration
+
+## Process flow
+| Step | Transaction | Accounting effect |
+|---|---|---|
+| Sales order | VA01 | None, only credit exposure |
+| Delivery | VL01N | None |
+| Goods issue | VL02N | Dr Cost of goods sold / Cr Inventory |
+| Billing | VF01 | Dr Customer / Cr Revenue and Output tax |
+| Incoming payment | F-28 | Dr Bank / Cr Customer |
+
+## Revenue account determination
+Billing finds the revenue account through **account determination (VKOA)** using:
+| Key | Example |
+|---|---|
+| Chart of accounts | Operating chart |
+| Sales organization | Legal entity or sales unit |
+| Account assignment group of the customer | Domestic or export |
+| Account assignment group of the material | Goods, services, trading goods |
+| Account key | ERL revenue, ERS sales deductions, ERF freight revenue |
+
+## Cost of goods sold
+Goods issue uses MM account determination (transaction keys such as GBB with account modification) to post COGS and inventory.
+
+## Tax determination
+Output tax is determined from the tax condition in pricing, using country, tax classification of customer and material, and tax code.
+
+## Billing document and accounting document
+Every billing document creates an accounting document unless it is blocked for accounting. The link is shown in the document flow.
+
+## Billing blocks
+| Block | Use |
+|---|---|
+| Billing block | Prevents billing of an order or delivery |
+| Release to accounting block | Billing exists, accounting document is not created (release later) |
+
+## Pricing and conditions
+Conditions create discount, freight and tax values. Condition types are linked to account keys and accounts, so the result is visible in FI.
+
+## Controls
+- Review billing documents with no accounting document.
+- Reconcile revenue accounts with billing reports.
+- Test new materials and customers for correct account assignment groups.
+
+## Common errors
+| Message idea | Cause |
+|---|---|
+| Account determination error | Missing VKOA entry |
+| Tax code not found | Missing tax classification |
+| No accounting document | Billing block or release block |

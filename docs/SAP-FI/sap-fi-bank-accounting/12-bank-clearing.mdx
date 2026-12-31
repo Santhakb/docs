@@ -1,0 +1,51 @@
+---
+title: Bank Clearing
+description: Clearing intermediate accounts
+---
+
+# Bank Clearing
+
+## Concept
+The **bank clearing accounts** (incoming and outgoing) hold items between the SAP posting and the bank statement. Clearing them keeps the accounts at zero and shows what is still in transit.
+
+## How clearing happens
+| Item | Cleared by |
+|---|---|
+| Customer receipt posted manually | Bank statement line with the same reference |
+| Vendor payment from the payment run | Bank statement debit |
+| Cheque issued | Cheque presented and debited by the bank |
+| Transfer between banks | Both statement lines |
+
+Automatic clearing is configured in the electronic bank statement, with algorithms and search strings. Items that are not cleared automatically remain open.
+
+## Manual clearing
+Use **F-03** (clear G/L account) or **F13** (automatic clearing) on the clearing accounts.
+1. Select the account and the clearing date.
+2. Select matching items.
+3. Check that the difference is zero.
+4. Post the clearing document.
+
+## Transit accounts
+When moving money between company bank accounts, post the transfer through a **transfer account**:
+- Dr Transfer account / Cr Bank 1 when money leaves.
+- Dr Bank 2 / Cr Transfer account when it arrives.
+The transfer account should be zero at month-end.
+
+## Aged items
+| Age | Action |
+|---|---|
+| Few days | Normal timing |
+| Beyond expected clearing time | Check with the bank and the payer |
+| Over a month | Escalate, investigate errors, rejections or missing statements |
+
+## Controls
+- Monthly review and sign-off of every clearing account.
+- Reasons and actions documented for old items.
+- Aging report of open items per account.
+
+## Troubleshooting
+| Symptom | Likely cause |
+|---|---|
+| Item remains open though the bank paid | Reference mismatch |
+| Item cleared on the wrong date | Clearing date set at manual clearing |
+| Account has a balance with no open items | Account is not open item managed |

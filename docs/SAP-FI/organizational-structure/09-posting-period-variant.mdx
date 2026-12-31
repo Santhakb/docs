@@ -1,0 +1,47 @@
+---
+title: Posting Period Variant
+description: Open and close posting periods
+---
+
+# Posting Period Variant
+
+## Definition
+The **posting period variant (PPV)** controls which posting periods are open for postings. It is assigned to the company code and can be shared by several company codes.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define posting period variant | OBBO |
+| Assign variant to company code | OBBP |
+| Open and close periods | OB52 |
+
+## Period intervals in OB52
+Each row defines the open periods per **account type**:
+
+| Account type | Meaning |
+|---|---|
+| + | Valid for all account types |
+| A | Assets |
+| D | Customers |
+| K | Vendors |
+| M | Materials |
+| S | G/L accounts |
+
+Each row has two intervals (period 1 and period 2) with from/to period and fiscal year, plus an **authorization group** field for special posting rights (interval 2 or special users).
+
+## Typical setup
+- Open current period and previous period for all account types.
+- Keep period 13-16 closed until year-end.
+- Close completed periods after review.
+
+## Posting date control
+The posting date must fall within an open period for the document's account type, otherwise the error "Posting period is not open" appears.
+
+## Special authorization
+- Create an **authorization group** for a limited period (example: let accountants post into a closed period).
+- Allow postings for authorization group users through the object `F_BKPF_BUP`.
+
+## Key points
+- The variant has no relation to the fiscal year variant; the FYV defines the periods and the PPV decides which are open.
+- MM has its own period control (MMPV and MMRV) that must be coordinated with the FI period.
+- In S/4HANA, open and close periods with the Fiori app **Manage Posting Periods**.

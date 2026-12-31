@@ -1,0 +1,52 @@
+---
+title: Payment Transactions
+description: Splitting payment postings
+---
+
+# Payment Transactions
+
+## Principle
+Payments **clear** earlier items. The bank line, cash discount, exchange differences and other lines take the characteristics from the cleared items through **passive splitting**.
+
+## Example: vendor payment
+Invoice split to A 118,000 and B 59,000, paid with a 2 percent discount of 3,540.
+| Line | Profit center A | Profit center B |
+|---|---|---|
+| Vendor | 118,000 Dr | 59,000 Dr |
+| Bank | 115,640 Cr | 57,820 Cr |
+| Cash discount received | 2,360 Cr | 1,180 Cr |
+
+All lines follow the invoice split, and each profit center balances.
+
+## Flow
+```mermaid
+flowchart TD
+    A["Payment clears invoice items"] --> B["Read profit center of each cleared line"]
+    B --> C["Bank line split in proportion"]
+    C --> D["Discount and differences split the same way"]
+    D --> E["Balanced by profit center"]
+```
+
+## Special cases
+| Case | Behavior |
+|---|---|
+| Payment of several invoices with different splits | The bank line is the sum of the splits |
+| Partial payment | Split in the proportion of the cleared item |
+| Payment on account | Entered or default assignment |
+| Exchange rate differences | Inherit the split of the cleared item |
+| Bank charges | Posted to expense with its own assignment |
+| Customer receipts | Same logic as vendor payments |
+
+## Bank accounts
+The bank main account is a balance sheet account. With splitting, its balance is also available by profit center, but statements from the bank are for the whole account. Treat the profit center split of bank accounts as an accounting view.
+
+## Controls
+- Check that payments do not post to the dummy profit center.
+- Review payment on account items and clear them promptly.
+- Reconcile bank balances in total.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Bank line on default profit center | Clearing not recognized or invoices not split |
+| Unbalanced payment | Missing rule for discount or differences |

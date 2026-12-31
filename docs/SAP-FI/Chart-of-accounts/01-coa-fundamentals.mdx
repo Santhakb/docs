@@ -1,0 +1,51 @@
+---
+title: COA Fundamentals
+description: Meaning, purpose and structure of the chart of accounts
+---
+
+# COA Fundamentals
+
+## Definition
+A **chart of accounts (COA)** is the complete list of G/L accounts used by one or more company codes. It defines the account number, account name, account type and account group of every account.
+
+## Purpose
+- Gives every company code a common language for recording transactions.
+- Allows consistent reporting across company codes that share the chart.
+- Provides the account structure needed for financial statements and for controlling (cost elements).
+
+## Two-level structure of a G/L account
+A G/L account master record is split into two parts:
+
+| Level | Table | Maintained in | Contents |
+|---|---|---|---|
+| Chart of accounts level | SKA1 (texts in SKAT) | Type/Description tab | Account number, account group, P&L or balance sheet type, short and long text, group account number |
+| Company code level | SKB1 | Control, Create/bank/interest tabs | Account currency, tax category, reconciliation account type, open item management, field status group, sort key |
+
+The chart-level data is shared by all company codes using the chart; company-code data is specific to each entity.
+
+## Types of chart of accounts
+| Chart | Purpose |
+|---|---|
+| Operating | Day-to-day postings, assigned to company code |
+| Group | Consolidation and group reporting |
+| Country (alternative) | Local statutory requirements |
+
+## Chart of accounts definition (OB13)
+- Chart key (4 characters, for example YCOA)
+- Description and maintenance language
+- Length of the G/L account number (up to 10 characters)
+- Manual or automatic creation of accounts
+- Group chart of accounts (optional)
+- Blocked indicator
+
+Standard SAP charts include **INT** (international), **CAUS** (USA) and **CAIN** (India).
+
+## S/4HANA changes
+- **Cost elements are G/L accounts.** There is no separate cost element master. Primary cost elements are G/L accounts of type "Primary Costs or Revenue", and secondary cost elements are G/L accounts of type "Secondary Costs".
+- Maintain accounts with **FS00** or the Fiori app **Manage G/L Account Master Data**.
+- A G/L account can be created centrally, or extended to company codes.
+
+## Key rules
+- One operating chart per company code.
+- Company codes in one controlling area must share the same operating chart.
+- Design the structure with the business and auditors before go-live, because account numbers are difficult to change later.

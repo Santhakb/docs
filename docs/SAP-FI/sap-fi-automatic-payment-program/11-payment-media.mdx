@@ -1,0 +1,59 @@
+---
+title: Payment Media
+description: Generating bank payment files
+---
+
+# Payment Media
+
+## Purpose
+After the payment run, the program creates the **payment medium** that instructs the bank: an electronic file, printed cheques or paper forms.
+
+## Technologies
+| Technology | Description |
+|---|---|
+| Payment Medium Workbench (PMW) | Format defined with DMEE trees, used for bank files such as ISO 20022 XML |
+| Classic payment medium programs | Older programs for specific countries |
+| Cheque printing | Forms and cheque lots managed in cheque management |
+
+## Steps in F110
+1. After the payment run, open the **Printout/data medium** tab.
+2. Check the program or format per payment method and the variants.
+3. Schedule the output.
+4. Check the log and the spool or the file.
+
+## Payment medium administration
+Files created by the DME process are stored and managed in **FDTA** (payment medium administration):
+- Display and download the file
+- Check the status (created, downloaded, sent)
+- Repeat creation where the status allows
+
+## Bank formats
+| Format | Use |
+|---|---|
+| ISO 20022 (pain.001) | Standard credit transfer file |
+| Local formats | Country specific, for example domestic bulk payment formats |
+| Positive pay and cheque files | Cheque verification with the bank |
+
+Formats are agreed with the bank and tested with the bank before production.
+
+## Sending to the bank
+| Method | Description |
+|---|---|
+| Manual upload | File is downloaded and uploaded to the bank portal |
+| SFTP or host-to-host | File is transferred automatically |
+| Bank connectivity or payment hub | Central channel with approval and status |
+
+## Security
+- Restrict who can download or change files.
+- Use digital signatures and dual approval at the bank.
+- Keep the file hash or control total to compare with the payment list.
+
+## Reconciliation
+Compare number of payments and total amount in the file to the payment list and the clearing account postings.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| File rejected by the bank | Format error or invalid bank data |
+| Cheque form not printed | Missing form or cheque lot |
+| Payments missing in the file | Payment method has a different medium |

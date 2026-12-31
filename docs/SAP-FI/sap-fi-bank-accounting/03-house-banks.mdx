@@ -1,0 +1,47 @@
+---
+title: House Banks
+description: Company's banking relationships
+---
+
+# House Banks
+
+## Definition
+A **house bank** is a bank at which the company code holds one or more accounts. House banks are defined per company code.
+
+## Configuration (FI12)
+| Step | Content |
+|---|---|
+| House bank | Short key (up to five characters) and the bank country and key |
+| Bank data | Address data, contact, and the bank master reference |
+| Bank accounts | Account ID, account number, currency, G/L account |
+| Payment data | Options used in payments, such as check lots |
+
+## Example
+| House bank | Account ID | Bank account | Currency | G/L account |
+|---|---|---|---|---|
+| HDFC1 | MAIN | 12345678901 | INR | 113100 |
+| HDFC1 | USD | 98765432101 | USD | 113110 |
+| ICICI | MAIN | 55512345678 | INR | 113200 |
+
+## Role in other processes
+| Process | Use |
+|---|---|
+| Automatic payment program | Bank determination reads house banks and accounts |
+| Electronic bank statement | The statement is assigned to the house bank and account |
+| Check management | Check lots belong to a house bank account |
+| Cash management | Account balances by bank |
+
+## Link to G/L accounts
+Each bank account ID is linked to a **G/L account** in the house bank data. In the G/L account master, the fields **house bank** and **account ID** are filled to complete the link.
+
+## Rules
+- One account ID per bank account within a house bank.
+- A G/L account is assigned to exactly one bank account.
+- Currency of the bank account and the G/L account must agree.
+
+## Good practices
+- Use consistent naming for house banks and account IDs.
+- Keep a master list with account owner, purpose and signatories.
+- Close accounts by blocking the G/L account and the account ID when no longer used.
+
+See the Automatic Payment Program section for bank determination.

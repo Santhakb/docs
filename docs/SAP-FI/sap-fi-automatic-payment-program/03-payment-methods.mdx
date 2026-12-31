@@ -1,0 +1,48 @@
+---
+title: Payment Methods
+description: Bank transfer, cheque and other methods
+---
+
+# Payment Methods
+
+## Role in the program
+A payment method decides **how** the supplier is paid and which **medium** is created. The program selects the method for each item or vendor and checks the method's rules.
+
+## Typical methods
+| Method | Medium |
+|---|---|
+| Bank transfer | Electronic file to the bank |
+| Cheque | Printed cheque |
+| International transfer | File with foreign payment data |
+| Direct debit | Collection file for customers (receivables) |
+| Employee payment | Transfer file to personal accounts |
+
+## Configuration in FBZP
+| Level | Settings |
+|---|---|
+| Payment methods in country | Method key, description, required data (bank, address, tax), allowed for personnel or foreign payments |
+| Payment methods in company code | Minimum and maximum amounts, one payment per invoice or grouping, forms, medium format |
+
+## Where the method comes from
+1. Payment method on the open item (overrides)
+2. Allowed methods in the vendor master (in priority order)
+3. Methods entered in the payment run parameters
+
+The program tests the methods in order and uses the first one that fits.
+
+## Method checks
+| Check | Example |
+|---|---|
+| Amount limit | Method not used above the maximum |
+| Currency | Method only for domestic or foreign payments |
+| Bank data | Vendor needs a valid bank account for transfers |
+| Address | Needed for cheques |
+| Bank determination | House bank must support the method and currency |
+
+## Payment medium
+The method points to the payment medium format (payment medium workbench format or classic program). Test every new format with the bank before production.
+
+## Good practices
+- Keep the list of methods short.
+- Align vendor master methods with the contract.
+- Document exceptions such as urgent payments by wire.

@@ -1,0 +1,55 @@
+---
+title: Accounting Principles
+description: IFRS, US GAAP and local GAAP
+---
+
+# Accounting Principles
+
+## Main frameworks
+| Framework | Typical use |
+|---|---|
+| IFRS | Group reporting, listed companies in many countries |
+| US GAAP | US companies and groups reporting to US parents |
+| Local GAAP | Statutory accounts of an entity, defined by national law (for example Ind AS or older local standards) |
+| Tax accounting | Basis for the tax return |
+
+## Typical differences
+| Area | Possible difference |
+|---|---|
+| Fixed assets | Depreciation methods and useful lives, revaluation options |
+| Leases | Recognition of lease assets and liabilities |
+| Inventory | Valuation methods allowed (for example LIFO under US GAAP, not under IFRS) |
+| Development costs | Capitalization criteria |
+| Provisions | Recognition thresholds and discounting |
+| Financial instruments | Classification and measurement |
+| Goodwill | Impairment only or amortization |
+| Foreign currency | Valuation rules for open items |
+
+The exact rules depend on the standards and the country. Confirm them with the accounting policy team.
+
+## From difference to ledger
+```mermaid
+flowchart LR
+    A["IFRS policy"] --> B["Leading ledger 0L"]
+    C["Local GAAP policy"] --> D["Non-leading ledger L2"]
+    E["Tax policy"] --> F["Extension or non-leading ledger"]
+    B --> G["Group reporting"]
+    D --> H["Statutory accounts"]
+    F --> I["Tax return support"]
+```
+
+## Policy decisions needed
+| Decision | Example |
+|---|---|
+| Which principle is the leading one | Group principle, usually IFRS |
+| Which ledgers are needed | One for each statutory and tax need |
+| Where principles differ | Assets, valuation, provisions |
+| Who approves ledger-specific entries | Local controller and group accounting |
+
+## Documentation
+Maintain a list of **differences between the principles**, with the accounting entry, the evidence and the owner. This is the basis for reconciliation and for audits.
+
+## Good practices
+- Keep the leading ledger as close as possible to the group policy.
+- Post adjustments only where the principles really differ.
+- Review the list of differences every year, after changes in standards.

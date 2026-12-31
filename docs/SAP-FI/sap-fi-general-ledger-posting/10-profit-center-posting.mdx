@@ -1,0 +1,44 @@
+---
+title: Profit Center Posting
+description: Profitability reporting
+---
+
+# Profit Center Posting
+
+## Principle
+Every posting line can carry a **profit center**. In S/4HANA it is stored in the Universal Journal and drives profit center and segment reporting.
+
+## How the profit center is determined
+| Source | Rule |
+|---|---|
+| Cost center | From the cost center master |
+| Internal order, WBS element | From the object master |
+| Sales order | From the sales document |
+| Material | From the plant data of the material |
+| Asset | From the asset master |
+| Manual entry | If the field status allows |
+| Default | Dummy profit center if nothing is found |
+
+## Document splitting
+With document splitting active, the profit center is also distributed to lines without it (for example receivables and payables). This allows a balance sheet by profit center.
+
+## Example
+Vendor invoice for an expense on cost center in profit center PC100:
+
+| Line | Account | Profit center |
+|---|---|---|
+| Expense | Rent | PC100 |
+| Vendor | Trade payables | PC100, after splitting |
+
+## Segment
+The segment is derived from the profit center and is used for external segment reporting.
+
+## Reports
+- Fiori: profit center reports
+- Trial balance with profit center filter
+- Financial statements by profit center
+
+## Controls
+- Reduce postings to the dummy profit center and review them monthly.
+- Keep profit center master data current when organizations change.
+- Check derivation after changes to cost center assignments.

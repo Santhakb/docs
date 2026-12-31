@@ -1,0 +1,56 @@
+---
+title: Period-End Closing
+description: Closing individual ledger views
+---
+
+# Period-End Closing
+
+## Overview
+Closing activities touch all ledgers, but some steps are repeated per ledger. Ledgers with different fiscal year variants have different periods and different year-end dates.
+
+## Ledger steps in the close
+```mermaid
+flowchart TD
+    A["Post transactions and ledger-specific adjustments"] --> B["Depreciation run for all areas"]
+    B --> C["Foreign currency valuation per valuation area"]
+    C --> D["Other adjustments per ledger"]
+    D --> E["Reconcile each ledger and subledgers"]
+    E --> F["Close posting periods"]
+    F --> G["Reports per ledger"]
+    G --> H["Year end: balance carryforward per ledger"]
+```
+
+## Checklist by ledger
+| Task | Leading ledger | Non-leading ledger |
+|---|---|---|
+| Normal postings complete | Yes | Yes |
+| Ledger-specific adjustments | IFRS adjustments | Local GAAP adjustments |
+| Depreciation | Area 01 | Area 02 |
+| Valuation | IFRS valuation area | Local GAAP valuation area |
+| Reconciliation | Subledgers to 0L | Bridge to 0L |
+| Statements | Group package | Statutory accounts |
+
+## Periods
+- The posting period variant is assigned to the **company code**, so all ledgers of the company code share the same open and closed periods.
+- If a ledger has its own fiscal year variant, make sure the period of the posting date is valid for each ledger.
+- Special periods must exist in each fiscal year variant used.
+
+## Year end
+| Step | Ledger handling |
+|---|---|
+| Balance carryforward (FAGLGVTR) | Run for each ledger |
+| Retained earnings | Can differ by ledger because the result differs |
+| Asset year-end (AJRW and AJAB) | Applies to all areas of the chart of depreciation |
+| Fiscal year change | Per ledger fiscal year variant |
+
+## Controls
+- Closing calendar includes every ledger.
+- Reports are issued only after every ledger is reconciled.
+- Reopening a period affects all ledgers of the company code, so approvals must consider each ledger.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Posting fails for one ledger | Period undefined in its fiscal year variant |
+| Different retained earnings between ledgers | Different results, as expected; check the carryforward for each |
+| Depreciation missing in one ledger | Area not linked to the right ledger group |

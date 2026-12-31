@@ -1,0 +1,51 @@
+---
+title: Incoming Payments
+description: Receive customer payments
+---
+
+# Incoming Payments
+
+## Channels
+| Channel | Tool |
+|---|---|
+| Manual posting | F-28, Fiori: Post Incoming Payments |
+| Bank statement | Electronic bank statement with automatic clearing |
+| Lockbox | Bank file with check and remittance data |
+| Direct debit | Payment program collects from the customer |
+| Down payment | F-29 for the request and posting |
+
+## Manual process (F-28)
+1. Enter the document date, posting date, company code, currency and bank account.
+2. Enter the **amount**.
+3. Enter the customer and choose **Process open items**.
+4. Select the invoices and credit memos paid.
+5. Handle any difference, then simulate and post.
+
+## Accounting entry
+Payment of an invoice of 118,000:
+
+| Account | Debit | Credit |
+|---|---|---|
+| Bank or bank clearing | 118,000 | |
+| Customer (posting key 15) | | 118,000 |
+
+The cleared items receive a clearing document, normally type DZ.
+
+## With discounts and differences
+| Case | Result |
+|---|---|
+| Cash discount taken | Posted to cash discount granted |
+| Small difference | Posted within tolerance to a difference account |
+| Larger difference | Partial payment, residual item or reason code |
+| Exchange rate difference | Realized gain or loss |
+
+## On-account and down payments
+A payment without invoice reference is posted **on account**. A down payment uses a special G/L indicator and is later cleared against the invoice.
+
+## Bank statement processing
+The electronic bank statement identifies the customer by search strings and references and clears the open items automatically. Unmatched items go to reprocessing.
+
+## Controls
+- Segregation of duties between invoicing and cash application.
+- Daily review of unapplied cash and on-account items.
+- Reconciliation of bank accounts.

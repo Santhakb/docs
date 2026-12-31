@@ -1,0 +1,54 @@
+---
+title: Bank Reconciliation
+description: Bank statement matching
+---
+
+# Bank Reconciliation
+
+## Aim
+Prove that each bank account in SAP agrees with the bank statement at month-end and explain every item in transit.
+
+## Tasks
+| Task | Tool |
+|---|---|
+| Import all statements up to the last day | FF_5 |
+| Process unmatched items | FEBA |
+| Post bank charges and interest | Statement posting rules or manual entry |
+| Clear bank clearing accounts | F-03, F13 |
+| Review items in transit | FBL3N on clearing accounts |
+| Value foreign currency accounts | FAGL_FCV |
+| Prepare the reconciliation | Bank reconciliation sheet |
+| Sign-off | Reviewer approval |
+
+## Reconciliation layout
+| Line | Amount |
+|---|---|
+| Balance per bank statement at month-end | 2,450,000 |
+| Balance per G/L bank main account | 2,450,000 |
+| Difference | 0 |
+| Outgoing payments in transit | -310,000 |
+| Incoming receipts in transit | 120,000 |
+
+The main account is posted from the statement, so it should equal the statement. Items in transit stay on clearing accounts.
+
+## Common differences
+| Cause | Action |
+|---|---|
+| Last statement not imported | Import and post |
+| Unmatched items | Post to customer, vendor or G/L |
+| Bank charges not booked | Post the charges |
+| Payment run posted, bank has not paid | Keep on the clearing account and follow up |
+| Wrong amount | Correct with a reversal |
+
+## Aged items
+Investigate clearing items older than a few days. Old items may be rejected payments, errors or missing statements.
+
+## Cheques
+Review outstanding cheques. Void stale cheques in cheque management and reopen the invoice.
+
+## Controls
+- Statement balances are checked against the closing balance.
+- Preparer and reviewer are different people.
+- Bank accounts of dormant entities are included in the review.
+
+See the Bank Accounting section for configuration.

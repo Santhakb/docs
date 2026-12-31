@@ -1,0 +1,52 @@
+---
+title: Account Assignment
+description: Assigning G/L accounts to report nodes
+---
+
+# Account Assignment
+
+## Concept
+After building the hierarchy of the financial statement version, accounts are assigned to the end nodes, usually as **account ranges**.
+
+## How to assign (OB58)
+1. Open the version in OB58 and select an end node.
+2. Choose assign accounts.
+3. Enter the account range (from account, to account) and, where needed, the **balance side**.
+4. Save and check.
+
+## Balance side
+For balance sheet accounts the node can be set to show **debit balances** or **credit balances**. This is how a bank account with a credit balance (overdraft) is shown as a liability instead of an asset.
+
+| Node | Accounts | Balance side |
+|---|---|---|
+| Cash and bank | 113000 to 113999 | Debit balance |
+| Bank overdraft | 113000 to 113999 | Credit balance |
+
+The same range can appear under two nodes with different balance sides.
+
+## Rules
+| Rule | Description |
+|---|---|
+| One assignment per version and balance side | An account is not assigned twice for the same side |
+| Ranges must not overlap | Overlaps cause a check error |
+| Unassigned accounts | Appear in the unassigned items node |
+| Account in the right chart | The version works for one chart of accounts |
+
+## Example mapping
+| Node | Account range | Content |
+|---|---|---|
+| Property, plant and equipment | 150000 to 159999 | Cost and accumulated depreciation |
+| Trade receivables | 140000 to 140999 | Customer reconciliation accounts |
+| Trade payables | 210000 to 210999 | Vendor reconciliation accounts |
+| Revenue | 400000 to 499999 | Sales accounts |
+| Personnel costs | 610000 to 619999 | Salary and benefit accounts |
+
+## Checks
+- Use the check function in OB58.
+- Run the trial balance with the version and look for balances in unassigned items.
+- Confirm that totals of assets and of equity and liabilities agree.
+
+## Governance
+- Keep a number range plan, so new accounts fit into existing ranges.
+- Review the version when the chart changes.
+- Document the logic of each node for auditors.

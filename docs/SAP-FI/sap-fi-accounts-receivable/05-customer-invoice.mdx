@@ -1,0 +1,53 @@
+---
+title: Customer Invoice
+description: Customer billing and receivables
+---
+
+# Customer Invoice
+
+## Two routes
+| Route | Used for | Tool |
+|---|---|---|
+| SD billing | Sales of goods and services from sales orders | VF01 and billing apps |
+| Direct FI invoice | Items outside the sales process (rent, miscellaneous income) | FB70 |
+
+## SD billing
+Billing creates a billing document and, at the same time, an **accounting document** (document type often RV) that debits the customer and credits revenue and tax.
+
+## Accounting entry
+Invoice of 100,000 plus 18,000 output tax:
+
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Customer (posting key 01) | 118,000 | |
+| 2 | Revenue | | 100,000 |
+| 3 | Output tax (automatic) | | 18,000 |
+
+## Posting a direct invoice (FB70)
+1. Enter the customer, invoice date, posting date and reference.
+2. Enter amount, tax code and payment terms.
+3. Enter revenue lines with the G/L account and profit center or order.
+4. Simulate and post.
+
+## Important fields
+| Field | Role |
+|---|---|
+| Invoice date | Base for terms and tax |
+| Baseline date | Start of the due date calculation |
+| Payment terms | Due date and discount |
+| Dunning block | Excludes the item from reminders |
+| Payment block | Prevents collection by direct debit |
+| Reference | Link to the sales document |
+
+## Controls
+- Credit checks before delivery and billing.
+- Billing blocks until documents are complete.
+- Approval of manual invoices.
+- Tax determination checked by country and tax classification.
+
+## Errors
+| Message idea | Cause |
+|---|---|
+| Revenue account not found | Missing account determination in billing |
+| Posting period not open for D | Customer period closed |
+| Tax code invalid | Tax classification or tax code setup |

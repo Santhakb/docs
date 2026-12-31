@@ -1,0 +1,50 @@
+---
+title: AP Reporting
+description: Supplier balances and reports
+---
+
+# AP Reporting
+
+## Core reports
+| Report | Transaction or app | Use |
+|---|---|---|
+| Vendor line items | FBL1N | Open and cleared items, drill-down to documents |
+| Vendor balances | S_ALR_87012082 | Balances by period and reconciliation account |
+| Due date analysis | S_ALR_87012078 | Aging of open items |
+| Payment run log | F110 | Result and errors per run |
+| Document journal | S_ALR_87012287 | Documents by date and type |
+| Fiori AP apps | Supplier balances, line items, overdue payables | Interactive analysis where available |
+
+## Selections
+- Company code, vendor, reconciliation account
+- Open items at key date, cleared items, all items
+- Document type, posting date, due date
+- Payment block, payment method, currency
+
+## KPIs
+| KPI | Meaning |
+|---|---|
+| Days payable outstanding | Average time to pay suppliers |
+| Overdue payables percentage | Late payment exposure |
+| Cash discount utilization | Discount taken versus available |
+| Blocked invoice ratio | Process quality |
+| Duplicate invoice incidents | Control effectiveness |
+| Invoice processing time | Efficiency |
+
+## Month-end package
+1. Vendor balance list reconciled to the G/L.
+2. Aging report.
+3. List of blocked items and parked documents.
+4. GR/IR report.
+5. Open down payments.
+6. Foreign currency valuation results for payables.
+
+## Drill-down path
+KPI, vendor, line items, document, source document (purchase order or goods receipt).
+
+## Export and scheduling
+Use layouts and variants for each audience. Export to Excel or schedule jobs for recurring distribution where supported.
+
+## Controls
+- Restrict access to bank details and payment reports.
+- Keep reports used for audit with their selection parameters.

@@ -1,0 +1,63 @@
+---
+title: Price Differences
+description: Handling invoice and purchase price differences
+---
+
+# Price Differences
+
+## Sources
+| Difference | Cause |
+|---|---|
+| Purchase price variance at goods receipt | PO price differs from the standard price |
+| Invoice price variance | Invoice price differs from the PO price |
+| Exchange rate difference | Different rates between receipt and invoice |
+| Delivery cost differences | Freight and other costs |
+
+## Standard price material
+Standard price 100, PO price 105, invoice price 108, 10 units.
+
+Goods receipt:
+| Account | Debit | Credit |
+|---|---|---|
+| Inventory | 1,000 | |
+| Price difference | 50 | |
+| GR/IR | | 1,050 |
+
+Invoice receipt:
+| Account | Debit | Credit |
+|---|---|---|
+| GR/IR | 1,050 | |
+| Price difference | 30 | |
+| Vendor (before tax) | | 1,080 |
+
+Stock stays at 100 per unit. All differences are in the price difference account.
+
+## Moving average material
+The invoice variance adjusts the stock value when stock is available, which changes the price. If the stock has already been consumed, the variance goes to the price difference account.
+
+```mermaid
+flowchart TD
+    A["Invoice price differs from PO price"] --> B{"Price control"}
+    B -->|Standard S| C["Variance to price difference PRD"]
+    B -->|Moving average V| D{"Enough stock left?"}
+    D -->|Yes| E["Adjust stock value and price"]
+    D -->|No| F["Part to stock, rest to PRD"]
+```
+
+## Tolerances
+Invoice verification tolerances decide if the variance is posted or the invoice is blocked.
+
+## Foreign currency
+Differences between the receipt rate and the invoice rate are posted to the exchange rate difference account (key KDM).
+
+## Analysis
+| Report | Use |
+|---|---|
+| Price difference account line items | Variance by material and order |
+| Purchase order history (ME23N) | Receipt and invoice values |
+| Stock value list | Effect on stock |
+
+## Controls
+- Monitor variance accounts every month.
+- Investigate large variances and recurring causes.
+- Update standard prices at a planned frequency.

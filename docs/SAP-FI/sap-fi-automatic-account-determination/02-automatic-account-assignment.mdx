@@ -1,0 +1,60 @@
+---
+title: Automatic Account Assignment
+description: Configuration-driven account selection
+---
+
+# Automatic Account Assignment
+
+## Concept
+**Automatic account assignment** is the mechanism that uses configuration tables to find the G/L account for a posting. It replaces manual account entry in integrated processes.
+
+## Structure of a determination table
+| Column | Meaning |
+|---|---|
+| Chart of accounts | Table belongs to one chart |
+| Key | Process or transaction key |
+| Modifier or condition | Additional criteria, for example movement type group |
+| Class or group | Valuation class, customer group, tax code |
+| Account | The resulting G/L account |
+
+## Lookup logic
+```mermaid
+flowchart TD
+    A["Posting event"] --> B["Determine chart of accounts from company code"]
+    B --> C["Select table by key"]
+    C --> D["Match modifier and class or group"]
+    D --> E{"Entry found?"}
+    E -->|Yes| F["Account returned"]
+    E -->|No| G["Error: account not defined"]
+    F --> H{"Account valid for posting?"}
+    H -->|Yes| I["Line posted"]
+    H -->|No| J["Error: account blocked or missing in company code"]
+```
+
+## Rules
+- Each table is maintained for a **chart of accounts**.
+- More specific entries are used before general ones where the table supports wildcards.
+- The account must exist in the **company code** and be open for posting.
+- Debit and credit sides of one event can use different accounts.
+
+## Example
+Goods receipt for raw materials, valuation class 3000:
+| Line | Key | Class | Account |
+|---|---|---|---|
+| Inventory | BSX | 3000 | 140000 Raw materials |
+| GR/IR | WRX | 3000 | 191000 GR/IR clearing |
+
+## Maintenance
+| Task | Advice |
+|---|---|
+| Add a new class | Maintain all keys for the class |
+| Change an account | Check open documents, and post a transfer if needed |
+| Copy a configuration | Copy to the new chart and adjust accounts |
+
+## Testing
+Use the simulation tool of the area (for example OMWB for MM) and post test documents. Check the resulting accounting documents.
+
+## Controls
+- Table changes only through transport.
+- Business owners approve account assignments.
+- Quarterly review of tables against the chart of accounts.

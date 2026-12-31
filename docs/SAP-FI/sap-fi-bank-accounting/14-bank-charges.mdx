@@ -1,0 +1,49 @@
+---
+title: Bank Charges
+description: Recording bank fees
+---
+
+# Bank Charges
+
+## Types of charges
+| Charge | Example |
+|---|---|
+| Transaction fees | Per payment or per cheque |
+| Account maintenance | Monthly or quarterly fees |
+| Foreign exchange charges | Margin or fees on currency transactions |
+| Interest and finance charges | On overdrafts and loans |
+| Tax on fees | Applicable indirect tax on bank services |
+
+## Posting through the bank statement
+The statement line carries an external transaction code for charges. The posting rule posts:
+
+| Account | Debit | Credit |
+|---|---|---|
+| Bank charges expense | 500 | |
+| Input tax on charges, if recoverable | 90 | |
+| Bank main account | | 590 |
+
+Set the posting rule for the charge code and make sure the expense account requires a cost center or order as per field status.
+
+## Manual posting
+When no automatic rule exists, post a G/L document: Dr Bank charges / Cr Bank, with the statement reference as text. Avoid manual postings on the bank main account without a statement.
+
+## Charges in outgoing payments
+Bank determination can define **expenses and charges** per payment, but the actual fee comes from the bank statement. The statement posting is the source of truth.
+
+## Interest
+| Event | Posting |
+|---|---|
+| Interest credited | Dr Bank / Cr Interest income |
+| Interest debited | Dr Interest expense / Cr Bank |
+| Overdraft charges | Dr Finance cost / Cr Bank |
+
+## Review
+- Compare charges to the bank's tariff.
+- Analyze charges by type and bank each quarter.
+- Check that taxes on charges are treated correctly.
+
+## Controls
+- Require approval for unusual charges.
+- Dispute wrong charges with the bank and record the credit when received.
+- Keep a separate expense account for charges and for interest.

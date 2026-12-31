@@ -1,0 +1,51 @@
+---
+title: Payment Methods
+description: Bank transfer and other methods
+---
+
+# Payment Methods
+
+## Definition
+A **payment method** defines how the supplier is paid and which payment medium is produced.
+
+## Common methods
+| Method | Description |
+|---|---|
+| Bank transfer | Electronic transfer by file to the bank |
+| Check | Printed check |
+| Wire or international transfer | Foreign currency payments |
+| Direct debit | Supplier-initiated collection |
+| Bill of exchange | Rarely used promissory instrument |
+| Employee reimbursement | Via bank transfer to employee accounts |
+
+## Where methods are defined
+| Level | Configuration |
+|---|---|
+| Country | FBZP, payment methods in country |
+| Company code | FBZP, payment methods in company code |
+| Vendor | BP company code data, allowed payment methods |
+| Document | Payment method in the invoice, overrides the master data |
+
+## Settings of a method
+| Setting | Description |
+|---|---|
+| Payment medium format | Output file or form (payment medium workbench format) |
+| Required data | Bank account, address, tax number |
+| Minimum and maximum amount | Limits per payment |
+| Domestic or foreign | Restrict to type |
+| Document type for posting | Typically KZ |
+| Clearing account | Bank clearing or bank |
+
+## Selection in the payment run
+The program takes the first method of the vendor that fits all conditions: currency, amount, country and available bank. The order of methods in the master data is the order of preference.
+
+## Controls
+- Maintain only methods the company uses.
+- Limit changes of the payment method on invoices through authorization.
+- Test new formats with the bank before production.
+
+## Common errors
+| Message idea | Cause |
+|---|---|
+| Payment method not defined | Not in company code configuration |
+| Bank details missing | Vendor bank account required by method |

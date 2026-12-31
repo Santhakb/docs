@@ -1,0 +1,67 @@
+---
+title: Account Determination in SD
+description: Revenue and sales deduction accounts
+---
+
+# Account Determination in SD
+
+## Lookup (VKOA)
+Billing finds the revenue and deduction accounts with the **account determination procedure** for sales. The key elements are:
+| Element | Source |
+|---|---|
+| Chart of accounts | Company code of the sales organization |
+| Sales organization | Billing document |
+| Account assignment group of the customer | Customer master, sales area data |
+| Account assignment group of the material | Material master, sales data |
+| Account key | Defined in the pricing condition type |
+| Region or tax-relevant criteria | Where used |
+
+## Account keys
+| Key | Use |
+|---|---|
+| ERL | Revenue |
+| ERS | Sales deductions, discounts |
+| ERF | Freight revenue |
+| ERU | Accruals for rebates (rebate processing) |
+
+## How the account is found
+```mermaid
+flowchart TD
+    A["Billing document item"] --> B["Pricing conditions with account keys"]
+    B --> C["Condition type ZPR0 uses key ERL"]
+    B --> D["Condition type K007 uses key ERS"]
+    C --> E["VKOA: chart, sales org, customer group, material group, key"]
+    D --> E
+    E --> F["G/L accounts for revenue and discounts"]
+    F --> G["Accounting document"]
+```
+
+## Example
+| Customer group | Material group | Key | Account |
+|---|---|---|---|
+| Domestic | Goods | ERL | Domestic sales goods |
+| Export | Goods | ERL | Export sales goods |
+| Domestic | Services | ERL | Service revenue |
+| Domestic | Goods | ERS | Discounts domestic |
+
+Condition types and accounts here are examples.
+
+## Other SD postings
+| Posting | Source |
+|---|---|
+| Cost of goods sold | MM account determination at goods issue (GBB with VAX or VAY) |
+| Output tax | Tax determination in pricing and tax accounts (OB40) |
+| Customer receivable | Reconciliation account of the customer |
+
+## Checks
+- Every combination of customer and material group used has an entry.
+- Pricing conditions that should post have an account key.
+- Test billing with the preview of the accounting document.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account determination error in billing | Missing VKOA entry |
+| Revenue in the wrong account | Wrong assignment group in master data |
+
+See the FI-SD and Accounts Receivable sections for the sales process.

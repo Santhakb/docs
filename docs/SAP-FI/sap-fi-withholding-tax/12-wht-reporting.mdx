@@ -1,0 +1,61 @@
+---
+title: WHT Reporting
+description: Tax reports and certificates
+---
+
+# WHT Reporting
+
+## Purpose
+WHT reporting gives the data for the return to the authority and for the certificates to suppliers.
+
+## Flow
+```mermaid
+flowchart LR
+    A["Posted documents with WHT items"] --> B["WHT report by period"]
+    B --> C["Return to tax authority"]
+    B --> D["Supplier certificates"]
+    B --> E["Reconciliation"]
+    C --> F["Deposit proof and filing evidence"]
+```
+
+## Standard reporting
+| Output | Content |
+|---|---|
+| WHT report by supplier and type | Base, rate and amount by period |
+| Line item reports on WHT payable accounts | Documents behind balances |
+| Certificate printing | Documents given to suppliers |
+| Document display of WHT information | Detail of a single posting |
+
+Standard extended WHT reports are provided in the system (for example the extended WHT reporting programs). Country versions add statutory formats.
+
+## India TDS
+For TDS in India, the company usually needs:
+- Deduction listing by section and supplier
+- Challan details of deposits
+- Quarterly TDS returns for non-salary payments
+- Certificates for suppliers (such as Form 16A)
+
+These are normally handled with the India localization or certified partner solutions. Check what your project uses, and confirm the forms and due dates with the tax team.
+
+## Selection
+Reports are run by company code, period, WHT type, supplier and document type, usually by posting date.
+
+## Return preparation
+1. Close the period and run the WHT report.
+2. Check that the totals equal the WHT payable accounts.
+3. Prepare the return and challan.
+4. Deposit the tax and record the payment.
+5. File the return.
+6. Issue certificates by the legal date.
+
+## Controls
+- Keep the same selection for the report and the return.
+- Review suppliers without tax identification.
+- Archive the report, return, challan and certificates for each period.
+- Correct data before filing, not after.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Missing documents in the report | Wrong date selection or type |
+| Certificate shows wrong data | Master data errors in the WHT tab |

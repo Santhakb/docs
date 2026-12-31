@@ -1,0 +1,61 @@
+---
+title: Transaction Types
+description: Classify bank transactions
+---
+
+# Transaction Types
+
+## Concept
+A **transaction type** is a key that groups the mapping of **external transaction codes** to **posting rules** for a bank or format. It is assigned to the bank accounts that use that bank's codes.
+
+## Role in the chain
+```mermaid
+flowchart LR
+    A["Bank account HDFC1 MAIN"] --> B["Transaction type HDFC"]
+    B --> C["Table of external codes"]
+    C --> D["Posting rule per code"]
+    D --> E["Postings in area 1 and 2"]
+```
+
+## Content
+| Element | Description |
+|---|---|
+| Transaction type key | For example one for each bank or format |
+| External codes | Codes used by that bank, with the sign (credit or debit) |
+| Posting rule | Rule for each code |
+| Interpretation algorithm | Method to identify partners, per code if needed |
+
+## Configuration steps
+1. Define the transaction type (a key and name).
+2. Assign external transaction codes with posting rules and algorithms to the type.
+3. Assign the transaction type to each house bank account.
+4. Test with a sample file.
+
+The IMG nodes are under the electronic bank statement settings (create and assign business transactions, assign bank accounts to transaction types).
+
+## Example
+| Transaction type | Bank accounts |
+|---|---|
+| HDFC | HDFC1 MAIN, HDFC1 USD |
+| ICICI | ICICI1 MAIN |
+| CITI | CITI1 USD |
+
+Each type has its own mapping of the bank's codes.
+
+## Why separate types
+Banks use different codes. A separate type for each bank (or format) keeps mappings clear and avoids conflicts when two banks use the same code for different meanings.
+
+## Maintenance
+- Add a new code when the bank introduces one.
+- Remove obsolete codes only after checking history.
+- Keep a list of codes and their rules.
+
+## Controls
+- Changes under change control and tested with real files.
+- Documentation of each type and the accounts that use it.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Statement lines not posted | No type assigned to the account |
+| Wrong rule used | Type mapped to the wrong bank |

@@ -1,0 +1,64 @@
+---
+title: Bank Reconciliation
+description: Reconcile bank and SAP balances
+---
+
+# Bank Reconciliation
+
+## Principle
+With EBS, the **bank main account** is posted only from the statement. When all statements are posted, its balance equals the bank's closing balance. Items in transit stay on the **clearing accounts**.
+
+## Reconciliation flow
+```mermaid
+flowchart TD
+    A["Closing balance per statement"] --> C{"Equal to G/L main account?"}
+    B["G/L bank main account balance"] --> C
+    C -->|Yes| D["Review clearing accounts and post-processing items"]
+    C -->|No| E["Missing statements or unposted lines"]
+    E --> F["Import and post missing statements"]
+    F --> C
+    D --> G["Explain items in transit"]
+    G --> H["Sign off"]
+```
+
+## Statement balance checks
+During import the system checks:
+| Check | Meaning |
+|---|---|
+| Opening balance equals the previous closing balance | No statements are missing |
+| Statement numbers are in sequence | No duplicates or gaps |
+| Items sum to the closing balance | File is complete |
+
+## Reconciliation layout
+| Line | Amount |
+|---|---|
+| Closing balance per bank statement | 2,450,000 |
+| Balance per G/L bank main account | 2,450,000 |
+| Difference | 0 |
+| Outgoing clearing account (payments not yet debited) | -310,000 |
+| Incoming clearing account (receipts not yet credited) | 120,000 |
+
+## Differences and actions
+| Cause | Action |
+|---|---|
+| Statement not imported | Import and post |
+| Items in post-processing | Complete postings with FEBA |
+| Bank charges not posted | Post through rules or manually |
+| Manual posting to the main account | Reverse and use the statement |
+| Value date and posting date mismatch | Check dates and periods |
+
+## Tools
+| Tool | Use |
+|---|---|
+| FF_5 and FEBA | Import and post-processing |
+| FAGLB03 and FBL3N | Balances and line items |
+| Bank statement overview apps and reports | Status of statements |
+| Clearing account line items | Items in transit |
+
+## Frequency
+Daily for active accounts, and always at month-end.
+
+## Controls
+- Reconciliation prepared and reviewed by different people.
+- No manual posting to the bank main account without approval.
+- Old clearing items are listed and escalated.

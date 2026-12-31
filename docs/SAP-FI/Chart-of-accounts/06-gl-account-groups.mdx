@@ -1,0 +1,46 @@
+---
+title: G/L Account Groups
+description: Account classification and master data field control
+---
+
+# G/L Account Groups
+
+## Definition
+An **account group** classifies G/L accounts and controls how the master record is created. It is defined at chart of accounts level.
+
+## What an account group controls
+- The **number range** from which account numbers are taken.
+- The **field status** of master data fields (required, optional, display, hidden) at chart level and company code level.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define account groups and field status | OBD4 |
+| Define number ranges | OBAR |
+
+Steps:
+1. Open OBD4 and choose the chart of accounts.
+2. Create the group (key and name) and assign the number range interval.
+3. Maintain field status for the fields in the chart and company code data.
+
+## Typical account groups
+| Group | Use |
+|---|---|
+| Balance sheet accounts | Assets, liabilities, equity |
+| P&L accounts | Revenue and expenses |
+| Reconciliation accounts | AP, AR, asset control accounts |
+| Bank and cash | Bank, cash, clearing |
+| Tax accounts | Input, output, withholding tax |
+| Cost elements | Primary and secondary |
+
+## Account group vs field status group
+| Account group | Field status group |
+|---|---|
+| Controls master data maintenance | Controls fields during document posting |
+| Defined in OBD4 | Defined in OBC4 and assigned in the account |
+| Chart of accounts level | Company code level |
+
+## Best practices
+- Keep the number of groups small and aligned with number ranges.
+- Make reconciliation and tax-related fields required where appropriate.
+- Test master data creation for each group after changes.

@@ -1,0 +1,54 @@
+---
+title: Bank Reconciliation
+description: Comparing bank and SAP balances
+---
+
+# Bank Reconciliation
+
+## Goal
+Show that the balance of the bank main account in SAP agrees with the bank's own statement, and explain every difference.
+
+## Principle
+Because the main account is posted only from the bank statement, the SAP balance equals the statement balance once all statements are posted. Items in transit stay on the clearing accounts.
+
+## Steps
+1. Import and post all bank statements up to the reconciliation date.
+2. Check that the statement closing balance equals the G/L main account balance.
+3. Review the **clearing accounts** for items not yet confirmed by the bank.
+4. Clear matched items and investigate old items.
+5. Post missing items such as bank charges and interest.
+6. Document the reconciliation and approve it.
+
+## Reconciliation layout
+| Line | Amount |
+|---|---|
+| Balance per bank statement | 1,250,000 |
+| Balance per G/L main account | 1,250,000 |
+| Difference | 0 |
+| Payments in transit (outgoing clearing) | -180,000 |
+| Receipts in transit (incoming clearing) | 95,000 |
+| Adjusted book position | 1,165,000 |
+
+## Typical differences
+| Cause | Action |
+|---|---|
+| Statement not imported | Import and post |
+| Items in post-processing | Complete postings |
+| Bank charges not booked | Post through the statement or manually |
+| Wrong amount or duplicate posting | Correct and reverse |
+| Foreign currency valuation | Include valuation postings in the comparison |
+| Cut-off | Check value date versus posting date |
+
+## Tools
+| Tool | Use |
+|---|---|
+| FF_5 | Import bank statements |
+| FEBA | Post-processing of statement items |
+| FF67 | Manual bank statement entry |
+| FAGLB03, FBL3N | Balances and line items of bank accounts |
+| Fiori: Manage Bank Statements | Status and processing of statements, where available |
+
+## Controls
+- Daily statement processing in high-volume accounts.
+- Monthly sign-off by someone other than the preparer.
+- Escalation of items on clearing accounts older than a set number of days.

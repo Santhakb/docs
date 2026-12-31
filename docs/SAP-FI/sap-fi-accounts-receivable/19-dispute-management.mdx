@@ -1,0 +1,51 @@
+---
+title: Dispute Management
+description: Manage disputed receivables
+---
+
+# Dispute Management
+
+## Purpose
+Dispute management tracks and resolves customer disagreements about invoices: price, quantity, quality, returns or missing credit memos. It keeps the disputed amount visible and prevents unnecessary dunning.
+
+## Key concepts
+| Concept | Description |
+|---|---|
+| Dispute case | Record linked to one or more open items |
+| Case type | Category of dispute (price, quantity, quality) |
+| Reason code | Explains the cause |
+| Root cause | Analysis result for process improvement |
+| Processor and coordinator | People responsible |
+| Status | Open, in process, resolved |
+
+## How a case is created
+| Trigger | Description |
+|---|---|
+| Manual | Collector creates a case from the invoice |
+| Automatic from payment | A short payment with a reason code creates a case |
+| From the customer portal or e-mail | Where integrated |
+
+## Process
+1. Create the case and link the open item.
+2. Assign a processor and set priority and due date.
+3. Gather documents and communicate with the customer.
+4. Decide: customer is right (credit memo), company is right (collect), or compromise.
+5. Close the case. The system can post a credit memo or write-off and clear the item.
+
+## Accounting link
+- Disputed items stay on the customer account.
+- A dunning block can be set to avoid reminders during the dispute.
+- Credit memos and write-offs are posted through standard FI documents referenced in the case.
+
+## Reporting
+| Report | Use |
+|---|---|
+| Open cases by age and amount | Workload |
+| Cases by reason code | Process issues |
+| Amount in dispute | Impact on cash and aging |
+| Resolution time | Efficiency |
+
+## Controls
+- Cases opened within a defined time of the deduction.
+- Approval limits for credit memos and write-offs.
+- Regular review of cases older than a set threshold.

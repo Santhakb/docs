@@ -1,0 +1,56 @@
+---
+title: Financial Reporting
+description: Reporting by ledger
+---
+
+# Financial Reporting
+
+## Principle
+Every financial report can be run for a specific **ledger** or **ledger group**. The same account structure gives different results under different principles.
+
+## Selecting the view
+| View | Selection |
+|---|---|
+| Group (IFRS) | Leading ledger 0L |
+| Local statutory | Non-leading ledger L2 |
+| Tax view | Ledger or area for tax, where used |
+| Base plus adjustments | Extension ledger (reads the base ledger and its own adjustments) |
+
+```mermaid
+flowchart LR
+    A["Financial statement version"] --> B["Select ledger 0L"]
+    A --> C["Select ledger L2"]
+    A --> D["Select extension ledger E1"]
+    B --> E["IFRS statements"]
+    C --> F["Local GAAP statements"]
+    D --> G["Base plus adjustments"]
+```
+
+## Tools
+| Tool | Ledger feature |
+|---|---|
+| Fiori Trial Balance and financial statement apps | Ledger field in the selection |
+| Display Line Items in General Ledger | Ledger and ledger group filters |
+| F.01 and classic reports | Ledger or ledger group in the selection screen |
+| Group Reporting | Uses data from the ledgers set up for consolidation |
+
+## Structure per principle
+The same **financial statement version** can serve all ledgers when the presentation is the same. Create a separate version where the local standard needs a different layout.
+
+## Typical outputs
+| Output | Ledger |
+|---|---|
+| Consolidation package | Leading ledger |
+| Statutory balance sheet and P&L | Local GAAP ledger |
+| Tax computation support | Tax ledger or area |
+| Management report | Leading ledger or extension ledger |
+
+## Points to watch
+- State the ledger on every report.
+- Use the same currency type when comparing ledgers.
+- Reports on subledgers (vendors, customers) show leading ledger data unless the ledger is selected.
+
+## Controls
+- Define which ledger is used for each external report.
+- Reconcile each report to the trial balance of its ledger.
+- Keep selection parameters with the filed statements.

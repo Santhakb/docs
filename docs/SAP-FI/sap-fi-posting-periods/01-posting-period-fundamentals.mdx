@@ -1,0 +1,52 @@
+---
+title: Posting Period Fundamentals
+description: Meaning and purpose of posting periods
+---
+
+# Posting Period Fundamentals
+
+## Definition
+A **posting period** is a time bucket of a fiscal year (usually a month) in which accounting transactions are recorded. Balances, reports and the closing process are all organized by period.
+
+## Why periods exist
+- Produce monthly, quarterly and annual financial statements.
+- Apply the matching principle (revenue and expense in the right period).
+- Prevent postings into finished periods, which protects reported figures.
+- Give auditors a stable, controlled record.
+
+## Building blocks
+| Block | Role | T-code |
+|---|---|---|
+| Fiscal year variant | Defines the periods of the year, including special periods | OB29 |
+| Assignment to company code | Links the variant to the entity | OB37 |
+| Posting period variant | Decides which periods are open | OBBO, OBBP |
+| Open and close periods | Maintain the open intervals | OB52 |
+| Authorization group | Allows selected users to post into a restricted interval | OB52, PFCG |
+
+## How a posting is checked
+1. The user enters a **posting date**.
+2. The system finds the **fiscal year and period** using the fiscal year variant of the company code.
+3. It checks whether that period is **open** for the account type in the posting period variant.
+4. If the period is closed, it checks whether the user has the authorization group for the second interval.
+5. If all checks pass, the document is posted into that period.
+
+## Other modules with their own period control
+| Module | Control |
+|---|---|
+| MM | Material master period (MMPV, MMRV) |
+| Asset Accounting | Fiscal year and depreciation status |
+| Controlling | Period locks (OKP1) |
+
+All of these must be coordinated so a transaction is not accepted in one module and rejected in another.
+
+## Fiori
+The app **Manage Posting Periods** shows and changes the open periods of a posting period variant.
+
+## Key terms
+| Term | Meaning |
+|---|---|
+| Normal period | Regular period tied to calendar dates (1 to 12) |
+| Special period | Extra period (13 to 16) for year-end adjustments |
+| Period 0 | Holds the balance carryforward |
+| Open period | Postings allowed |
+| Closed period | Postings blocked |

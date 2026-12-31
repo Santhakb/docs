@@ -1,0 +1,54 @@
+---
+title: Payment Terms
+description: Due dates and cash discounts
+---
+
+# Payment Terms
+
+## Purpose
+Payment terms define when an invoice is due and what **cash discount** is available for early payment.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define payment terms | OBB8 |
+| Maintain terms in the BP | BP, company code data |
+
+## Elements
+| Element | Description |
+|---|---|
+| Baseline date | Start of the term: document date, posting date, entry date or fixed day |
+| Cash discount days and percentages | For example 2 percent in 14 days, 1 percent in 20 days |
+| Net days | Final due date |
+| Day limit | Fixed day of the month for the baseline |
+| Installments | Multiple due dates per invoice |
+| Explanation text | Printed on forms |
+
+## Example
+Terms "2/14, net 30" on an invoice dated 1 March:
+- Discount date: 15 March, 2 percent discount
+- Net due date: 31 March
+
+## Cash discount base
+The discount is calculated on the **base amount**, which can include or exclude tax. This is set in the terms and in the tax code settings.
+
+## Accounting for discounts
+When paid within the discount period:
+
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Vendor | 118,000 | |
+| 2 | Bank | | 115,640 |
+| 3 | Cash discount received | | 2,360 |
+
+The tax correction on the discount is posted according to the tax code settings.
+
+## Where terms come from
+1. Purchase order (MM) for PO invoices
+2. Vendor master default for direct invoices
+3. Manual change at posting
+
+## Controls
+- Do not change payment terms on posted invoices without approval.
+- Review the master data defaults after supplier contract changes.
+- Use discount reports to see missed discounts.

@@ -1,0 +1,62 @@
+---
+title: WHT Codes
+description: Withholding tax code creation
+---
+
+# WHT Codes
+
+## Definition
+A **WHT code** belongs to a WHT type and holds the rate and calculation details. The supplier master stores the code that applies to that supplier.
+
+## Relationship
+```mermaid
+flowchart LR
+    A["Country"] --> B["WHT type"]
+    B --> C["WHT code"]
+    C --> D["Rate and validity"]
+    E["Supplier master"] --> B
+    E --> C
+    C --> F["Posting to WHT payable account"]
+```
+
+## Data in a WHT code
+| Field | Meaning |
+|---|---|
+| Code | Short key within the type |
+| Description | Text, such as a section or purpose |
+| Official key | Code used in returns |
+| Base amount percentage | Share of the base on which tax is calculated |
+| Tax rate | Percentage of tax |
+| Posting indicator | Standard posting or no posting for exempt codes |
+| Rate by recipient type | Different rates for companies and individuals |
+| Validity | Date from which the rate applies |
+
+## Examples (illustration)
+| Type | Code | Description | Rate |
+|---|---|---|---|
+| Professional fees | P1 | Companies | 2 percent |
+| Professional fees | P2 | Individuals | 10 percent |
+| Contractors | C1 | Companies | 2 percent |
+| Rent | R1 | Land and buildings | 10 percent |
+| Exempt | E0 | Exempt payments | 0 percent |
+
+These are not real rates. Take current rates from the law.
+
+## Creating codes
+1. Open the IMG for extended WHT and select the country.
+2. Define the WHT type first.
+3. Define the WHT codes for the type, with rate and validity.
+4. Assign the type to the company code.
+5. Define the WHT payable accounts for the type and code.
+6. Assign the type and code to a test supplier and post an invoice.
+
+## Rules
+- Use zero-rate codes for exempt payments so that the document is still reported.
+- Add new rates by validity date and keep history.
+- Do not delete used codes; block them for new use.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Code not offered for the supplier | Not defined for the type or country |
+| Wrong rate | Validity date or recipient type |

@@ -1,0 +1,55 @@
+---
+title: Tax Procedure
+description: How SAP calculates taxes
+---
+
+# Tax Procedure
+
+## Definition
+A **tax procedure** (calculation procedure) is a schema that defines the steps to calculate tax: base amount, tax conditions and totals. It is assigned to a country, so all tax codes of that country use it.
+
+## Structure of a procedure
+| Step | Content |
+|---|---|
+| Base | Net or gross amount on which tax is calculated |
+| Condition types | One for each tax component |
+| Reference steps | Which earlier step the percentage applies to |
+| Account keys | Process keys that find the tax account |
+| Subtotals | Totals used in reports or for non-deductible parts |
+
+## Example (simplified)
+| Step | Condition type | Description | From step |
+|---|---|---|---|
+| 100 | BASB | Base amount | |
+| 110 | Output tax | Percentage of the base | 100 |
+| 120 | Input tax | Percentage of the base | 100 |
+| 130 | Non-deductible | Share of input tax | 100 |
+
+Delivered procedures differ by country. For example, a US procedure uses jurisdiction-based conditions, European countries use VAT conditions, and the India procedure uses several conditions for central, state, union territory and integrated tax.
+
+## Assignment
+| Activity | Where |
+|---|---|
+| Assign the country to the calculation procedure | IMG, Financial Accounting Global Settings, Tax on Sales and Purchases, Basic Settings (typically OBBG) |
+| Maintain the procedure and condition types | Same area of the IMG |
+| Tax codes | FTXP, by country |
+
+## Process keys
+Each condition type is linked to a **process key** (transaction key), which is used in account determination:
+| Key | Use |
+|---|---|
+| Output tax key | Tax payable on sales |
+| Input tax key | Tax recoverable on purchases |
+| Non-deductible tax key | Tax not recoverable, posted to expense or asset |
+| Reverse charge keys | Country specific, for recipient accounted tax |
+
+## Design rules
+- Use the delivered procedure and adapt it only when needed.
+- Keep one procedure per country.
+- Test changes with all tax codes and posting scenarios.
+
+## Common issues
+| Message idea | Cause |
+|---|---|
+| No tax procedure for country | Country not assigned |
+| Condition type has no account | Process key missing in account determination |

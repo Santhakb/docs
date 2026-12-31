@@ -1,0 +1,42 @@
+---
+title: Operating COA
+description: Chart of accounts for daily accounting transactions
+---
+
+# Operating COA
+
+## Definition
+The **operating chart of accounts** is the chart assigned to the company code and used for daily postings in FI and CO.
+
+## Characteristics
+- Every company code must have exactly one operating chart.
+- Several company codes can share the same operating chart.
+- All G/L accounts used in posting must exist in this chart and be created in the company code.
+- It also holds the cost elements used by Controlling.
+
+## Typical contents
+| Account area | Content |
+|---|---|
+| Balance sheet | Fixed assets, inventory, receivables, cash and bank, payables, loans, equity |
+| P&L | Revenue, cost of goods sold, personnel, administration, selling, financial items, tax |
+| Special | Reconciliation accounts, clearing accounts, GR/IR, tax accounts, exchange difference accounts |
+
+## Setup
+1. Define chart of accounts in **OB13**.
+2. Define account groups (**OBD4**) and number ranges (**OBAR**).
+3. Create G/L accounts at chart level, then extend to company codes (**FS00**).
+4. Assign the chart to the company code (**OB62**).
+5. Assign the chart to the controlling area (**OKKP**).
+
+## Design recommendations
+- Keep the number of accounts manageable; use CO (cost centers, profit centers) for detail instead of creating many accounts.
+- Use one global operating chart across the group where possible.
+- Keep reconciliation, tax and clearing accounts in clear, reserved ranges.
+- Apply naming rules so that account texts are consistent.
+
+## Operating COA and reporting
+Reports and financial statement versions are built on operating accounts. Group or country views are produced through the alternative account numbers or through mapping.
+
+## Common issues
+- Account exists at chart level but is not created in the company code, so postings fail.
+- Controlling area and company code use different charts of accounts.

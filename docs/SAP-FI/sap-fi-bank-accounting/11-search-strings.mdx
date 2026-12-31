@@ -1,0 +1,52 @@
+---
+title: Search Strings
+description: Identifying statement transactions
+---
+
+# Search Strings
+
+## Purpose
+Search strings are patterns that the interpretation algorithm looks for in the **note to payee** and reference fields of a bank statement line. They help identify the customer, the vendor, the invoice number or the business transaction.
+
+## Where they are used
+| Use | Example |
+|---|---|
+| Document number | Find the invoice number in the payment reference text |
+| Customer or vendor | Find the partner by account number or reference |
+| Bank account | Find the partner by the account of the payer |
+| Payment run reference | Match outgoing payments by run identification |
+| Transaction type | Detect fees or interest by keyword |
+
+## How they work
+1. The algorithm reads the free text of the statement line.
+2. It searches for the configured strings and extracts the value that follows.
+3. It looks up the value (for example an invoice number) in open items.
+4. If it finds a match, it clears the item; if not, the item goes to post-processing.
+
+## Example
+| Statement text | Search string | Result |
+|---|---|---|
+| PAYMENT FOR INV 1800012345 | INV | Extracts 1800012345 and finds the invoice |
+| REF 100234 CUSTOMER NAME | REF | Extracts the customer number |
+| BANK CHARGES MARCH | CHARGES | Posts to the bank charges rule |
+
+## Maintenance
+| Step | Description |
+|---|---|
+| Define the search string | Text pattern and the field it targets |
+| Link to an algorithm | Which interpretation method uses it |
+| Define the allowed values | Customer, vendor, document number, reference |
+| Test with real lines | Use samples of payments from the bank |
+
+## Good practices
+- Ask customers to include invoice numbers in a consistent format.
+- Use a customer-specific reference or virtual account number where the bank supports it.
+- Keep the list of strings small and precise.
+- Review unmatched items regularly to find new patterns.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Strings match too many documents | Pattern is too general |
+| Reference truncated by the bank | Increase the matching length or use another field |
+| Several invoices in one line | Use multiple references or manual allocation |

@@ -1,0 +1,49 @@
+---
+title: Cash Management
+description: Monitoring liquidity
+---
+
+# Cash Management
+
+## Purpose
+Cash management shows where the company's cash is today and how it will move: the **cash position** and the **liquidity forecast**.
+
+## Data sources
+| Source | Used for |
+|---|---|
+| Bank statements | Actual balances and transactions |
+| Open vendor items | Expected payments by due date |
+| Open customer items | Expected receipts by due date |
+| Purchase orders and sales orders | Planned flows, where included |
+| Manual planning items | Known one-time events |
+| Bank account data | Balances per bank account and currency |
+
+## Key functions
+| Function | Description |
+|---|---|
+| Cash position | Current balances and expected flows by bank and currency |
+| Liquidity forecast | Future cash by period using planned flows |
+| Cash flow analysis | Historic and forecast flows by category |
+| Bank account overview | Balances and recent statements |
+| Intraday information | Optional use of intraday statements |
+
+## Fiori
+Apps for cash position, forecast and analysis are available in S/4HANA Cash Management. The scope depends on the release and edition, so check the apps in your launchpad.
+
+## Link to AP and AR
+- Aging reports and due dates in AP and AR drive the forecast.
+- Payment terms and discount strategy affect timing.
+- Disputes and blocks reduce the reliability of expected receipts.
+
+## Practices
+| Practice | Benefit |
+|---|---|
+| Daily review of cash position | Avoids overdrafts |
+| Weekly forecast review | Plans funding and investments |
+| Reconcile forecast to actuals | Improves accuracy |
+| Group cash accounts by purpose | Easier management |
+
+## Controls
+- Restrict access to bank balances.
+- Keep forecast assumptions documented.
+- Report forecast errors by category.

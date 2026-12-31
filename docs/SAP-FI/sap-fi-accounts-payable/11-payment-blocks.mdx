@@ -1,0 +1,55 @@
+---
+title: Payment Blocks
+description: Prevent selected payments
+---
+
+# Payment Blocks
+
+## Purpose
+A payment block prevents an invoice or a supplier from being paid, for example during a dispute or an approval.
+
+## Levels
+| Level | Where it is set |
+|---|---|
+| Line item | In the invoice item, or later with FB02 |
+| Vendor | BP company code data (payment block) |
+| Payment method | Not allowed in the company code or country |
+| Logistics block | Invoice verification blocks (price or quantity variances) |
+
+## Block keys
+| Key | Meaning |
+|---|---|
+| Blank | Not blocked |
+| A | Blocked for payment |
+| B | Blocked for payment (another reason, if configured) |
+| R | Invoice verification block |
+| Asterisk | Skip account, the vendor is excluded from the payment proposal |
+
+Define keys with **OB27**. Each key can be marked as changeable in the payment proposal.
+
+## Releasing blocks
+| Case | Tool |
+|---|---|
+| Blocked line items | FB02 to change the block key, or the payment proposal edit |
+| Invoices blocked by MM | MRBR to release blocked invoices |
+| Vendor block | Change the BP data |
+
+## Payment proposal
+In the proposal, users can see blocked items and, where the block key permits, release them for the run.
+
+## Typical use cases
+| Case | Action |
+|---|---|
+| Disputed quantity or price | R block from invoice verification |
+| Awaiting approval | Manual block by key A |
+| Supplier bank details being verified | Vendor level block |
+| Legal hold | Vendor and item blocks |
+
+## Controls
+- Restrict who can release blocks.
+- Report on aged blocked items every week.
+- Document the reason in the item text.
+- Do not use blocks to avoid correct process (for example to hide cash needs).
+
+## Reports
+Line item reports can show the payment block field; MRBR lists logistics blocks.

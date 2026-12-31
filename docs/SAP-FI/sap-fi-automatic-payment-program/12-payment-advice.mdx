@@ -1,0 +1,46 @@
+---
+title: Payment Advice
+description: Supplier payment communication
+---
+
+# Payment Advice
+
+## Purpose
+A **payment advice** (remittance advice) tells the supplier which invoices a payment covers, so they can apply the cash correctly.
+
+## Content
+| Item | Description |
+|---|---|
+| Payment amount and date | Total, currency, value date |
+| Bank details | Paying bank and the supplier account |
+| Invoice list | Invoice numbers, dates, amounts |
+| Deductions | Credit memos, cash discount, withholding tax |
+| Contact data | Payables department details |
+
+## Creation in the payment program
+- A **payment advice form** is assigned in the configuration of the paying company code or payment method.
+- The advice is created with the payment medium step.
+- Output can be print, e-mail or the output management service of S/4HANA.
+
+## E-mail
+For e-mail advice, maintain the supplier's e-mail address and the communication preference in the Business Partner. Check the sender address and the text template.
+
+## Example advice lines
+| Invoice | Gross | Discount | Net paid |
+|---|---|---|---|
+| INV-1001 | 118,000 | 2,360 | 115,640 |
+| CM-2001 | -10,000 | | -10,000 |
+| Total | | | 105,640 |
+
+## Controls
+- Send advices only for approved payments.
+- Check that language and legal text fit the supplier country.
+- Keep copies for audit and dispute handling.
+- Handle returned e-mails and address errors.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No advice produced | No form assigned or output setting off |
+| Advice sent to the wrong address | Outdated master data |
+| Missing deductions | Form does not read withholding or discount fields |

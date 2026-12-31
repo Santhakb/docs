@@ -1,0 +1,49 @@
+---
+title: Payment Reversals
+description: Handling failed or cancelled payments
+---
+
+# Payment Reversals
+
+## When needed
+| Case | Example |
+|---|---|
+| Payment never sent | File error or payment cancelled before sending |
+| Bank rejected the payment | Wrong account number, closed account |
+| Cheque voided or lost | Cheque not presented |
+| Duplicate payment detected | Same invoice paid twice |
+
+## Reversing a payment document
+1. Use **FBRA** (Reset Cleared Items) and choose **Reset and reverse document**.
+2. This cancels the clearing and reverses the payment document in one step.
+3. The invoice and credit memos become open again.
+4. If the payment was posted in a closed period, use a posting date in an open period.
+
+Alternatively, reset the clearing first and reverse with FB08.
+
+## Cheques
+| Case | Transaction |
+|---|---|
+| Void an unused cheque | FCH3 |
+| Reverse a cheque payment | FCH8 |
+| Display cheque register | FCH1 |
+
+## Rejected bank transfers
+When the bank returns the payment through the statement, the bank statement posting rules create a return posting. Then reverse or reset the original payment so the invoice reopens.
+
+## After reversal
+- Correct the cause (bank data, payment method, block).
+- Include the items in the next payment run, or create a manual payment.
+- Update the payment advice if one was sent.
+
+## Accounting effect
+| Step | Posting |
+|---|---|
+| Original payment | Dr Vendor / Cr Bank clearing |
+| Reversal | Dr Bank clearing / Cr Vendor |
+
+## Controls
+- Reversal authorization restricted and reviewed.
+- Log of reversals with reason and approval.
+- Monitor repeated rejections for the same supplier.
+- Reconcile the bank clearing account after reversals.

@@ -1,0 +1,61 @@
+---
+title: Assessments
+description: Allocating costs using assessment cycles
+---
+
+# Assessments
+
+## Concept
+An **assessment** allocates the total cost of a sender to receivers with one **secondary cost element**. The receiver sees the assessed amount, not the original cost types.
+
+## Transactions
+| Activity | T-code |
+|---|---|
+| Create, change and display cycle | KSU1, KSU2, KSU3 |
+| Execute assessment | KSU5 |
+| Reverse | KSU5 with the reverse option |
+
+## Cycle structure
+```mermaid
+flowchart TD
+    A["Cycle IT-ASSESS"] --> B["Segment 1"]
+    B --> C["Sender: cost center IT"]
+    B --> D["Receivers: Sales, Production, Admin"]
+    B --> E["Tracing factor: statistical key figure headcount"]
+    B --> F["Secondary cost element 42 Assessment IT"]
+```
+
+## Tracing factors
+| Factor | Meaning |
+|---|---|
+| Fixed amounts | Specific amounts to each receiver |
+| Fixed percentages | Fixed shares |
+| Variable portions | Statistical key figures or posted values |
+| Actual postings | Based on actual cost or activity |
+
+## Example
+IT costs of 120,000 assessed on headcount: Sales 30, Production 20, Admin 10.
+| Receiver | Headcount | Share | Assessed |
+|---|---|---|---|
+| Sales | 30 | 50 percent | 60,000 |
+| Production | 20 | 33.33 percent | 40,000 |
+| Admin | 10 | 16.67 percent | 20,000 |
+| Total | 60 | 100 percent | 120,000 |
+
+## Posting
+| Account | Debit | Credit |
+|---|---|---|
+| Receivers (assessment cost element) | 120,000 | |
+| Sender IT (assessment cost element) | | 120,000 |
+
+## Good practices
+- Use one cycle per allocation purpose.
+- Document the basis and update statistical key figures before the run.
+- Test with a simulation first.
+- Run all cycles in a fixed sequence.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Zero allocation | Missing key figures |
+| Sender not fully cleared | Cycle uses a limited cost element group |

@@ -1,0 +1,52 @@
+---
+title: Field Status
+description: Control account entry fields during document posting
+---
+
+# Field Status
+
+## Concept
+Field status determines which fields appear on the document entry screen, and whether they are **required**, **optional**, **display only** or **hidden**.
+
+## Sources of field control
+Field status is a combination of:
+1. **Field status group** assigned to the G/L account (company code data, Create/bank/interest tab).
+2. **Posting key** field status.
+3. **Transaction-specific** (some functions override).
+
+If settings conflict, the stricter rule wins in this order: hidden over display, and required over optional.
+
+## Field status variant and groups
+| Activity | T-code |
+|---|---|
+| Define field status variants and groups | OBC4 |
+| Assign field status variant to company code | OBC5 |
+| Posting key field status | OB41 |
+
+- A **field status variant** is a set of field status groups and is assigned to one or more company codes.
+- A **field status group** is a set of field settings, for example for bank accounts, expense accounts or tax accounts.
+
+## Typical groups
+| Group | Example settings |
+|---|---|
+| Expense accounts | Cost center required, text optional |
+| Revenue accounts | Profit center or order optional |
+| Bank accounts | Assignment required, value date optional |
+| Tax accounts | Tax code suppressed, reference optional |
+| Reconciliation accounts | Most fields display only |
+
+## Field status options
+| Option | Behavior |
+|---|---|
+| Suppress | Field not shown |
+| Required entry | Field must be filled |
+| Optional entry | Field can be filled |
+| Display | Shown, cannot be changed |
+
+## Common issues
+- "Field xxx is a required entry": group requires it; fill the field or change the group.
+- Field not visible: suppressed by the account's group or the posting key.
+- Cost center not offered: G/L account is a balance sheet account or group suppresses it.
+
+## Related file
+See Field Status in the Document Control section for posting-key and variant details.

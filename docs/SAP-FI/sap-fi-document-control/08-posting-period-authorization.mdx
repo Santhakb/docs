@@ -1,0 +1,47 @@
+---
+title: Posting Period Authorization
+description: Controlled posting access to periods
+---
+
+# Posting Period Authorization
+
+## Purpose
+Posting period authorization lets a limited group of users post into periods that are closed for everyone else. Typical use: finance controllers making corrections after closing.
+
+## How it works
+In OB52, each row has two intervals. The second interval carries an **authorization group**. Users can post into it only if their role contains the matching group in the authorization object.
+
+| Element | Description |
+|---|---|
+| Interval 1 | Open for all users |
+| Interval 2 | Open only for users with the authorization group |
+| Authorization group | Code (for example 0001) entered in the interval 2 row |
+| Authorization object | **F_BKPF_BUP** with fields company code, authorization group, activity |
+
+## Setup steps
+1. Decide the authorization group key (for example CLS for closing).
+2. In OB52 enter the group and the period range for interval 2.
+3. Create or adjust the role in PFCG with object F_BKPF_BUP, activity 01 (create), the company code and the group.
+4. Assign the role to the finance close users.
+5. Test with a user in the group and a user without.
+
+## Other related authorization objects
+| Object | Use |
+|---|---|
+| F_BKPF_BUK | Posting by company code |
+| F_BKPF_BLA | Posting by document type |
+| F_BKPF_KOA | Posting by account type |
+| F_BKPF_GSB | Posting by business area |
+| F_SKA1_BUK | G/L master by company code |
+
+## Best practices
+- Grant access only for the time of the close and remove it afterward.
+- Review who holds the authorization every quarter.
+- Log changes of OB52 and role assignments for audit.
+- Combine with approval workflows for postings in closed periods.
+
+## Error messages
+| Message | Meaning |
+|---|---|
+| Posting period not open | The period is closed for the user, including interval 2 |
+| No authorization for posting in the period | User lacks F_BKPF_BUP |

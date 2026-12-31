@@ -1,0 +1,55 @@
+---
+title: Reconciliation
+description: Comparing accounting views
+---
+
+# Reconciliation
+
+## Aim
+Explain every difference between ledgers: from the profit under the leading principle to the profit under the other principle.
+
+## Approach
+1. Run the trial balance for each ledger with the same period and currency type.
+2. Compare account by account and note the differences.
+3. List ledger-specific documents using the ledger group filter.
+4. Add the differences from depreciation areas and valuation areas.
+5. Build a bridge from the one result to the other.
+6. Document and approve the bridge.
+
+## Example bridge
+| Item | Amount |
+|---|---|
+| Profit under the leading ledger (IFRS) | 900,000 |
+| Additional depreciation under local GAAP | -150,000 |
+| Additional provision under local GAAP | -25,000 |
+| Profit under the non-leading ledger (local GAAP) | 725,000 |
+
+```mermaid
+flowchart LR
+    A["Profit IFRS 900,000"] --> B["Depreciation difference minus 150,000"]
+    B --> C["Provision difference minus 25,000"]
+    C --> D["Profit local GAAP 725,000"]
+```
+
+## Sources of differences
+| Source | How to find it |
+|---|---|
+| Ledger-specific postings | Document list filtered by ledger group |
+| Depreciation areas | Asset reports and depreciation run by area |
+| Foreign currency valuation | Valuation logs by area |
+| Different fiscal year or periods | Period selections by ledger |
+| Different currency types | Currency types of each ledger |
+
+## Balance sheet reconciliation
+Compare balance sheet accounts as well. Differences in assets and provisions should match the P&L differences, cumulatively.
+
+## Tools
+Fiori Trial Balance with two ledgers, Display Line Items in General Ledger filtered by ledger, asset reconciliation (ABST2) for each area, and valuation logs.
+
+## Frequency
+Monthly for active ledgers, and before external reports. Keep the same format each time.
+
+## Controls
+- Preparer and reviewer are different people.
+- Unexplained differences are escalated before closing.
+- Year-end: the bridge supports the local statutory disclosures.

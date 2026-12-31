@@ -1,0 +1,42 @@
+---
+title: P&L Accounts
+description: Revenue and expense accounts
+---
+
+# P&L Accounts
+
+## Definition
+P&L accounts record income and expenses of a fiscal year. At year-end their balances are transferred to the retained earnings account and the new year starts at zero.
+
+## Categories
+| Category | Normal balance | Examples |
+|---|---|---|
+| Revenue | Credit | Domestic sales, export sales, service revenue, interest income, exchange gains |
+| Cost of goods sold | Debit | Material consumption, change in stock, freight in |
+| Operating expenses | Debit | Salaries, rent, utilities, depreciation, travel, marketing |
+| Financial and other | Debit or credit | Interest expense, bank charges, exchange losses, tax expense |
+
+## Master data settings
+| Setting | Typical value |
+|---|---|
+| G/L account type | Primary Costs or Revenue, or Non-Operating Expense or Income |
+| P&L statement account type | Required, links the account to retained earnings |
+| Field status group | Cost center, profit center, order as required |
+| Tax category | Input or output tax as relevant |
+| Open item management | Off |
+
+## Account assignment
+For primary cost elements the document requires a **CO object** (cost center, internal order, WBS element). Revenue accounts can use profit center or sales order. The Universal Journal stores the account assignment in the same line item.
+
+## Reporting dimensions
+- By cost center, profit center, segment, functional area
+- By ledger and currency
+- Comparison by period or year
+
+## Year-end
+The balance carryforward program transfers the net P&L balance to the retained earnings account defined for the P&L statement account type.
+
+## Good practices
+- Do not create new accounts when a cost center or profit center can give the detail.
+- Keep revenue accounts separated by revenue type and, where needed, by domestic and export.
+- Keep secondary cost elements separate from FI P&L accounts.

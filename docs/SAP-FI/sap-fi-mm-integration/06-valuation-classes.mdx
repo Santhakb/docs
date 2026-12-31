@@ -1,0 +1,55 @@
+---
+title: Valuation Classes
+description: Material valuation and account determination
+---
+
+# Valuation Classes
+
+## Definition
+The **valuation class** is a field in the accounting view of the material master. It links a material to the G/L accounts used in automatic postings.
+
+## Role
+```mermaid
+flowchart LR
+    A["Material master"] --> B["Valuation class 3000"]
+    B --> C["Automatic account determination"]
+    C --> D["Inventory account for BSX"]
+    C --> E["GR/IR account for WRX"]
+    C --> F["Price difference account for PRD"]
+```
+
+## Examples (sample values from SAP, adapt to your design)
+| Valuation class | Typical use |
+|---|---|
+| 3000 | Raw materials |
+| 3100 | Trading goods |
+| 7900 | Semi-finished products |
+| 7920 | Finished products |
+| 3040 | Spare parts or operating supplies |
+| 3200 | Services or non-stock items (depends on setup) |
+
+## Where it is used
+| Place | Use |
+|---|---|
+| Material master | Valuation class assigned to each material |
+| OBYC | Accounts defined by class and transaction key |
+| Reports | Stock values by class and account |
+
+## Rules
+- A material's valuation class must belong to the **account category reference** of its material type.
+- Each valuation class normally uses its own inventory account, so balance sheet reporting works by class.
+- Changing the class of a material with stock is restricted and needs a controlled process (a transfer or revaluation).
+
+## Design guidelines
+| Guideline | Reason |
+|---|---|
+| Group materials by accounting treatment | Fewer classes |
+| Keep raw, semi-finished and finished goods apart | Statutory presentation |
+| Reserve classes for non-stock and services | Clean separation |
+| Document the class to account mapping | Audit and support |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Class not allowed for the material | Not in the account category reference |
+| Wrong account in postings | Wrong class in the master |

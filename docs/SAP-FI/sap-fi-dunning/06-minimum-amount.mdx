@@ -1,0 +1,61 @@
+---
+title: Minimum Amount
+description: Minimum overdue amount
+---
+
+# Minimum Amount
+
+## Concept
+The **minimum amount** avoids dunning for small overdue balances. If the overdue total is below the minimum, no notice is produced.
+
+## Settings in the procedure
+| Setting | Meaning |
+|---|---|
+| Minimum amount of a dunning notice | Overdue balance needed for a notice, by currency |
+| Minimum amount for interest | Interest below this amount is not shown |
+| Minimum percentage for interest | Interest is calculated only if a percentage condition is met |
+| Minimum amount for charges | Charges apply only above this value |
+
+All are in the dunning procedure (FBMP) and are defined for each currency.
+
+## Check in the run
+```mermaid
+flowchart TD
+    A["Overdue items of customer"] --> B["Sum overdue amount in currency"]
+    B --> C{"Above minimum amount?"}
+    C -->|No| D["Customer not dunned"]
+    C -->|Yes| E["Continue with level and interval checks"]
+```
+
+## Example
+Minimum amount 500.
+| Customer | Overdue | Result |
+|---|---|---|
+| A | 450 | Not dunned |
+| B | 520 | Dunned |
+| C | 300 and 250 | Total 550, dunned |
+
+## Per currency
+Minimum amounts are set for each currency, so a foreign currency customer is tested in its own currency.
+
+## Considerations
+- The minimum should cover the cost of dunning and the policy for small balances.
+- Small balances can be handled by periodic account statements or write-offs.
+- Do not let small overdue items accumulate for a long time. Review them in aging.
+
+## Interaction with other settings
+| Setting | Effect |
+|---|---|
+| Grace period | Determines which items are counted as overdue |
+| Interval | Controls repetition |
+| Dunning block | Excludes items from the total |
+
+## Controls
+- Review small overdue balances every quarter.
+- Report the total of balances below the minimum.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Customer with overdue invoice not dunned | Below the minimum amount |
+| Different results by currency | Minimum defined only for local currency |

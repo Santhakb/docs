@@ -1,0 +1,47 @@
+---
+title: Ledger Accounting
+description: Leading and non-leading ledgers in G/L posting
+---
+
+# Ledger Accounting
+
+## Concept
+In S/4HANA all ledgers sit in the Universal Journal. Each posting is written to the **leading ledger** and, by default, to all **non-leading ledgers** of the company code.
+
+| Ledger | Use |
+|---|---|
+| Leading ledger (0L) | Group accounting principle (for example IFRS), integrates with CO, MM, SD, AA |
+| Non-leading ledger | Parallel accounting for local GAAP or tax |
+| Extension ledger | Additional adjustment layer on top of a base ledger |
+
+## Ledger groups
+A **ledger group** is a set of ledgers. When posting, select the ledger group to decide which ledgers receive the posting:
+- Blank means all ledgers.
+- A specific group means only its ledgers.
+
+## Ledger-specific postings
+| Transaction | Purpose |
+|---|---|
+| FB50L | Enter G/L posting for a ledger group |
+| Fiori | Post General Journal Entries with ledger group field |
+
+Use cases:
+- Adjustments required only under local GAAP.
+- Different depreciation or valuation per accounting principle (asset areas, FX valuation per ledger).
+- Corrections to one ledger without affecting others.
+
+## Accounting principle
+Each ledger is linked to an accounting principle (IFRS, US GAAP, local GAAP) that decides which depreciation areas and valuation methods apply.
+
+## Reporting
+Select the ledger in:
+- Trial Balance
+- Display Line Items in General Ledger (FAGLL03)
+- Financial statements
+
+## Controls
+- Reconcile ledgers at period end; differences should be explained by ledger-specific adjustments.
+- Close periods for each ledger where fiscal year variants differ.
+- Keep documentation of every ledger-specific posting.
+
+See the Parallel Accounting and Ledger Architecture sections for configuration details.

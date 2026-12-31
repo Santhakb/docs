@@ -1,0 +1,39 @@
+---
+title: Country COA
+description: Country-specific statutory requirements
+---
+
+# Country COA
+
+## Definition
+A **country chart of accounts** (also called an **alternative chart of accounts**) is an additional chart that follows a country's legal requirements. It lets a company code use the operating chart for daily work while still producing statutory reports using local account numbers.
+
+## How it works
+- The country-specific account number is stored in each account's company code data in the field **Alternative account number**.
+- Users can enter postings using either the operating account number or the alternative number (when the setting is on).
+- Statutory reports and local financial statements can show the alternative number.
+
+## When to use
+| Situation | Use |
+|---|---|
+| Local law prescribes fixed account numbers | Country chart |
+| A subsidiary must file local statutory accounts | Country chart |
+| Group uses one chart but local reporting differs | Country chart for local only |
+
+## Standard country charts
+SAP delivers charts such as **CAUS** (USA), **CAIN** (India), **CAGB** (UK) and **CADE** (Germany).
+
+## Setup
+1. Define the country chart in **OB13**.
+2. Enter alternative account numbers in G/L account master data (company code level).
+3. Set up statutory financial statement versions that use the alternative numbers where needed.
+
+## Operating vs country chart
+| Aspect | Operating | Country |
+|---|---|---|
+| Used for | Daily postings | Local statutory reporting |
+| Mandatory | Yes | No |
+| Account link | Primary account | Alternative account number |
+
+## India example
+Companies reporting under Schedule III of the Companies Act typically reproduce the statutory layout through the financial statement version rather than by renumbering all accounts.

@@ -1,0 +1,57 @@
+---
+title: Payment Reconciliation
+description: Match payment and bank information
+---
+
+# Payment Reconciliation
+
+## Aim
+Match each payment instruction to the bank's execution and to the entry in the bank statement, so that clearing accounts are cleared and every payment is accounted for.
+
+## Reconciliation chain
+```mermaid
+flowchart LR
+    A["Payment request and document"] --> B["Payment instruction pain.001"]
+    B --> C["Bank status pain.002"]
+    C --> D["Notification camt.054"]
+    D --> E["Statement camt.053"]
+    E --> F["Clearing account cleared"]
+```
+
+## Matching keys
+| Key | Source |
+|---|---|
+| End-to-end identification | In pain.001 and returned in the statement |
+| Instruction identification | Set by the company |
+| Message or batch identification | For batch debits |
+| Payment document number | In the remittance information |
+| Amount, currency and date | Fallback |
+
+## Typical cases
+| Case | Matching |
+|---|---|
+| Single payments | Match by end-to-end id |
+| Batch booking | One statement line for many payments, match the batch total |
+| Partial execution | Some payments rejected, the batch total differs |
+| Returns | Credit lines linked to the original payment |
+
+## Statement processing
+The electronic bank statement clears the outgoing clearing account, using the reference from the payment. See the Electronic Bank Statement section.
+
+## Exceptions
+| Exception | Action |
+|---|---|
+| Payment sent, no booking after the expected time | Contact the bank, check status |
+| Booking without payment | Investigate, possible bank-initiated or error |
+| Amount difference | Charges, exchange rate or partial payment |
+
+## Controls
+- Daily review of unreconciled payments.
+- Aging of items on the outgoing clearing account.
+- Sign-off of the reconciliation each month.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Batch not matched | Bank uses own reference |
+| Duplicate matches | Same end-to-end id used twice |

@@ -1,0 +1,50 @@
+---
+title: SAP FI Overview
+description: Purpose, functions and scope of SAP Financial Accounting
+---
+
+# SAP FI Overview
+
+## Purpose
+SAP Financial Accounting (FI) records all external-facing financial transactions of a legal entity and produces statutory financial statements (Balance Sheet, Profit and Loss). It supports compliance with IFRS, US GAAP and local GAAP.
+
+FI focuses on **external reporting**. Controlling (CO) focuses on **internal management reporting**.
+
+## Core functions
+| Function | What it does |
+|---|---|
+| General Ledger (G/L) | Central record of all accounting transactions |
+| Accounts Payable (AP) | Vendor invoices, credit memos, payments |
+| Accounts Receivable (AR) | Customer invoices, receipts, dunning |
+| Asset Accounting (AA) | Fixed assets from acquisition to retirement, depreciation |
+| Bank Accounting | House banks, bank statements, cash handling |
+| Tax | Input and output tax, withholding tax |
+| Closing | Period-end valuation, accruals, year-end carry forward |
+| Group Reporting | Consolidation of group entities |
+
+## Scope of FI in S/4HANA
+- Universal Journal replaces many separate ledgers and totals tables.
+- Parallel accounting through multiple ledgers (leading and non-leading).
+- Real-time Fiori analytics, drill down from KPI to journal entry.
+- Central Finance and Group Reporting for multi-system landscapes.
+
+## FI vs CO
+| FI | CO |
+|---|---|
+| External reporting | Internal reporting |
+| Legal requirements | Management decisions |
+| Company code level | Controlling area level |
+| Balance Sheet, P&L | Cost centers, orders, profitability |
+
+## Integration with other modules
+- **MM** (Materials Management): inventory and GR/IR postings
+- **SD** (Sales and Distribution): billing creates revenue and receivable
+- **CO**: expenses assigned to cost centers
+- **PP**, **PM**, **PS**: production, maintenance and project costs
+- **HR / HCM**: payroll postings
+
+## Typical FI team roles
+- FI functional consultant (configuration and process design)
+- Finance key user (day-to-day posting)
+- Controller / accountant (review and closing)
+- Auditor (read-only access and evidence)

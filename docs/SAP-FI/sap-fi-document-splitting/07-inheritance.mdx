@@ -1,0 +1,52 @@
+---
+title: Inheritance
+description: Deriving characteristics from related items
+---
+
+# Inheritance
+
+## Concept
+With **inheritance**, a line item that has no value for a splitting characteristic takes it from related lines of the same document.
+
+## Example
+Vendor invoice with expense lines on profit center A and B:
+- The vendor line has no profit center.
+- The system **inherits** A and B from the expense lines and splits the vendor line accordingly.
+
+## How it works
+```mermaid
+flowchart LR
+    A["Expense line PC A 100,000"] --> C["Inheritance"]
+    B["Expense line PC B 50,000"] --> C
+    C --> D["Vendor line split to PC A 118,000"]
+    C --> E["Vendor line split to PC B 59,000"]
+    C --> F["Tax lines split in proportion"]
+```
+
+## When inheritance applies
+| Situation | Behavior |
+|---|---|
+| One base value | The line takes that value |
+| Several base values | The line is split in proportion to the base amounts |
+| No base value | The default account assignment is used |
+
+## Which characteristics are inherited
+Defined in the splitting rule. Typically profit center and segment. If the segment is derived from the profit center, the segment follows automatically.
+
+## Inheritance and manual entry
+A user can enter a characteristic on a line item. Manual entry takes precedence, and other lines are then split relative to it.
+
+## Advantages
+- Users do not need to fill characteristics on subledger and tax lines.
+- Balance sheet items stay consistent with expense and revenue lines.
+
+## Pitfalls
+| Pitfall | Effect |
+|---|---|
+| Expenses without profit center | Nothing to inherit |
+| Proportions not what the business expects | Review the base item category |
+| Mixed currencies | Check the rounding of the split lines |
+
+## Good practices
+- Make the profit center derivation on expense and revenue lines reliable.
+- Test inheritance with invoices having several account assignments.

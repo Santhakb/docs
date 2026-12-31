@@ -1,0 +1,49 @@
+---
+title: Payment Proposal
+description: Reviewing invoices before payment
+---
+
+# Payment Proposal
+
+## Purpose
+The proposal shows which items the program would pay and how. **Nothing is posted** at this stage, so the proposal is the safe place to review and correct.
+
+## Creating the proposal
+1. In F110 enter the run date and identification and maintain the parameters.
+2. Choose **Proposal** and schedule it.
+3. Wait for the status "Payment proposal has been created".
+
+## What the proposal contains
+| Part | Content |
+|---|---|
+| Payment list | Suppliers and the payments the program would create, with items, methods and banks |
+| Exception list | Items or suppliers not paid, with the reason |
+| Log | Messages of the run, and additional log if selected |
+
+## Editing the proposal
+| Action | Effect |
+|---|---|
+| Block an item or supplier | Removes it from the run |
+| Release a block (if the key allows) | Includes the item |
+| Change payment method | Uses another method for the item |
+| Change house bank | Overrides bank determination |
+| Change cash discount or due date | Where allowed |
+| Delete the proposal | Start again with new parameters |
+
+## Review checklist
+- Total amount and number of payments are reasonable.
+- No unusually large payments or new suppliers.
+- Cash discounts are taken where expected.
+- Blocked and disputed items are excluded.
+- Bank balances support the total by bank.
+- Foreign currency payments have valid rates and bank data.
+
+## Approval
+Many companies require approval of the payment list before the payment run. Keep the approval evidence with the run identification.
+
+## Common actions after review
+| Finding | Action |
+|---|---|
+| Missing bank details | Correct master data and recreate the proposal |
+| Wrong payment method | Change in the proposal or master data |
+| Item should not be paid | Block it |

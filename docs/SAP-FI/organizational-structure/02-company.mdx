@@ -1,0 +1,41 @@
+---
+title: Company
+description: Corporate group representation
+---
+
+# Company
+
+## Definition
+A **company** is an organizational unit used for **consolidation** in legal terms. It groups one or more company codes that belong to the same legal or reporting entity.
+
+## Purpose
+- Represents a legal entity or subsidiary in the group structure.
+- Used as the **trading partner** for intercompany transactions and eliminations.
+- Provides the unit for consolidated financial statements in Group Reporting.
+
+## Relationship with company code
+| Company | Company code |
+|---|---|
+| Consolidation unit | Accounting unit |
+| One company can have many company codes | A company code is assigned to exactly one company |
+| Holds the **company ID** (trading partner) | Holds the ledger posting data |
+
+Example: Company `1000 ABC Group` includes company codes `1010 ABC India`, `1020 ABC UK`.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define company | OX15 |
+| Assign company code to company | OX16 |
+
+Fields on the company: company ID (up to 6 characters, used as trading partner), name, address, language and currency.
+
+## Intercompany use
+- Customer and supplier master data for related parties get the **trading partner** (company ID).
+- Intercompany postings carry the trading partner so balances can be matched and eliminated.
+- Without a company ID, intercompany elimination in group reports is not possible.
+
+## Key points
+- A company code can belong to only one company.
+- A company has its own currency for consolidation (group currency reference).
+- Many implementations use one company per legal entity and one company code for each entity to keep it simple.

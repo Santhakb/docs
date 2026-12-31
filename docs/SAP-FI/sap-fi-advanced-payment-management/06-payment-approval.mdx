@@ -1,0 +1,59 @@
+---
+title: Payment Approval
+description: Payment authorization
+---
+
+# Payment Approval
+
+## Purpose
+Approval confirms that a payment may be sent to the bank. It implements the **four-eyes principle** and limits risk of fraud and error.
+
+## Approval levels
+| Level | Description |
+|---|---|
+| Single approval | One approver releases the batch |
+| Dual approval | Two different approvers |
+| Higher level for large amounts | Additional approver above a limit |
+| Bank-side approval | The bank requires a second signature in its portal |
+
+## Decision flow
+```mermaid
+flowchart TD
+    A["Payment batch ready"] --> B{"Amount above high limit?"}
+    B -->|Yes| C["Three approvers"]
+    B -->|No| D{"Amount above standard limit?"}
+    D -->|Yes| E["Two approvers"]
+    D -->|No| F["One approver"]
+    C --> G{"All approved?"}
+    E --> G
+    F --> G
+    G -->|Yes| H["Release to bank"]
+    G -->|No| I["Rejected or returned to requester"]
+```
+
+## Rules of approval
+| Rule | Examples |
+|---|---|
+| Amount limits | By currency or bank account |
+| Approver groups | Finance, treasury, controller |
+| Substitutes | Cover for absence |
+| Separation | Requester cannot approve own payment |
+| Time limits | Batch expires if not approved by cut-off |
+
+## In BCM and APM
+Payment batches show the status **awaiting approval** until the required number of approvers release them. Approvers see the batch content, total and details, and can reject with a reason.
+
+## Evidence
+Each approval stores the user, date, time and decision. Keep these records for audit.
+
+## Controls
+- Review authorization limits at least once a year.
+- Remove approvers who change roles.
+- Do not allow shared user IDs for approval.
+- Monitor approvals made at unusual times.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Batch not available to approver | Missing authorization or group assignment |
+| Batch expired | Approval after the cut-off |

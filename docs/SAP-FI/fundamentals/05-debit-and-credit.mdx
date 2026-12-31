@@ -1,0 +1,49 @@
+---
+title: Debit and Credit
+description: Debit and credit rules for assets, liabilities, equity, revenue and expenses
+---
+
+# Debit and Credit
+
+## Basic rule
+- **Debit (Dr)**: left side of an account.
+- **Credit (Cr)**: right side of an account.
+
+| Account category | Increases with | Decreases with | Normal balance |
+|---|---|---|---|
+| Assets | Debit | Credit | Debit |
+| Expenses | Debit | Credit | Debit |
+| Liabilities | Credit | Debit | Credit |
+| Equity | Credit | Debit | Credit |
+| Revenue | Credit | Debit | Credit |
+
+Memory aid: **DEAD CLIC**. Debit = Expenses, Assets, Dividends. Credit = Liabilities, Income, Capital.
+
+## Examples
+| Transaction | Debit | Credit |
+|---|---|---|
+| Owner invests cash | Bank | Share capital |
+| Buy machinery for cash | Asset (machinery) | Bank |
+| Sell goods on credit | Customer receivable | Revenue |
+| Pay salary | Salary expense | Bank |
+| Receive customer payment | Bank | Customer receivable |
+| Vendor invoice posted | Expense or inventory | Vendor payable |
+
+## Debit / credit in SAP
+Debit or credit is set by the **posting key** on each line item.
+
+| Posting key | Account type | Dr/Cr | Use |
+|---|---|---|---|
+| 40 | G/L | Debit | General debit |
+| 50 | G/L | Credit | General credit |
+| 01 | Customer | Debit | Customer invoice |
+| 11 | Customer | Credit | Customer credit memo |
+| 15 | Customer | Credit | Incoming payment |
+| 21 | Vendor | Debit | Vendor credit memo |
+| 25 | Vendor | Debit | Outgoing payment |
+| 31 | Vendor | Credit | Vendor invoice |
+
+## Important notes
+- A negative amount with a debit is not the same as a credit; use the correct posting key or reversal.
+- In reports, SAP shows balance as debit (positive) or credit (negative or with "CR" marker depending on report).
+- Special G/L indicators (down payments, bills of exchange) use different reconciliation accounts but follow the same debit/credit logic.

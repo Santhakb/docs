@@ -1,0 +1,58 @@
+---
+title: FI-CO Reconciliation
+description: Comparing financial and controlling views
+---
+
+# FI-CO Reconciliation
+
+## Background
+In ECC, FI and CO were separate ledgers, and a **reconciliation ledger** (KALC) transferred CO flows to FI. In S/4HANA, both are in the Universal Journal, so reconciliation ledger and the old reconciliation programs are **not needed**.
+
+## What still needs checking
+```mermaid
+flowchart TD
+    A["Primary costs in G/L"] --> B["Equal to primary costs by CO object"]
+    C["Secondary postings"] --> D["Net zero in CO"]
+    E["Settlements to FI"] --> F["Agree with order and project reports"]
+    G["Unassigned expenses"] --> H["Review accounts and dummy objects"]
+```
+
+| Check | Method |
+|---|---|
+| P&L accounts equal cost center and order totals | Compare account balances with CO line items by account |
+| Secondary cost elements net to zero | Report on secondary accounts for the controlling area |
+| Allocation cycles complete | Sender totals equal receiver totals |
+| Order and project settlements | Settled amounts equal posted costs |
+| Dummy profit center and unassigned items | Reports by profit center and cost center |
+
+## Example check
+| Item | Amount |
+|---|---|
+| Expense account balance (FI) | 12,500,000 |
+| Costs on cost centers and orders (CO) | 12,450,000 |
+| Difference | 50,000 |
+
+The 50,000 may be expenses with no CO assignment on a non-operating account, or postings in a different period.
+
+## Tools
+| Tool | Use |
+|---|---|
+| FAGLL03 | Line items of expense accounts |
+| KSB1 and KOB1 | Cost center and order line items |
+| Fiori trial balance with cost center | Balances by CO object |
+| Allocation logs | Totals sent and received |
+
+## Frequency
+Run the checks every month before closing, and in more detail at year-end.
+
+## Controls
+- Reviewer signs the check.
+- Differences above a threshold are explained.
+- Changes to account types are controlled.
+
+## Common causes of differences
+| Cause | Action |
+|---|---|
+| Non-operating accounts without CO assignment | Expected, document them |
+| Postings with CO objects not valid for the period | Correct in the master data |
+| Incomplete allocation cycle | Rerun or correct |

@@ -1,0 +1,46 @@
+---
+title: Customer Account Groups
+description: Customer grouping and controls
+---
+
+# Customer Account Groups
+
+## Purpose
+The **customer account group** classifies customers and controls master data behavior:
+- Number range
+- Which fields are required, optional, displayed or hidden
+- Which partner functions are allowed (sold-to, ship-to, bill-to, payer)
+- Whether the account is a **one-time account**
+
+In S/4HANA the **BP grouping** determines the number range and is mapped to the customer account group during CVI.
+
+## Typical groups
+| Group | Use |
+|---|---|
+| Domestic customers | Local sold-to parties |
+| Export customers | Foreign currency, export documents, different tax |
+| Intercompany customers | Related companies with trading partner |
+| Ship-to parties | Delivery addresses only |
+| Payers | Customers who pay for others |
+| One-time customers | Occasional buyers without a master record |
+| Employees | Staff sales or advances |
+
+## What a group controls
+| Control | Description |
+|---|---|
+| Number range | Internal or external numbering |
+| Field status | Mandatory tax numbers, credit data, bank data |
+| Partner functions | Roles the customer can play in sales documents |
+| One-time account | Data entered in each document |
+
+## One-time customers
+A one-time account holds many occasional buyers. Name, address and bank are entered per document. Use sparingly, because it weakens credit checks and reporting.
+
+## Design guidelines
+- Create groups for real process differences, not for each sales region.
+- Make the account group visible in the number range.
+- Keep ship-to and payer groups separate from sold-to groups when the sales process relies on it.
+
+## Common issues
+- BP creation fails because the BP grouping is not mapped to a customer account group.
+- A partner function is not available because the group does not allow it.

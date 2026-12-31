@@ -1,0 +1,47 @@
+---
+title: Posting Key Field Status
+description: Posting-key-level control
+---
+
+# Posting Key Field Status
+
+## Concept
+Every posting key has its own field status. It controls fields that depend on the **account type** and the **business transaction**, for example payment terms on customer and vendor lines.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Maintain posting keys | OB41 |
+| Field status of a posting key | OB41, select the key and choose the field status function |
+
+Each posting key has field status groups for its own screen sections.
+
+## What it controls
+| Area | Examples |
+|---|---|
+| Customer and vendor lines | Payment terms, baseline date, payment method, payment block, reference key |
+| G/L lines | Value date, text, assignment |
+| Asset lines | Transaction type, asset value date |
+| Material lines | Quantity, plant |
+| Tax | Tax code, tax jurisdiction |
+
+## Example
+| Posting key | Field | Status |
+|---|---|---|
+| 31 (vendor invoice) | Payment terms | Optional |
+| 31 | Baseline date | Optional |
+| 25 (outgoing payment) | Payment terms | Suppressed |
+| 40 (G/L debit) | Payment terms | Suppressed |
+
+## Why a posting key layer exists
+- The same account can be debited or credited by different business events.
+- Payment-related fields make sense only for subledger lines, not for G/L lines.
+- The posting key keeps those fields off the screen when they are not relevant.
+
+## Interaction with the account group
+For customers and vendors, the field status from master data (account group) and the posting key are combined with the G/L reconciliation account group.
+
+## Best practices
+- Do not change standard posting keys; copy and then modify.
+- Keep payment fields suppressed on non-payment keys.
+- Test with every key that uses the account type after a change.

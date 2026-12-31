@@ -1,0 +1,51 @@
+---
+title: Splitting Method
+description: Rules for document splitting
+---
+
+# Splitting Method
+
+## Definition
+A **splitting method** is a set of rules that tells the system how to split documents. It links **business transactions**, **business transaction variants**, **item categories** and **splitting rules**.
+
+## Structure
+```mermaid
+flowchart TD
+    A["Splitting method"] --> B["Business transaction"]
+    B --> C["Business transaction variant"]
+    C --> D["Splitting rule"]
+    D --> E["Item category"]
+    D --> F["Base item category"]
+    D --> G["Zero-balance clearing account"]
+```
+
+## Delivered method
+SAP delivers a standard splitting method (commonly the standard active splitting method with the key 0000000012). Many projects copy and adjust it. Check the method names in your system.
+
+## What the method contains
+| Part | Meaning |
+|---|---|
+| Business transactions | Classes of events such as invoice, payment, transfer |
+| Variants | Different cases of the same business transaction |
+| Item categories | Classes of G/L accounts and subledger lines |
+| Rules | How each item category is split and from which base |
+
+## Configuration steps
+1. Activate document splitting and select the splitting method.
+2. Define the characteristics.
+3. Classify G/L accounts into item categories.
+4. Classify document types into business transactions and variants.
+5. Check or adjust the splitting rules.
+6. Define the zero-balance clearing account and default assignments.
+
+## Per company code
+The method is assigned per client or company code. Use the same method for all company codes that report profit center or segment balance sheets.
+
+## Principles
+- Items are split by **active splitting** (using a base item) or **passive splitting** (using the cleared item).
+- If neither is possible, the **default assignment** or **zero-balance clearing** is used.
+
+## Good practices
+- Change the delivered method only with a documented reason.
+- Keep a matrix of item categories, rules and examples for support.
+- Run test documents for every important process.

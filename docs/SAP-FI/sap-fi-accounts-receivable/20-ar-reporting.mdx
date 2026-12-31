@@ -1,0 +1,51 @@
+---
+title: AR Reporting
+description: Customer balances and reports
+---
+
+# AR Reporting
+
+## Core reports
+| Report | Transaction or app | Use |
+|---|---|---|
+| Customer line items | FBL5N | Open and cleared items with drill-down |
+| Customer balance display | FD10N | Balances by period |
+| Customer balances | S_ALR_87012172 | Balances in local currency |
+| Due date analysis | S_ALR_87012168 | Aging of open items |
+| Dunning history | F150 and customer master | Reminders sent |
+| Document journal | S_ALR_87012287 | Documents by date and type |
+| Fiori AR apps | Customer balances, line items, overdue receivables | Interactive analysis where available |
+
+## Selections
+- Company code, customer, reconciliation account, sales organization
+- Open items at key date, cleared items, all items
+- Document type, posting date, due date
+- Payment block, dunning block, currency
+
+## KPIs
+| KPI | Meaning |
+|---|---|
+| Days sales outstanding | Average collection time |
+| Overdue receivables percentage | Collection risk |
+| Collection effectiveness | Collected versus due |
+| Unapplied cash | Cash not matched to invoices |
+| Disputed amount | Items under dispute |
+| Bad debt ratio | Write-offs as share of sales |
+
+## Month-end package
+1. Customer balance list reconciled to the G/L.
+2. Aging report and provision calculation.
+3. Credit balances and on-account items.
+4. Disputed items and cases.
+5. Open billing documents not in accounting.
+6. Foreign currency valuation results for receivables.
+
+## Drill-down path
+KPI, customer, line items, document, billing document, sales order.
+
+## Export and scheduling
+Use layouts and variants per audience. Export to Excel or schedule recurring distribution where supported.
+
+## Controls
+- Restrict access to customer data by company code and sales area.
+- Keep period-end reports with their selection parameters for audit.

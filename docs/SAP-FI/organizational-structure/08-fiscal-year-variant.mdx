@@ -1,0 +1,41 @@
+---
+title: Fiscal Year Variant
+description: Calendar and non-calendar fiscal years
+---
+
+# Fiscal Year Variant
+
+## Definition
+The **fiscal year variant (FYV)** defines the number of posting periods in a fiscal year and the start and end dates of each period.
+
+## Types
+| Type | Description | Standard variant |
+|---|---|---|
+| Calendar year | Fiscal year equals calendar year, 12 periods (Jan to Dec) | K4 |
+| Non-calendar year, year-dependent | Periods for each year are defined individually | Custom |
+| Non-calendar, year-independent | Same period structure every year, uses a year shift | V3 (April to March) |
+
+Periods: **up to 16 per fiscal year**: 12 normal plus up to 4 **special periods** (13 to 16) for year-end adjustments.
+
+## Year shift
+For non-calendar years, a shift (+1 or -1) states how the fiscal year relates to the calendar year.
+- Example: fiscal year April 2026 to March 2027 is fiscal year 2026 or 2027 depending on the company's convention (set with the year shift).
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Maintain fiscal year variant | OB29 |
+| Assign fiscal year variant to company code | OB37 |
+
+## Special periods
+- Used to post audit and closing adjustments without distorting normal period balances.
+- Typically use the same posting date as the last day of the final period.
+- Assign them in the fiscal year variant (OB29) and open them in the posting period variant.
+
+## Rules
+- Each company code has one fiscal year variant (ledger-specific variants can be set in the ledger configuration where needed for parallel accounting).
+- All company codes in the same controlling area must use the same fiscal year variant.
+- Do not change the variant after posting data exists without a planned migration.
+
+## Posting date effect
+The **posting date** determines the fiscal year and period of a document according to the fiscal year variant.

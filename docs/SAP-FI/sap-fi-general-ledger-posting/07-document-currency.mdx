@@ -1,0 +1,44 @@
+---
+title: Document Currency
+description: Local and foreign currency in postings
+---
+
+# Document Currency
+
+## Principle
+A document is entered in **one document currency**. The system converts the amounts to **local currency** and, where configured, to group and other currencies.
+
+## Entering a foreign currency document
+1. Select the document currency in the header (for example USD).
+2. Let the system propose the rate, or enter an **exchange rate** manually.
+3. Enter line amounts in the document currency.
+4. Check the local currency amounts in the displayed document.
+
+## Fixing the local amount
+If the local currency amount is known (for example from the bank advice), enter it on the line. The system derives the effective exchange rate and uses it for the document.
+
+## Account currency rules
+| Account | Rule |
+|---|---|
+| Local currency account | Accepts any currency, converted to local |
+| Foreign currency account | Accepts only its own currency |
+| Balance in local currency only | Accepts any currency, keeps local balances |
+
+## Rounding
+Small rounding differences from the conversion are posted automatically to a rounding difference account found through account determination.
+
+## Example
+Expense USD 1,000 at 83.00:
+
+| Account | Debit INR | Credit INR | Document currency |
+|---|---|---|---|
+| Consulting expense | 83,000 | | USD 1,000 |
+| Vendor | | 83,000 | USD 1,000 |
+
+## Checks
+- Exchange rate exists for rate type, currency pair and date.
+- Account currency matches the document currency where fixed.
+- Group currency and other currencies are filled in the Universal Journal.
+
+## Reporting
+Reports can show amounts in document, local, group or other currency types.

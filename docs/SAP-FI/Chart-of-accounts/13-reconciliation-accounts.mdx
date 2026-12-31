@@ -1,0 +1,42 @@
+---
+title: Reconciliation Accounts
+description: AP, AR and Asset integration with the general ledger
+---
+
+# Reconciliation Accounts
+
+## Definition
+A **reconciliation account** is a G/L account that is automatically updated when you post to a subledger account (vendor, customer or asset). It ensures subledger totals always equal the general ledger.
+
+## Setting up the account
+In the company code data of the G/L master (Control data tab), the field **Reconciliation account for account type** is set to one of:
+
+| Value | Subledger |
+|---|---|
+| Customers | Accounts Receivable |
+| Vendors | Accounts Payable |
+| Assets | Asset Accounting |
+
+## Rules
+- Direct manual posting to reconciliation accounts is not possible.
+- A reconciliation account is assigned in the master record of the Business Partner (company code data, reconciliation account field) or the asset class (account determination).
+- The account must be a balance sheet account.
+- Open item management and line item display are usually active.
+- The reconciliation account type should not be changed after postings exist.
+
+## Typical accounts
+| Subledger | Example reconciliation accounts |
+|---|---|
+| AR | Trade receivables domestic, trade receivables foreign, receivables from related companies |
+| AP | Trade payables domestic, foreign, related parties |
+| AA | Cost accounts and accumulated depreciation per asset class |
+
+## Special G/L transactions
+Down payments, bills of exchange and guarantees use **alternative reconciliation accounts** linked to the normal reconciliation account through the special G/L indicator (OBXR / OB41).
+
+## Reconciliation
+- Compare subledger balances (vendor, customer, asset reports) with the G/L balance.
+- Differences point to configuration issues or migration errors, since both are updated at the same time.
+
+## Related files
+See Subledger Accounting in SAP FI Fundamentals for the overall concept.

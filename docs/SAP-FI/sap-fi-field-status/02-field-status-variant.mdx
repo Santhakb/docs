@@ -1,0 +1,49 @@
+---
+title: Field Status Variant
+description: Company code field control
+---
+
+# Field Status Variant
+
+## Definition
+A **field status variant** is a container of field status groups. It is assigned to a company code, so every G/L account of that company code takes its field status group from the same variant.
+
+## Structure
+```text
+Company code
+ └── Field status variant (OBC5)
+      ├── Field status group 1
+      ├── Field status group 2
+      └── Field status group n
+```
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define variants and groups | OBC4 |
+| Copy a variant with all groups | OBC4, copy function |
+| Assign variant to company code | OBC5 |
+| Assign group to G/L account | FS00, Create/bank/interest tab |
+
+## Setup steps
+1. Copy a sample variant delivered by SAP (for example 0001) to your own key.
+2. Review and adjust the groups, or create new ones.
+3. Assign the variant to the company code in OBC5.
+4. Assign groups to G/L accounts.
+5. Test posting to accounts of each class.
+
+## Sharing and separation
+- One variant can be assigned to many company codes. This gives the same field behavior across the group.
+- Use a separate variant only when a country or legal entity needs different rules.
+- A change to a group affects all company codes that use the variant.
+
+## Rules
+- A G/L account must use a group that exists in its company code's variant.
+- When copying a company code (EC01), the variant assignment is copied too.
+- Do not swap the variant of a company code after accounts exist unless the group keys match.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Group cannot be entered in account master | Group not defined in the company code's variant |
+| Different screens for the same account in two company codes | Different variants or group definitions |

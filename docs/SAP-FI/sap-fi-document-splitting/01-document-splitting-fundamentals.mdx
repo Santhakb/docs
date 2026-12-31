@@ -1,0 +1,61 @@
+---
+title: Document Splitting Fundamentals
+description: Purpose and business requirements
+---
+
+# Document Splitting Fundamentals
+
+## The problem
+Profit centers and segments are normally filled on **expense and revenue lines**. Balance sheet lines such as vendors, customers, bank and tax often carry no profit center or segment. A balance sheet by profit center or segment would then be incomplete and would not balance.
+
+## The solution
+**Document splitting** adds extra line items in the **general ledger view** of a document so that every **splitting characteristic** (profit center, segment) balances within the document. The document as entered (the **entry view**) is not changed.
+
+## Business requirements
+| Requirement | Example |
+|---|---|
+| Balance sheet by profit center | Receivables and payables of each business unit |
+| Balance sheet and P&L by segment | Segment reporting for external disclosure |
+| Balanced documents per characteristic | Each profit center balances to zero in every document |
+| Consistent subledger and G/L data | Customer and vendor items carry the characteristic |
+
+## Idea in one picture
+```mermaid
+flowchart LR
+    A["Document as entered"] --> B["Entry view"]
+    A --> C["Document splitting engine"]
+    C --> D["General ledger view with split lines"]
+    D --> E["Universal Journal ACDOCA"]
+    E --> F["Balance sheet and P&L by profit center and segment"]
+```
+
+## Worked example used in this section
+Vendor invoice with two expense lines and tax:
+| Line | Account | Profit center | Amount |
+|---|---|---|---|
+| 1 | Expense | A | 100,000 Dr |
+| 2 | Expense | B | 50,000 Dr |
+| 3 | Input tax | none | 27,000 Dr |
+| 4 | Vendor | none | 177,000 Cr |
+
+After splitting, the tax and the vendor lines are distributed in proportion to the expense lines:
+| Line | Profit center A | Profit center B |
+|---|---|---|
+| Expense | 100,000 Dr | 50,000 Dr |
+| Input tax | 18,000 Dr | 9,000 Dr |
+| Vendor | 118,000 Cr | 59,000 Cr |
+
+Each profit center balances to zero.
+
+## Main elements
+| Element | Section |
+|---|---|
+| Splitting characteristics | Which dimensions must balance |
+| Splitting method, business transactions, rules | How lines are classified and distributed |
+| Inheritance, passive splitting | How characteristics are carried from related items |
+| Zero-balance clearing, default assignment | How remaining gaps are handled |
+
+## Key points
+- Splitting works per company code and ledger setup.
+- It is a design decision made before go-live; changes later are complex.
+- The document display shows both views.

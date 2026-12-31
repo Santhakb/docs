@@ -1,0 +1,62 @@
+---
+title: Expense Account Determination
+description: Expense and cost postings
+---
+
+# Expense Account Determination
+
+## Where expense accounts come from
+| Process | How the account is found |
+|---|---|
+| Material consumption | OBYC, key GBB with modifier VBR |
+| Scrapping and inventory differences | OBYC, GBB with VNG and INV |
+| Price variances | OBYC, key PRD |
+| Depreciation | AO90, depreciation expense account of the asset class |
+| Direct vendor invoices | Entered by the user |
+| Payroll | Wage types mapped to accounts in the payroll posting configuration |
+| Services and purchase orders with cost center | Account assignment category and the entered account |
+| Bank charges | EBS posting rule with account symbol CHARGES |
+
+## Cost assignment
+Expense accounts are normally **primary cost elements**, so a CO object is required. If the posting has none, a **default account assignment** can supply a cost center (OKB9).
+
+```mermaid
+flowchart TD
+    A["Expense posting"] --> B{"Account found how?"}
+    B -->|"MM movement"| C["OBYC GBB with modifier"]
+    B -->|"Asset depreciation"| D["AO90 depreciation account"]
+    B -->|"Statement line"| E["Account symbol CHARGES"]
+    B -->|"Manual invoice"| F["User enters account"]
+    C --> G["Cost center from movement or order"]
+    D --> G
+    E --> H["Default cost center OKB9 if needed"]
+    F --> G
+    G --> I["Posted with CO assignment"]
+```
+
+## Design guidelines
+| Guideline | Reason |
+|---|---|
+| Separate accounts for consumption, scrapping and variances | Analysis |
+| One depreciation expense account per asset class group | Reporting |
+| Reserve expense accounts for automatic postings and mark them where possible | Control |
+| Cost center required through field status | Cost control |
+
+## Example: issue to cost center
+| Line | Key | Account | Debit | Credit |
+|---|---|---|---|---|
+| Consumption | GBB, VBR | Material consumption | 250 | |
+| Inventory | BSX | Raw materials | | 250 |
+
+The consumption line carries the cost center of the goods issue.
+
+## Checks
+- Automatic expense accounts are primary cost elements and have valid CO assignment rules.
+- Default cost centers (OKB9) are reviewed.
+- Compare expenses by source (MM, assets, manual) every month.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Cost center required but not found | No CO object and no default |
+| Expense in the wrong account | Wrong class or modifier |

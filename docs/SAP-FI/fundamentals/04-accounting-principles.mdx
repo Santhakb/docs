@@ -1,0 +1,47 @@
+---
+title: Accounting Principles
+description: Double-entry bookkeeping and core accounting concepts
+---
+
+# Accounting Principles
+
+## Double-entry bookkeeping
+Every transaction affects at least two accounts. Total debits must equal total credits.
+
+**The accounting equation**
+
+`Assets = Liabilities + Equity`
+
+SAP enforces this: a document cannot be posted unless the balance is zero.
+
+## Key principles
+| Principle | Meaning |
+|---|---|
+| Accrual basis | Record income and expense when earned or incurred, not when cash moves |
+| Going concern | Business is assumed to continue operating |
+| Matching | Expenses are matched to the revenue they helped generate |
+| Consistency | Same methods used period to period |
+| Prudence | Do not overstate assets or income |
+| Materiality | Only significant items must be reported separately |
+
+## Example
+Company buys office supplies for 1,000 on credit.
+
+| Account | Debit | Credit |
+|---|---|---|
+| Office expense | 1,000 | |
+| Vendor (Accounts Payable) | | 1,000 |
+
+## Standards used in SAP
+- **IFRS**, **US GAAP** and **local GAAP** (for example Indian AS / Ind AS).
+- Handled with multiple ledgers, see Parallel Accounting and Ledger Architecture.
+
+## Financial statements
+- **Balance Sheet**: position at a point in time.
+- **Profit and Loss (Income Statement)**: performance over a period.
+- **Cash Flow Statement**: cash movements by operating, investing, financing activity.
+
+## Relevance for SAP FI
+- Posting keys determine debit or credit.
+- Account types (Balance Sheet vs P&L) decide whether a balance is carried forward.
+- Period-end accruals implement the matching principle.

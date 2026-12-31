@@ -1,0 +1,58 @@
+---
+title: Supplier Payment Matching
+description: Identify outgoing supplier payments
+---
+
+# Supplier Payment Matching
+
+## Aim
+Match outgoing payments in the statement to the payments made by the company, so that outgoing clearing items are cleared and the vendor ledger is in line with the bank.
+
+## Typical flow
+Payment runs post **Dr Vendor / Cr Outgoing clearing**. The statement then shows the bank debit, which is matched to those payments.
+
+```mermaid
+sequenceDiagram
+    participant P as Payment run
+    participant C as Outgoing clearing account
+    participant B as Bank statement
+    participant L as Vendor ledger
+    P->>C: Cr outgoing clearing 100,000, vendor cleared
+    B->>C: Statement debit 100,000
+    C-->>C: Dr outgoing clearing, Cr bank, item cleared
+    Note over L: Vendor items were already cleared by the payment run
+```
+
+## Matching keys
+| Key | Source |
+|---|---|
+| Payment document number | Written to the reference of the bank instruction |
+| Payment run identification | In the payment file reference |
+| Cheque number | Cheque register |
+| Amount, date and bank account | Fallback matching |
+| Batch totals | Bank shows a bulk debit |
+
+## Batch payments
+Many banks book a bulk payment as one debit line. Then:
+1. Match the debit to the total of the payment run on the clearing account.
+2. Clear all payment items of that run with one clearing.
+
+## Returns and rejections
+| Case | Statement line | Treatment |
+|---|---|---|
+| Payment returned | Credit with return reason | Reverse or reset the payment and reopen the invoice |
+| Cheque not presented | No line | Stays on clearing account until cancelled |
+
+## Direct debits and bank-initiated payments
+Direct debits by the bank are matched through the posting rule: Dr Vendor or expense / Cr Bank, using the reference.
+
+## Controls
+- Review the outgoing clearing account weekly.
+- Investigate items older than the expected bank execution time.
+- Reconcile the total of the payment run to the bank debit.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Bulk debit not matched | Reference does not include the run identification |
+| Cheque remains open | Not presented or reference mismatch |

@@ -1,0 +1,48 @@
+---
+title: Payment Run Execution
+description: Executing approved payments
+---
+
+# Payment Run Execution
+
+## When
+After the proposal has been reviewed and approved, the **payment run** posts the payments.
+
+## Steps
+1. In F110 open the run (date and identification).
+2. Choose **Payment run** and schedule it (start immediately or in the background).
+3. Wait for the status "Payment run has been carried out".
+4. Check the log for errors.
+5. Continue with the payment media.
+
+## What is posted
+| Item | Posting |
+|---|---|
+| Payment document | Dr Vendor (posting key 25) / Cr Bank clearing account |
+| Cash discount | Cr Cash discount received |
+| Withholding tax | Cr WHT payable, if deducted at payment |
+| Exchange differences | Realized gain or loss |
+| Credit memos | Cleared in the same payment |
+
+## Result
+- Payment documents are created (often document type ZP) with the payment run reference.
+- Invoices and credit memos are cleared.
+- Payment data is stored for the media, advice notes and audit.
+
+## Differences to the proposal
+The run uses the **edited proposal**. If the proposal is changed or deleted, the run cannot be started until a new proposal exists.
+
+## Cannot be undone as a run
+A posted payment run cannot be deleted. To undo payments, reverse the payment documents (see Payment Reversals). A proposal can be deleted before the run.
+
+## Controls
+- Separate authorization for proposal, run and media.
+- Review the log and error messages immediately after the run.
+- Reconcile the total of the payment documents to the payment list.
+- Keep the run date and identification in the closing checklist.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Run ends with errors | Locked items, closed period, missing account determination |
+| Some payments missing | Items were blocked or changed after the proposal |

@@ -1,0 +1,63 @@
+---
+title: Document Types
+description: Document classification
+---
+
+# Document Types
+
+## Purpose
+The **document type** classifies business transactions. It is entered in the document header and controls:
+- Which **number range** the document number comes from
+- Which **account types** are allowed (G/L, customer, vendor, asset, material)
+- Whether a **reference number** is required
+- The **reversal document type**
+- The **exchange rate type** used for translation
+- Whether it can be used only in batch input or for entry in the dialog
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define document types | OBA7 |
+| Define number ranges | FBN1 |
+| Assign number range to type | OBA7 |
+
+## Standard document types
+| Type | Description |
+|---|---|
+| SA | G/L account document |
+| AB | Accounting document (general, used for clearing) |
+| KR | Vendor invoice |
+| KG | Vendor credit memo |
+| KZ | Vendor payment |
+| KA | Vendor document |
+| DR | Customer invoice |
+| DG | Customer credit memo |
+| DZ | Customer payment |
+| DA | Customer document |
+| AA | Asset posting |
+| AF | Depreciation posting |
+| WE | Goods receipt |
+| WA | Goods issue |
+| RE | Invoice receipt (MM) |
+| RV | Billing document transfer (SD) |
+| ZP | Payment posting by payment run |
+
+## Key settings in OBA7
+| Setting | Effect |
+|---|---|
+| Number range | Sequence of document numbers |
+| Reverse document type | Type used when reversing |
+| Authorization group | Restricts who can use the type |
+| Account types allowed | Combination of A, D, K, M, S |
+| Reference number required | Forces entry of reference |
+| Net document type | For net postings (vendor and customer lines with cash discount) |
+| Exchange rate type | Overrides default type M |
+
+## Design recommendations
+- Keep document types aligned with business processes (invoice, credit memo, payment).
+- Use separate number ranges for separate processes so gaps are easier to explain.
+- Do not use the standard types for unrelated purposes.
+- For audit, separate types for manual adjustments and for system-generated postings help.
+
+## Usage in reports
+Filter line item reports and the audit trail by document type to find, for example, all manual G/L postings.

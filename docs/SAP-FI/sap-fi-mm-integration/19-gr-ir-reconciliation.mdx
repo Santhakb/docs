@@ -1,0 +1,60 @@
+---
+title: GR/IR Reconciliation
+description: Identify unmatched receipts and invoices
+---
+
+# GR/IR Reconciliation
+
+## Aim
+Explain every balance on the GR/IR clearing account by purchase order item, and clear or correct items that should not remain.
+
+## Method
+```mermaid
+flowchart TD
+    A["GR/IR balance in G/L"] --> B["Run MB5S by purchase order"]
+    B --> C{"Report total equals G/L balance?"}
+    C -->|No| D["Find manual postings or missing items"]
+    C -->|Yes| E["Clear matched items with F.13"]
+    E --> F["Analyze remaining items"]
+    F --> G["Missing invoice, missing receipt or price difference"]
+    G --> H["Correct, accrue or clear with MR11"]
+```
+
+## Tools
+| Tool | Use |
+|---|---|
+| MB5S | List of GR/IR balances by purchase order, with reconciliation to the G/L |
+| ME2N and ME23N | Purchase order history with receipts and invoices |
+| F.13 | Automatic clearing of matched items |
+| MR11 and MR11SHOW | Clearing of remaining differences after approval |
+| FAGLB03 and FBL3N | G/L balance and line items |
+
+## Typical findings
+| Finding | Action |
+|---|---|
+| Goods received, no invoice for a long time | Chase the vendor, review the order, keep as liability or reverse the receipt |
+| Invoice posted, no goods receipt | Check delivery, post the receipt or correct the invoice |
+| Quantity or price difference | Post subsequent debit or credit, or adjust |
+| Closed order with a balance | Clear after approval |
+| Wrong account assignment | Correct through the proper document |
+
+## Example list
+| PO item | Receipts | Invoices | Balance | Age | Action |
+|---|---|---|---|---|---|
+| 4500001 item 10 | 100,000 | 100,000 | 0 | | Cleared |
+| 4500002 item 10 | 60,000 | 0 | 60,000 Cr | 45 days | Chase invoice |
+| 4500003 item 20 | 0 | 25,000 | 25,000 Dr | 20 days | Check receipt |
+| 4500004 item 10 | 10,000 | 9,500 | 500 Cr | 200 days | Clear with MR11 |
+
+## Controls
+- Monthly review with purchasing and AP.
+- Aging categories and escalation rules.
+- Authorization for MR11 limited to a few users.
+- Document the reason for every manual clearing.
+
+## KPIs
+| KPI | Meaning |
+|---|---|
+| GR/IR balance as share of purchases | Size of the problem |
+| Items older than 90 days | Process issues |
+| Auto-clearing rate | Process health |

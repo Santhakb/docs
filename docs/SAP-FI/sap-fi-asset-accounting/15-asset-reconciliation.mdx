@@ -1,0 +1,53 @@
+---
+title: Asset Reconciliation
+description: Asset subledger and G/L
+---
+
+# Asset Reconciliation
+
+## Goal
+Show that the asset values in the subledger equal the balances of the reconciliation accounts in the G/L, for each depreciation area that posts.
+
+## Tool
+**ABST2** compares the asset subledger with the G/L reconciliation accounts for a company code, year and period.
+
+## What is compared
+| Subledger value | G/L account |
+|---|---|
+| Acquisition and production cost | Cost account for the class |
+| Accumulated ordinary depreciation | Accumulated depreciation account |
+| Accumulated unplanned depreciation | Separate accounts if used |
+| Revaluation | Where applicable |
+
+## Steps
+1. Make sure all postings and the depreciation run for the period are complete.
+2. Run ABST2 with the key date and area.
+3. Review differences by account.
+4. For each difference, identify the cause and correct it.
+5. Document and sign off.
+
+## S/4HANA note
+Because asset postings are written to the Universal Journal, the subledger and the G/L are in line by design. Differences are rare and usually come from migration, wrong settings or closed-period adjustments.
+
+## Typical causes
+| Cause | Action |
+|---|---|
+| Direct posting to a reconciliation account | Not allowed; investigate and correct |
+| Different account assignment in the area | Check account determination |
+| Missing depreciation run | Execute the run |
+| Migration differences | Post correcting entries with approval |
+
+## Other checks
+| Check | Purpose |
+|---|---|
+| Assets with negative values | Possible errors in retirements |
+| Assets without depreciation | Missing keys or start dates |
+| Fully depreciated assets still active | Review for disposal |
+| AuC balances | Settlement status |
+
+## Reports
+Use the asset history sheet and balance reports to explain the year's movement: opening balance, acquisitions, retirements, transfers, depreciation and closing balance.
+
+## Controls
+- Reconcile every month, not only at year-end.
+- Document the result and approvals.

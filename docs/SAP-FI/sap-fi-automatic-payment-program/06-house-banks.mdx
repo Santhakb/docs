@@ -1,0 +1,51 @@
+---
+title: House Banks
+description: Company bank account configuration
+---
+
+# House Banks
+
+## Definition
+A **house bank** is a bank with which the company holds accounts. Each house bank has one or more **bank accounts**, each linked to a **G/L account**.
+
+## Configuration
+| Task | T-code |
+|---|---|
+| Define house banks and bank accounts | FI12 |
+| Maintain bank master data (bank keys) | FI01 or the bank directory |
+| Bank account management app, where used | Manage Bank Accounts |
+
+## Structure
+```text
+Company code
+ └── House bank (short key, for example HDFC1)
+      └── Bank account (account ID, for example MAIN)
+           ├── Bank account number and currency
+           ├── Bank sub-account G/L (main account)
+           └── Clearing accounts (outgoing and incoming payments)
+```
+
+## Key data
+| Field | Meaning |
+|---|---|
+| House bank ID | Five-character key within the company code |
+| Bank country and key | Link to the bank master |
+| Account ID | Five-character key within the house bank |
+| Bank account number | External number and IBAN |
+| Currency | Account currency |
+| G/L account | Bank account in the balance sheet |
+| Payment method data | Used in bank determination |
+
+## G/L accounts
+- A **bank main account** that reflects the balance in the bank statement.
+- One or more **clearing accounts** (bank sub-accounts) used for payments until the statement arrives.
+- Accounts are balance sheet accounts with no tax and, for foreign currency bank accounts, the same currency as the bank account.
+
+## Use in the payment program
+Bank determination reads house banks and accounts to pick the paying bank and the accounts to post to.
+
+## Controls
+- Restrict changes to bank accounts to a small group.
+- Reconcile each bank account to the statement.
+- Keep a list of bank accounts with owner and signatories.
+- Close unused accounts and block them for posting.

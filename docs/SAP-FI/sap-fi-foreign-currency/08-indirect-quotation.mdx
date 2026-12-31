@@ -1,0 +1,59 @@
+---
+title: Indirect Quotation
+description: Local currency expressed in foreign currency
+---
+
+# Indirect Quotation
+
+## Definition
+In **indirect quotation**, the rate states how much **foreign currency** is obtained for one unit (or a set number of units) of **local currency**.
+
+Example for a company with INR as local currency:
+
+**1 INR = 0.01198 USD**
+
+This is the inverse of the direct rate of 83.50 (1 divided by 83.50).
+
+## Where it is used
+- Some countries and markets quote their currency indirectly.
+- Some rate providers deliver indirect quotes.
+- OB08 provides a separate indirect quotation column.
+
+## Conversion
+```mermaid
+flowchart LR
+    A["INR amount"] -->|"multiply by indirect rate 0.01198"| B["USD amount"]
+    B -->|"divide by indirect rate 0.01198"| A
+```
+
+| Calculation | Result |
+|---|---|
+| INR 83,500 to USD | 83,500 x 0.01198 = about 1,000 |
+| USD 1,000 to INR | 1,000 divided by 0.01198 = about 83,472 |
+
+Rounding of the indirect rate causes small differences, so keep enough decimals.
+
+## Direct and indirect side by side
+```mermaid
+flowchart TD
+    A["Direct 1 USD = 83.50 INR"] <--> B["Indirect 1 INR = 0.01198 USD"]
+```
+
+| Quotation | Statement | Rate |
+|---|---|---|
+| Direct | 1 USD in INR | 83.50 |
+| Indirect | 1 INR in USD | 0.01198 |
+
+## Maintenance
+Enter the rate in the column that matches the source. The system derives the other form where inverse rates are allowed for the exchange rate type.
+
+## Rounding risk
+| Issue | Result |
+|---|---|
+| Indirect rate with few decimals | Large differences on big amounts |
+| Converting direct and indirect back and forth | Cumulative rounding differences |
+
+## Practice
+- Agree one convention for each currency pair.
+- Keep the source quotation type with the rate load.
+- Check high-value documents for rounding effects.

@@ -1,0 +1,47 @@
+---
+title: Credit Management
+description: Customer credit risk
+---
+
+# Credit Management
+
+## Purpose
+Credit management limits the risk of selling to customers who may not pay. It sets credit limits and checks exposure when orders are created and delivered.
+
+## S/4HANA approach
+Classic credit control areas (FD32) are replaced by **SAP Credit Management** (part of FSCM). The credit data lives in the Business Partner.
+
+| Element | Description |
+|---|---|
+| Credit segment | Organizational unit for credit limits |
+| Credit profile | Rules, checks and scoring in the BP |
+| Credit limit | Maximum allowed exposure |
+| Score and rating | Internal or external credit information |
+| Credit exposure | Open orders, deliveries, billed receivables and special items |
+
+## Process
+1. Maintain the credit profile of the customer in the BP.
+2. Define rules for credit checks in the credit segment.
+3. When a sales order or delivery is created, the system calculates the exposure.
+4. If the limit is exceeded, the document is **blocked**.
+5. A credit analyst reviews and releases or rejects the document.
+
+## Exposure components
+| Component | Example |
+|---|---|
+| Open sales orders | Value of orders not yet delivered |
+| Open deliveries | Delivered, not yet billed |
+| Open billing | Billed, not yet in accounting |
+| Open receivables | Unpaid invoices from AR |
+| Special liabilities | Down payments, guarantees |
+
+## Integration
+- SD triggers the credit check at order, delivery and goods issue.
+- AR provides receivables and payment behavior.
+- Dunning and dispute data feed the credit assessment.
+
+## Controls
+- Review credit limits at least once a year.
+- Require approval for limit increases.
+- Report on blocked orders and the time to release.
+- Monitor customers over the limit and with long overdue items.

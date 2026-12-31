@@ -1,0 +1,54 @@
+---
+title: Business Transaction Variants
+description: Different transaction scenarios
+---
+
+# Business Transaction Variants
+
+## Definition
+A **business transaction variant** is a specific version of a business transaction with its own splitting rules. It handles scenarios where the same kind of event needs different splitting.
+
+## Why variants exist
+| Business transaction | Possible variants |
+|---|---|
+| Invoice | Standard invoice, invoice with several account assignments, invoice with down payment clearing |
+| Payment | Standard payment, payment with cash discount and differences |
+| Transfer posting | Transfer between G/L accounts, transfer with a clearing relationship |
+
+## Structure
+```mermaid
+flowchart TD
+    A["Business transaction Invoice"] --> B["Variant 1 Standard"]
+    A --> C["Variant 2 With down payment clearing"]
+    B --> D["Rule set 1"]
+    C --> E["Rule set 2"]
+    D --> F["Splitting of line items"]
+    E --> F
+```
+
+## Variant content
+Each variant defines:
+- Which item categories appear in the transaction.
+- The splitting rule for each item category.
+- Which characteristics are inherited or taken from the base.
+
+## Choosing the variant
+The variant is determined when the document type is classified. A different document type can be assigned to a different variant of the same business transaction.
+
+## Example
+| Document type | Transaction | Variant | Rule behavior |
+|---|---|---|---|
+| KR | Invoice | Standard | Vendor split by expense lines |
+| KA | Invoice | Variant for vendor documents without expenses | Vendor split by other lines |
+| DZ | Payment | Standard | Bank split from cleared invoices |
+
+## Rules for variants
+- Use the delivered variants first and create new ones only for real differences.
+- Each variant must have rules for every item category that can appear.
+- Test variants with documents that have more than one characteristic value.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Rule missing for an item category | Variant incomplete |
+| Different results for similar documents | Different variants assigned |

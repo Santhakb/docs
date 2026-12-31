@@ -1,0 +1,49 @@
+---
+title: Accruals and Deferrals
+description: Period-based expense recognition
+---
+
+# Accruals and Deferrals
+
+## Concept
+Accruals and deferrals apply the **matching principle**: income and expenses are recognized in the period they relate to, not when cash moves.
+
+| Type | Meaning | Example |
+|---|---|---|
+| Accrued expense | Expense incurred, not yet invoiced or paid | Electricity used in December, bill arrives in January |
+| Prepaid expense (deferral) | Paid in advance for future periods | Annual insurance paid in April |
+| Accrued income | Revenue earned, not yet billed | Services delivered at month-end |
+| Deferred income | Billed or paid in advance, earned later | Annual subscription received in advance |
+
+## Entries
+| Case | Debit | Credit |
+|---|---|---|
+| Accrued expense | Expense | Accrued liabilities |
+| Prepaid expense | Prepaid expenses (asset) | Bank or vendor |
+| Accrued income | Accrued income (asset) | Revenue |
+| Deferred income | Bank or customer | Deferred income (liability) |
+
+## SAP tools
+| Tool | Use |
+|---|---|
+| FBS1 | Enter accrual or deferral document, with automatic reversal date |
+| F.81 | Reverse G/L account postings (run for FBS1 documents) |
+| FB50 / Fiori | Manual accrual entries |
+| Accrual Engine | Rule-based accruals for contracts and recurring items |
+| Recurring entries (F.14) | Fixed monthly amortization |
+
+## Accrual reversal process
+1. In FBS1, post the accrual in period N with a **reversal posting date** in period N+1.
+2. At the start of N+1, run **F.81** to post the reversal automatically.
+3. Post the actual invoice in N+1; the reversal offsets the accrual.
+
+## Example
+- 31 Dec: Dr Utility expense 20,000 / Cr Accrued liabilities 20,000
+- 1 Jan: reversal Dr Accrued liabilities / Cr Utility expense
+- Jan: vendor invoice posted Dr Utility expense 20,000 / Cr Vendor 20,000, so the net January expense equals the true January cost.
+
+## Controls
+- List accruals in a closing checklist.
+- Use clear text and a reference to the source document.
+- Ensure reversal dates fall in an open period.
+- Review accrued balances against actual invoices to avoid stale accruals.

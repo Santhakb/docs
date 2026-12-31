@@ -1,0 +1,60 @@
+---
+title: Financial Statement Version
+description: Grouping accounts for reporting
+---
+
+# Financial Statement Version
+
+## Definition
+A **financial statement version (FSV)** is a hierarchy that groups G/L accounts into the lines of a balance sheet, P&L or other statement. The same accounts can be reported in different structures by using different versions.
+
+## Maintenance (OB58)
+| Element | Description |
+|---|---|
+| Version key and name | Identifies the structure |
+| Chart of accounts | Accounts available for assignment |
+| Group chart option | Use the group account number for assignment |
+| Languages | Texts in each reporting language |
+| Items | Nodes and sub-nodes of the hierarchy |
+| Item types | For example balance sheet assets, liabilities, P&L result |
+| Result items | Where the P&L result and the retained earnings are shown |
+
+## Typical structure
+```text
+FSV
+ Balance sheet
+  Assets
+  Equity and liabilities
+ Profit and loss
+  Revenue
+  Expenses
+ Result: profit or loss for the year
+ Unassigned items
+```
+
+## Setup steps
+1. Create the version and select the chart of accounts.
+2. Define the hierarchy with nodes and texts.
+3. Assign accounts to the end nodes.
+4. Mark the result nodes.
+5. Check the version for errors and unassigned accounts.
+6. Test with the trial balance.
+
+## Several versions
+| Version | Use |
+|---|---|
+| Statutory | Legal statements, local format |
+| IFRS | Group reporting |
+| Cost of sales | Function-based P&L |
+| Management | Internal analysis |
+| Cash flow | Indirect method |
+
+## Using the version
+Select it in F.01 and in Fiori financial statement apps. It can be combined with ledger, currency, profit center and segment selections.
+
+## Maintenance rules
+- Update the version when creating accounts.
+- Translate node texts for each reporting language.
+- Control changes with approval and testing, because they change published figures.
+
+See the Chart of Accounts section for the design side.

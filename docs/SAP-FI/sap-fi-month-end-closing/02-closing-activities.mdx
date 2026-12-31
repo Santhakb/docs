@@ -1,0 +1,49 @@
+---
+title: Closing Activities
+description: Sequence and dependencies
+---
+
+# Closing Activities
+
+## Why sequence matters
+Many closing tasks depend on earlier ones. If depreciation is run after the allocations, or valuation before all postings, the figures change after they were reviewed and the tasks must be repeated.
+
+## Typical sequence
+| Step | Activity | Depends on |
+|---|---|---|
+| 1 | Complete operational postings (billing, goods movements, interfaces) | Business cut-off |
+| 2 | Review parked and unposted documents | Step 1 |
+| 3 | Post recurring entries (F.14) | Step 1 |
+| 4 | Asset acquisitions, settlements, depreciation (AFAB) | Steps 1 and 3 |
+| 5 | Accruals, deferrals and provisions | Step 1 |
+| 6 | GR/IR review and clearing | Step 1 |
+| 7 | Foreign currency valuation (FAGL_FCV) | All postings in foreign currency |
+| 8 | Bank statements and bank clearing | Step 1 |
+| 9 | CO allocations (assessments, distributions) | Steps 3 to 6 |
+| 10 | Reclassification of receivables and payables (F101) | Step 7 |
+| 11 | Subledger and G/L reconciliations | Steps 1 to 10 |
+| 12 | Intercompany reconciliation | Step 11 in all entities |
+| 13 | Trial balance review and adjustments | Step 11 |
+| 14 | Close posting periods | Step 13 |
+| 15 | Financial statements and management reports | Step 14 |
+
+## Critical path
+The longest chain of dependent tasks decides the length of the close: billing, depreciation, valuation, reconciliation, review, close. Shorten the close by moving tasks earlier or running them in parallel.
+
+## Parallel tasks
+| Group | Tasks |
+|---|---|
+| Subledgers | AP, AR, assets, bank, in parallel |
+| Valuation | Foreign currency valuation after the postings are final |
+| Reviews | Reconciliations in different areas |
+
+## Repeat runs
+If a late posting changes the base, rerun the dependent tasks: valuation, allocations and reports. Keep a list of tasks that need to be repeated.
+
+## Tools to manage dependencies
+The Financial Closing Cockpit stores the tasks, dependencies and status. Use it to automate runs such as F.14 and AFAB, and to track the manual tasks.
+
+## Controls
+- Do not start a dependent task until the predecessor has been signed off.
+- Record the time when each task completed.
+- Use authorization groups to control late postings.

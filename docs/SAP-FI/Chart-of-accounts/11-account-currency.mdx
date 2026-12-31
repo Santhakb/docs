@@ -1,0 +1,40 @@
+---
+title: Account Currency
+description: Local and foreign currency settings of G/L accounts
+---
+
+# Account Currency
+
+## Where it is set
+Company code data of the G/L account master (Control data tab):
+- **Account currency**
+- **Only balances in local currency** indicator
+- **Exchange rate difference key** (where used)
+
+## Options
+| Setting | Effect |
+|---|---|
+| Account currency = company code currency | Postings can be made in any currency; amounts are converted to local |
+| Account currency = foreign currency (for example USD) | Postings only allowed in that currency, balances are kept in that currency and local currency |
+| **Only balances in local currency** selected | Balances are kept only in local currency, any transaction currency is allowed |
+
+## Use cases
+| Account | Typical setting |
+|---|---|
+| Most P&L and balance sheet accounts | Local currency |
+| Foreign currency bank account | Same foreign currency as the bank account |
+| Clearing and tax accounts | Local currency, often balances only in local currency |
+| Reconciliation accounts | Balances in local currency |
+
+## Effects
+- Foreign currency bank accounts allow balance reconciliation with bank statements in the bank's currency.
+- Valuation at month-end can revalue balances in foreign currency accounts.
+- Wrong currency at posting causes error "Account is only managed in currency xxx".
+
+## Rules
+- Account currency cannot be changed once postings exist (except in specific cases through correction transactions).
+- Use the same currency on the house bank account and the bank G/L account.
+
+## Related topics
+- Currency Configuration (Organizational Structure)
+- Foreign Currency Valuation (Month-End Closing)

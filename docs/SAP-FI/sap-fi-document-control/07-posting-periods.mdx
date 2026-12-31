@@ -1,0 +1,58 @@
+---
+title: Posting Periods
+description: Open and closed periods
+---
+
+# Posting Periods
+
+## Concept
+Posting periods define when postings are allowed. A document is posted into the period given by its **posting date** according to the **fiscal year variant**. The **posting period variant** decides if that period is open.
+
+## Components
+| Component | Role |
+|---|---|
+| Fiscal year variant (OB29) | Defines periods, including special periods 13 to 16 |
+| Posting period variant (OBBO, OBBP) | Set per company code |
+| Open and close periods (OB52) | Define which periods are open by account type |
+
+## Account types in OB52
+| Type | Description |
+|---|---|
+| + | All account types |
+| A | Assets |
+| D | Customers |
+| K | Vendors |
+| M | Materials |
+| S | G/L accounts |
+
+Each row has two period intervals. The second interval can be reserved for users with a specific authorization group.
+
+## Fiori
+The app **Manage Posting Periods** displays and changes the open periods.
+
+## Typical pattern
+- Open the current period and prior period for all account types.
+- Keep older periods closed.
+- Keep special periods closed until year-end adjustments.
+- Close G/L periods only after subledger and asset periods.
+
+## Related period controls
+| Area | Control |
+|---|---|
+| MM | Period control with MMPV |
+| Asset Accounting | Fiscal year and depreciation posting status |
+| CO | Period lock (OKP1) |
+
+All must align so that a business transaction is not accepted in one module and rejected in another.
+
+## Error "Posting period xx is not open"
+Check:
+1. The posting date and its fiscal period.
+2. The account type of the posting (for example K for vendors).
+3. The variant assigned to the company code.
+4. Whether the user has authorization for interval 2.
+
+## Good practices
+- Maintain a closing calendar that states when each period opens and closes.
+- Keep the number of open periods small.
+- Reopen a closed period only with approval and close it again promptly.

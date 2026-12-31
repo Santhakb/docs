@@ -1,0 +1,56 @@
+---
+title: Controlling Area
+description: Main CO organizational unit
+---
+
+# Controlling Area
+
+## Definition
+The **controlling area** is the main organizational unit of Controlling. All cost centers, orders and allocation cycles belong to one controlling area.
+
+## Structure
+```mermaid
+flowchart TD
+    A["Client"] --> B["Controlling area 1000"]
+    B --> C["Company code 1010"]
+    B --> D["Company code 1020"]
+    B --> E["Cost centers and orders"]
+    B --> F["Standard hierarchy"]
+    B --> G["Operating concern for margin analysis"]
+```
+
+## Settings (OKKP)
+| Setting | Meaning |
+|---|---|
+| Name and currency | Controlling area currency |
+| Chart of accounts | Must equal the chart of the assigned company codes |
+| Fiscal year variant | Must equal the variant of the company codes |
+| Standard hierarchy | Top node of the cost center hierarchy |
+| Cross-company code cost accounting | Allow postings between company codes |
+| Operating concern | For profitability analysis |
+| Currency types | Controlling area currency type and object currency |
+| Company code assignment | Which legal entities belong to the area |
+
+## Rules
+| Rule | Reason |
+|---|---|
+| One company code belongs to one controlling area | Clear responsibility |
+| Same chart of accounts and fiscal year variant | Consistent postings |
+| Controlling area currency may differ from company code currency | Group-wide cost view |
+
+## Number of controlling areas
+| Design | Use |
+|---|---|
+| One controlling area for the group | Common choice, supports cross-company allocations |
+| Several controlling areas | Different charts or fiscal years, or separate business lines |
+
+## Design considerations
+- Prefer one controlling area where possible.
+- Align the standard hierarchy with the management structure.
+- Decide on cross-company code accounting before go-live.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Company code cannot be assigned | Chart or fiscal year differs |
+| Cost center postings fail | Company code not in the controlling area |

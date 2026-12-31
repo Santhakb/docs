@@ -1,0 +1,49 @@
+---
+title: Document Validation
+description: Enforce business rules
+---
+
+# Document Validation
+
+## Role in posting
+Validation checks the entered data against business rules before the document is saved. A failed rule shows an error, warning or information message.
+
+## Where it is applied
+| Call-up point | Level |
+|---|---|
+| 1 | Document header |
+| 2 | Line item |
+| 3 | Complete document |
+
+## Rule structure
+1. **Prerequisite**: when the rule applies.
+2. **Check**: the condition that must be true.
+3. **Message**: type and text when the check fails.
+
+## Example: expense accounts need a cost center
+| Part | Content |
+|---|---|
+| Prerequisite | Account in the range of expense accounts |
+| Check | Cost center is not empty |
+| Message | Error: Enter a cost center for expense accounts |
+
+## Other typical rules
+| Rule | Message type |
+|---|---|
+| Manual documents (type SA) require a header text | Error |
+| Posting date more than 30 days before document date | Warning |
+| Reference mandatory for document type KR | Error |
+| Profit center required on revenue lines | Error |
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define validation | GGB0 |
+| Activate for company code and call-up point | OB28 |
+
+## Testing
+- Test with dialog entry, Fiori entry and interface postings.
+- Check that background jobs and payment runs are not blocked by new rules.
+- Keep the rule list with owner and purpose.
+
+See the Document Control section for more detail.

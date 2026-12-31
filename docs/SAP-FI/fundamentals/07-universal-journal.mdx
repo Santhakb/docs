@@ -1,0 +1,59 @@
+---
+title: Universal Journal
+description: ACDOCA and integration of FI and CO
+---
+
+# Universal Journal
+
+## Concept
+Introduced with SAP S/4HANA Finance, the **Universal Journal** stores all line items of financial accounting, management accounting, asset accounting, material ledger and profitability in **one table: ACDOCA**.
+
+## Tables replaced or merged (conceptually)
+| Former component | Former tables |
+|---|---|
+| G/L line items (New G/L) | FAGLFLEXA |
+| Controlling line items | COEP |
+| Asset Accounting line items | ANEP, ANLC values |
+| Material Ledger line items | MLIT |
+| Profitability Analysis (account-based) | CE4xxxx / COPA tables |
+| Totals tables | GLT0, FAGLFLEXT, COSP, COSS (now calculated or kept as compatibility views) |
+
+## Why it matters
+- **No reconciliation** between FI and CO, they are the same record.
+- **Single source of truth** for reporting and drill-down.
+- **Reduced data footprint** and real-time results on HANA.
+- Every posting can carry cost center, profit center, segment, functional area and more.
+
+## Key fields in ACDOCA
+| Field | Meaning |
+|---|---|
+| RLDNR | Ledger |
+| RBUKRS | Company code |
+| GJAHR / BELNR / DOCLN | Fiscal year, document number, line |
+| RACCT | G/L account |
+| RCNTR | Cost center |
+| PRCTR | Profit center |
+| SEGMENT | Segment |
+| RHCUR / RKCUR | Local and group currency |
+| HSL / KSL / WSL | Amount in company code, group and transaction currency |
+| DRCRK | Debit/credit indicator |
+| POPER | Posting period |
+
+## Document structure now
+- **BKPF**: header
+- **ACDOCA**: line items (all ledgers and currencies)
+- **BSEG**: still exists for compatibility and subledger specific line data
+
+## Integration of FI and CO
+- Primary cost postings (expenses) are one document in FI and CO.
+- Secondary postings (allocations) are written directly into ACDOCA.
+- Real-time reporting across all dimensions without extraction to BW.
+
+## Related capabilities
+- Multiple ledgers (leading, non-leading, extension)
+- Multiple currencies (up to 10 currency fields)
+- Document splitting for balance sheets by profit center and segment
+
+## Basic checks
+- Display data: transaction **SE16N** or Fiori app **Display Line Items in General Ledger**.
+- Compare balances: Fiori **Trial Balance**.

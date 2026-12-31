@@ -1,0 +1,41 @@
+---
+title: Reconciliation Accounts
+description: Integration with subledgers
+---
+
+# Reconciliation Accounts
+
+## Concept
+A reconciliation account is a G/L account that is updated automatically by postings in a subledger (customers, vendors, assets). Its balance always equals the total of the subledger accounts that point to it.
+
+## Configuration in G/L master data
+Control data tab, field **Reconciliation account for account type**:
+- Customers
+- Vendors
+- Assets
+
+Other settings:
+- **Open item management** and **line item display** on
+- **Post automatically only** on
+- Currency: local, balances in local currency
+
+## Linking
+| Subledger | Link |
+|---|---|
+| Customer / Vendor | Reconciliation account in the company code data of the Business Partner |
+| Asset | Asset class account determination (acquisition cost and accumulated depreciation accounts) |
+
+## Rules
+- No direct posting is allowed to a reconciliation account; use the subledger account.
+- Do not change the account type after postings exist.
+- Create separate reconciliation accounts per business need (domestic, foreign, related party), not per partner.
+
+## Special G/L accounts
+Down payments, bills of exchange and other special transactions use **alternative reconciliation accounts**, assigned to the normal reconciliation account for the special G/L indicator.
+
+## Checking the balance
+Compare:
+- G/L account balance (FAGLB03 or Trial Balance app) with
+- Customer or vendor balances report or asset reconciliation report.
+
+Differences are rare in S/4HANA, because both sides update from the same document, but they can appear after data migration or manual corrections.

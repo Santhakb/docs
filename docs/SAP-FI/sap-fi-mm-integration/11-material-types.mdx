@@ -1,0 +1,65 @@
+---
+title: Material Types
+description: Raw materials, finished goods, trading goods
+---
+
+# Material Types
+
+## Definition
+The **material type** groups materials with the same business role and sets default behavior in the material master, including whether the material is valuated and which valuation classes are allowed.
+
+## Standard material types
+| Type | Key | Typical use |
+|---|---|---|
+| Raw material | ROH | Purchased for production |
+| Semi-finished product | HALB | Produced and used in later production |
+| Finished product | FERT | Produced for sale |
+| Trading goods | HAWA | Bought and sold without change |
+| Operating supplies | HIBE | Consumed in operations |
+| Packaging | VERP | Packaging material |
+| Non-stock material | NLAG | Not kept in stock |
+| Non-valuated material | UNBW | Quantity only, no value |
+| Services | DIEN | Services for purchasing |
+
+## What the type controls
+| Setting | Meaning |
+|---|---|
+| Quantity and value update | Whether FI is posted |
+| Account category reference | Which valuation classes are allowed |
+| Price control default | Standard or moving average |
+| Procurement type | Purchased, produced or both |
+| Screen sequence and views | Which views the master record has |
+| Number range | Range for material numbers |
+
+## Mapping
+```mermaid
+flowchart LR
+    A["Material type ROH"] --> B["Account category reference"]
+    B --> C["Valuation class 3000"]
+    C --> D["Inventory account"]
+    E["Material type HAWA"] --> F["Another reference"]
+    F --> G["Valuation class 3100"]
+    G --> H["Trading goods account"]
+```
+
+## Accounting consequences
+| Type | Posting at goods receipt |
+|---|---|
+| Valuated stock material | Dr Inventory, Cr GR/IR |
+| Non-stock material | Dr Consumption, Cr GR/IR |
+| Non-valuated material | No posting, quantity only |
+| Service | No stock posting, service entry sheet |
+
+## Configuration
+Material types are defined in OMS2. Copy a standard type for a customer-specific one.
+
+## Design guidelines
+- Keep types aligned with how the business and auditors classify stock.
+- Do not change the value update indicator after stock exists.
+- Define valuation classes for each type before material creation.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Material cannot be valuated | Type set to quantity only |
+| Wrong inventory account | Type's reference allows a different class |

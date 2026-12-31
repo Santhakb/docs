@@ -1,0 +1,64 @@
+---
+title: Secondary Cost Elements
+description: Internal cost allocations
+---
+
+# Secondary Cost Elements
+
+## Definition
+A **secondary cost element** is used only in Controlling to record **internal allocations**, such as assessments, activity allocations and settlements. In S/4HANA it is a **G/L account of type "Secondary Costs"**.
+
+## Properties
+| Property | Description |
+|---|---|
+| No external effect | It does not change the total P&L; sender credit equals receiver debit |
+| Created in | G/L master with type Secondary Costs |
+| Cost element category | Defines the use, for example assessment, activity allocation or settlement |
+| Account assignment | CO objects as sender and receiver |
+
+## Typical categories
+| Category | Use |
+|---|---|
+| 42 | Assessment |
+| 43 | Internal activity allocation |
+| 21 | Internal settlement |
+| 31 | Order or project results analysis |
+| 41 | Overhead surcharge |
+
+Check the available categories in your system.
+
+## Example: assessment of IT costs
+| Sender and receiver | Secondary cost element | Debit | Credit |
+|---|---|---|---|
+| Receiver cost center Sales | Assessment IT | 60,000 | |
+| Receiver cost center Production | Assessment IT | 40,000 | |
+| Sender cost center IT | Assessment IT | | 100,000 |
+
+The sender is credited, and the receivers are debited. The total is zero.
+
+## Flow
+```mermaid
+flowchart LR
+    A["Sender: IT cost center, primary costs 100,000"] --> B["Assessment cycle"]
+    B --> C["Secondary cost element 42"]
+    C --> D["Sales 60,000"]
+    C --> E["Production 40,000"]
+    A --> F["Sender credited 100,000"]
+```
+
+## Reporting
+Cost center reports show primary and secondary costs separately, so managers see their own costs and the allocated share.
+
+## FI view
+Secondary cost elements do not create balance sheet or P&L effects in FI. They appear in the journal as CO documents.
+
+## Design rules
+- Use a few secondary cost elements, each for one type of allocation.
+- Avoid using them for external costs.
+- Keep names clear (for example Assessment IT, Activity allocation).
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Allocation fails | Secondary cost element missing or wrong category |
+| Totals do not balance | Allocation not complete or locked period |

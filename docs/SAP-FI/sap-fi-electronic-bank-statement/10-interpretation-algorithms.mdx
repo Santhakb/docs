@@ -1,0 +1,68 @@
+---
+title: Interpretation Algorithms
+description: Match bank statement items
+---
+
+# Interpretation Algorithms
+
+## Concept
+An **interpretation algorithm** is the program logic that analyzes a statement line to identify the **business partner** and the **open items** to be cleared. It is assigned to a posting rule or external transaction code.
+
+## Standard algorithms
+| Algorithm | Use |
+|---|---|
+| 000 | No interpretation |
+| 001 | Standard algorithm, searches the note to payee for document numbers and references |
+| Country-specific algorithms | For formats such as payment slips and reference numbers in some countries |
+
+The delivered list varies by release, so check which are available.
+
+## Steps of the standard algorithm
+```mermaid
+flowchart TD
+    A["Statement line"] --> B["Extract references using search strings"]
+    B --> C["Find open items by document number, reference or assignment"]
+    C --> D{"Items found?"}
+    D -->|Yes| E["Determine the customer or vendor from the items"]
+    D -->|No| F["Try bank account of the payer"]
+    F --> G{"Partner found?"}
+    G -->|Yes| H["Post on account or clear by amount"]
+    G -->|No| I["Leave for post-processing"]
+    E --> J["Clear items and post"]
+```
+
+## Matching criteria
+| Criterion | Description |
+|---|---|
+| Document number | Number of the FI or billing document |
+| Reference number | Reference field of the invoice |
+| Assignment | Assignment field in the items |
+| Amount | Exact amount of one or several items |
+| Bank details | Payer bank account stored in the Business Partner |
+| Customer or vendor number | Found in the note to payee |
+
+## Choosing algorithms
+| Case | Choice |
+|---|---|
+| Typical customer receipts with invoice numbers | 001 |
+| Structured payment references | A country-specific algorithm, if available |
+| Charges, interest and transfers | 000 (no interpretation needed) |
+
+## Customization
+Customer-specific algorithms can be built where standard logic does not match your references. Keep them simple and well tested.
+
+## Performance and quality
+- More references in the statement give a higher clearing rate.
+- Several algorithms can be combined by posting rule.
+- Check logs to see how items were matched.
+
+## Controls
+- Document the algorithm used for each posting rule.
+- Measure the auto-clearing rate by bank and customer.
+- Review false matches and correct strings and master data.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Items not found | Reference format differs from the document |
+| Multiple matches | Duplicate references |

@@ -1,0 +1,60 @@
+---
+title: WHT Reconciliation
+description: Reconciling deductions and liabilities
+---
+
+# WHT Reconciliation
+
+## Aim
+Make sure that tax deducted, tax deposited and tax reported are consistent, and that the WHT payable accounts agree with the reports.
+
+## Three-way view
+```mermaid
+flowchart TD
+    A["WHT payable account in G/L"] --- B["WHT report from WHT items"]
+    B --- C["Deposits to authority"]
+    C --- D["Return filed"]
+    A --- C
+    D --- E["Supplier certificates"]
+```
+
+## Steps
+1. Run the trial balance for the WHT payable accounts at period end.
+2. Run the WHT report for the same period, company code and types.
+3. Compare totals by account and by type.
+4. Compare the deposits made with the amounts due.
+5. Compare the return with the report.
+6. Investigate and correct differences.
+7. Sign off and archive.
+
+## Example
+| Item | Amount |
+|---|---|
+| WHT payable balance at month-end | 185,000 |
+| Deducted in the month per WHT report | 185,000 |
+| Deposited with the authority | 150,000 |
+| Still to deposit | 35,000 |
+
+If the balance is 190,000 against a report of 185,000, a manual posting or an unmatched reversal may exist.
+
+## Common causes of differences
+| Cause | Action |
+|---|---|
+| Manual posting to the payable account | Reverse and post through the WHT process |
+| Reversal not matched to the original WHT | Check reversal documents |
+| Deposit not posted | Post the payment |
+| Deduction missing for a supplier | Correct the master data, post an adjustment |
+| Period mismatch | Align invoice-time and payment-time reporting dates |
+| Exchange rate difference | Check the currency used for the report |
+
+## Supplier side checks
+| Check | Why |
+|---|---|
+| Certificates issued equal the deductions | Avoid disputes |
+| Supplier statements | Suppliers report credit claims |
+| Credit shown by the authority | Compare with the deductions reported |
+
+## Controls
+- Reconciliation every month.
+- Independent review.
+- Items older than the legal deposit date are escalated at once.

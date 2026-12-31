@@ -1,0 +1,60 @@
+---
+title: Field Status Variants
+description: Company code field control
+---
+
+# Field Status Variants
+
+## Definition
+A **field status variant** is a collection of **field status groups**. It is assigned to a company code, so all G/L accounts of that company code use groups from the same variant.
+
+## Structure
+```text
+Field Status Variant (assigned to company code)
+ ├── Field Status Group A (for example general accounts)
+ │     └── Field settings: required, optional, display, suppressed
+ ├── Field Status Group B (for example expense accounts)
+ └── Field Status Group C (for example bank accounts)
+```
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define field status variants and groups | OBC4 |
+| Assign variant to company code | OBC5 |
+| Copy variant | OBC4 (copy function) |
+| Assign group in G/L master | FS00, Create/bank/interest tab |
+
+Steps:
+1. Copy a standard variant (SAP delivers sample variants).
+2. Create or adjust field status groups.
+3. Maintain field settings by field group (for example payment transactions, additional account assignments, tax fields).
+4. Assign the variant to the company code.
+5. Enter the group in each G/L account.
+
+## Field groups
+Fields are arranged in groups such as:
+- General data
+- Payment transactions
+- Document header text
+- Additional account assignments (cost center, order, profit center, segment)
+- Tax data
+- Asset fields
+- Real estate fields
+
+You set the status for each group in the field status group.
+
+## Sharing across company codes
+- Several company codes can share one variant, which keeps the same field behavior across the group.
+- A separate variant is only needed if a country or entity needs different rules.
+
+## Rules
+- Every G/L account in a company code must have a group that exists in the company code's variant.
+- Changing a group affects all accounts that use it.
+- Do not change the variant of a company code once accounts exist, unless the group keys match.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Group not found when creating account | Group not defined in the company code's variant |
+| Field behaves differently between company codes | Different variants assigned |

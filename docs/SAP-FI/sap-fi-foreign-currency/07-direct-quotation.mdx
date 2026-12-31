@@ -1,0 +1,51 @@
+---
+title: Direct Quotation
+description: Foreign currency expressed in local currency
+---
+
+# Direct Quotation
+
+## Definition
+In **direct quotation**, the rate states how much **local currency** is needed for one unit (or a set number of units) of the **foreign currency**.
+
+Example for a company with INR as local currency:
+
+**1 USD = 83.50 INR**
+
+## Properties
+| Property | Description |
+|---|---|
+| Base | Foreign currency (the unit) |
+| Value | Local currency amount |
+| Typical in | Most countries for daily postings |
+| Entry in SAP | Direct quotation column in OB08 |
+
+## Conversion
+```mermaid
+flowchart LR
+    A["USD amount"] -->|"multiply by direct rate 83.50"| B["INR amount"]
+    B -->|"divide by direct rate 83.50"| A
+```
+
+| Calculation | Result |
+|---|---|
+| USD 1,000 to INR | 1,000 x 83.50 = 83,500 |
+| INR 83,500 to USD | 83,500 divided by 83.50 = 1,000 |
+
+## Ratios
+For currencies with small unit values, the rate is quoted for several units, for example 100 JPY = 55.00 INR. The ratios are then 100 : 1 and the translation uses the formula with factors.
+
+## Display
+Reports and the rate table can show direct and indirect values side by side. The user must check which one is shown before entering a rate.
+
+## Typical mistakes
+| Mistake | Effect |
+|---|---|
+| Entering an indirect rate in the direct column | Amounts are wrong by the square of the rate |
+| Omitting ratios for JPY | Amount off by 100 |
+| Mixing local and foreign currency pairs | Rate not found or inverted |
+
+## Practice
+- Confirm quotation convention with treasury.
+- Test the rate by posting a sample document and checking the local amount.
+- Use inverse rate maintenance only where documented.

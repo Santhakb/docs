@@ -1,0 +1,58 @@
+---
+title: Troubleshooting
+description: Incorrect automatic G/L postings
+---
+
+# Troubleshooting
+
+## Diagnosis tree
+```mermaid
+flowchart TD
+    A["Wrong or missing G/L posting from MM"] --> B{"Message account not defined?"}
+    B -->|Yes| C["Check OBYC entry for key, class and modifier"]
+    B -->|No| D{"Right valuation class in material master?"}
+    D -->|No| E["Correct class, allowed by account category reference"]
+    D -->|Yes| F{"Movement type has correct account modifier?"}
+    F -->|No| G["Correct movement type configuration"]
+    F -->|Yes| H{"Plant assigned to company code?"}
+    H -->|No| I["Assign plant, check chart of accounts"]
+    H -->|Yes| J["Simulate with OMWB and check periods"]
+```
+
+## Common problems
+| Symptom | Likely cause |
+|---|---|
+| Account not defined for key and class | Missing entry in OBYC |
+| Posting to the wrong inventory account | Wrong valuation class |
+| Consumption posted to wrong expense account | GBB modifier of the movement type or class mapping |
+| Price difference posted to unexpected account | PRD entry or price control |
+| GR/IR account not found | WRX missing for the class |
+| No accounting document from goods movement | Material not valuated or movement without value update |
+| Posting period closed | MM period (MMPV) or FI period |
+| Different accounts in two plants | Different valuation grouping code or chart |
+| Tax code missing in invoice | Order tax code missing |
+
+## Step by step
+1. Read the message and the key, class and modifier it names.
+2. Display the material document and open the **accounting documents** tab.
+3. Check the **material master** accounting view: valuation class and price control.
+4. Check the **movement type** and its account modifier.
+5. Use **OMWB** to simulate the postings for the plant, class and movement type.
+6. Check **OBYC** for the key, with the chart of accounts of the company code.
+7. Check the plant and company code assignment, and the MM and FI periods.
+8. After the fix, repeat the posting with a test document.
+
+## Typical fixes
+| Problem | Fix |
+|---|---|
+| Missing account | Add the entry in OBYC and test with OMWB |
+| Wrong class | Change class (with controls) or correct master data |
+| Wrong modifier | Correct in the movement type or the account table |
+| Closed period | Use an open period, or reopen with approval |
+| Wrong posting already made | Reverse the material document and repost, or post a correction |
+
+## Prevention
+- Test every new material type, class, plant and movement type with OMWB and sample postings.
+- Review the account table (OBYC) in change control.
+- Run regular checks of stock value lists against the G/L.
+- Keep a mapping of classes, keys and accounts as documentation.

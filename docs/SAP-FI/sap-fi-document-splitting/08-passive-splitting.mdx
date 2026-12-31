@@ -1,0 +1,54 @@
+---
+title: Passive Splitting
+description: Carrying characteristics into subsequent postings
+---
+
+# Passive Splitting
+
+## Concept
+**Passive splitting** applies to postings that **clear** earlier documents, such as payments. The system copies the characteristics from the **cleared item** instead of deriving them from lines in the current document.
+
+## Example
+A payment of 177,000 clears the vendor invoice that was split into profit centers A and B:
+| Original invoice (vendor) | Split |
+|---|---|
+| Profit center A | 118,000 Cr |
+| Profit center B | 59,000 Cr |
+
+The payment follows the same split:
+| Line | Profit center A | Profit center B |
+|---|---|---|
+| Vendor (clearing) | 118,000 Dr | 59,000 Dr |
+| Bank | 118,000 Cr | 59,000 Cr |
+
+## Flow
+```mermaid
+flowchart TD
+    A["Payment document clears vendor invoice"] --> B["Read split lines of the cleared item"]
+    B --> C["Copy profit center and segment"]
+    C --> D["Create bank lines with same split"]
+    D --> E["Document balances for each profit center"]
+```
+
+## What uses passive splitting
+| Process | Example |
+|---|---|
+| Payments | Vendor and customer payments |
+| Clearing postings | Clearing of open items |
+| Cash discount, exchange differences | Posted with the same split as the cleared items |
+| Credit memos | Follow the invoice they refer to |
+
+## Advantages
+- No need to enter the characteristic in the payment.
+- Balance sheet and P&L effects stay consistent between invoice and payment.
+
+## Limitations
+| Case | Result |
+|---|---|
+| Payment on account (no cleared item) | Default account assignment or entered value |
+| Partial payment | Split in the proportion of the cleared item |
+| Cleared item without characteristic | Default account assignment |
+
+## Controls
+- Check unusual default assignments in payment documents.
+- Make sure invoices are split before payments are posted.

@@ -1,0 +1,50 @@
+---
+title: Recurring Entries
+description: Repeated accounting transactions
+---
+
+# Recurring Entries
+
+## Purpose
+Recurring entries automate postings that repeat on a regular schedule with the same amounts: rent, insurance, subscriptions, loan interest and depreciation-like allocations.
+
+## Components
+1. **Recurring entry original document** (template), not a real posting.
+2. **Recurring entry run** that creates actual documents on the schedule.
+
+## Transactions
+| Activity | T-code |
+|---|---|
+| Create recurring entry document | FBD1 |
+| Change, display | FBD2, FBD3 |
+| Run recurring entries | F.14 |
+| Fiori | Manage Recurring Journal Entries |
+
+## Template parameters
+| Parameter | Meaning |
+|---|---|
+| First run on | First date the document is created |
+| Last run on | Last date |
+| Interval in months | Frequency (1 = monthly, 3 = quarterly) |
+| Run date | Day of the month for the run |
+| Document type and posting key | As for a normal posting |
+| Amounts and accounts | The posting to be repeated |
+
+## Example
+Monthly rent of 50,000 is set up once with debit on rent expense and credit on the bank accrual account. Each month F.14 posts the document automatically.
+
+## Running F.14
+1. Enter company code, recurring entry document number and run date.
+2. Run in test mode first and check the log.
+3. Run in update mode to create documents.
+4. Check the batch input session or direct posting results.
+
+## Controls
+- Schedule F.14 as a background job on each period start.
+- Check the log for errors such as closed period or blocked account.
+- Change the template when the contract amount changes.
+
+## Related alternatives
+- **Sample documents** (templates without amounts) for repeated entries with varying values.
+- **Accrual engine** for contract-based accruals.
+- Standing orders and payment programs for bank-related recurring payments.

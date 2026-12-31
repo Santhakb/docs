@@ -1,0 +1,67 @@
+---
+title: Procurement Process
+description: Purchase requisition and purchase order
+---
+
+# Procurement Process
+
+## Steps
+| Step | Transaction | Accounting effect |
+|---|---|---|
+| Purchase requisition | ME51N | None, a request |
+| Purchase order | ME21N | None in FI, commitments may show in CO |
+| Goods or service receipt | MIGO, ML81N | Yes, see Goods Receipt |
+| Invoice verification | MIRO | Yes, see Invoice Receipt |
+| Payment | F110, F-53 | Clears the vendor |
+
+```mermaid
+flowchart LR
+    A["Requisition"] --> B["Purchase order"]
+    B --> C["Goods or service receipt"]
+    C --> D["Invoice verification"]
+    D --> E["Payment"]
+    B -. "no posting" .-> F["Commitment in CO"]
+```
+
+## Account assignment category
+The purchase order item states where the cost goes.
+| Category | Meaning | GR posts to |
+|---|---|---|
+| Blank | Stock material | Inventory account |
+| K | Cost center | Expense of the cost center |
+| A | Asset | Asset account |
+| P | Project | WBS element |
+| F | Internal order | Order costs |
+| U | Unknown | Entered at invoice time |
+
+```mermaid
+flowchart TD
+    A["PO item"] --> B{"Account assignment category"}
+    B -->|Blank| C["Stock, inventory account"]
+    B -->|K| D["Expense on cost center"]
+    B -->|A| E["Asset"]
+    B -->|P or F| F["Project or order"]
+```
+
+## Important data in the order
+| Data | Use |
+|---|---|
+| Vendor | Payable and payment terms |
+| Material or short text | Valuation and account determination |
+| Price and currency | Basis for GR/IR and variances |
+| Tax code | Used in invoice verification |
+| Delivery date and quantity | Goods receipt control |
+| Plant | Company code and chart of accounts |
+| Order type and release | Approval and control |
+
+## Controls
+- Release strategies for large orders.
+- Budget or commitment checks in CO.
+- Three-way match in invoice verification: order, receipt and invoice.
+- Segregation of duties between ordering, receiving and invoicing.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Wrong expense account later | Wrong account assignment category |
+| Order cannot be received | Not released or blocked |

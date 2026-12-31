@@ -1,0 +1,62 @@
+---
+title: Profit Centers
+description: Business-unit profitability
+---
+
+# Profit Centers
+
+## Definition
+A **profit center** is an organizational unit for which revenues and costs are reported, so its profitability can be assessed. In S/4HANA, profit center is a field in every Universal Journal line.
+
+## Maintenance
+| Activity | T-code or app |
+|---|---|
+| Create, change, display | KE51, KE52, KE53 |
+| Manage profit centers | Fiori app Manage Profit Centers |
+| Hierarchy | Standard hierarchy and profit center groups |
+
+## Master data
+| Field | Meaning |
+|---|---|
+| Profit center and validity | Key and dates |
+| Controlling area | Organization |
+| Company code assignment | Entities where it can be used |
+| Segment | For segment reporting |
+| Person responsible | Manager |
+| Hierarchy node | Standard hierarchy |
+
+## Where the profit center comes from
+```mermaid
+flowchart TD
+    A["Cost center master"] --> P["Profit center on posting"]
+    B["Internal order or WBS master"] --> P
+    C["Material plant data"] --> P
+    D["Asset master"] --> P
+    E["Sales order"] --> P
+    F["Manual entry"] --> P
+    G["No source found"] --> H["Dummy profit center"]
+    P --> I["Universal Journal line"]
+    H --> I
+```
+
+## Uses
+| Use | Description |
+|---|---|
+| P&L by profit center | Revenue and cost for a business unit |
+| Balance sheet by profit center | With document splitting |
+| Segment reporting | Segment derived from the profit center |
+| Internal transfers | Between profit centers |
+
+## Profit center and cost center
+A cost center belongs to one profit center at a time. Costs on the cost center show in the P&L of the profit center.
+
+## Controls
+- Keep a dummy profit center for unassigned items and monitor it.
+- Control changes in master data, because they affect reports.
+- Review assignments when organizations change.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Large amounts on the dummy profit center | Missing derivation |
+| Wrong profit center on postings | Outdated assignment in the master |

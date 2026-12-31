@@ -1,0 +1,63 @@
+---
+title: Tax Account Determination
+description: Input and output tax accounts
+---
+
+# Tax Account Determination
+
+## Lookup (OB40)
+Tax accounts are assigned by **tax procedure**, **process key** and, where needed, **tax code**.
+
+| Element | Meaning |
+|---|---|
+| Chart of accounts | Operating chart |
+| Tax procedure | Calculation procedure of the country |
+| Process key | Output tax, input tax, non-deductible tax, reverse charge, and so on |
+| Tax code | Optional, for different accounts per code |
+| Account | G/L account to post |
+
+## Flow
+```mermaid
+flowchart TD
+    A["Posting with tax code I1"] --> B["Tax calculated from the tax procedure"]
+    B --> C["Condition type with process key VST"]
+    C --> D["OB40 entry for chart, procedure, key and code"]
+    D --> E["Input tax account"]
+    E --> F["Tax line in the document"]
+```
+
+## Typical assignments
+| Process key (example) | Account |
+|---|---|
+| Output tax | Output tax payable |
+| Input tax | Input tax receivable |
+| Non-deductible tax | Expense account for the tax |
+| Reverse charge output | Reverse charge output account |
+| Reverse charge input | Reverse charge input account |
+| Cash discount tax correction | Tax adjustment account |
+
+## Design points
+| Decision | Options |
+|---|---|
+| Accounts by tax code | One account per code when return lines need it |
+| Reverse charge accounts | Separate accounts for input and output |
+| Non-deductible tax | Post to the expense, linked to the cost center |
+| Tax components (for example central, state, integrated) | One account for each component where the law needs it |
+
+## Master data settings
+Tax accounts should be set to **post automatically only**, without tax category, so users cannot post to them manually.
+
+## Checks
+| Check | Reason |
+|---|---|
+| Every tax code that is used has account entries | Avoid errors |
+| Accounts exist in all company codes | Posting needs them |
+| Reconcile tax accounts with returns | Control |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Tax account not found | Missing OB40 entry |
+| Wrong account for reverse charge | Process key assignment |
+
+See the Tax Configuration section for tax codes and procedures.

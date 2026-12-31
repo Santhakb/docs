@@ -1,0 +1,56 @@
+---
+title: Foreign Currency Valuation
+description: Exchange rate valuation
+---
+
+# Foreign Currency Valuation
+
+## Purpose
+Open items and balances in foreign currency are revalued at the **closing rate** so that the balance sheet shows them at current value. The difference is an **unrealized** gain or loss.
+
+## Program
+**FAGL_FCV** performs the valuation for G/L balances, vendor and customer open items, and other open items.
+
+## Setup
+| Item | Where |
+|---|---|
+| Exchange rate type and rates | OB07, OB08 |
+| Valuation methods | OB59 |
+| Valuation areas | Settings for the ledger and company code |
+| Gain and loss accounts | Account determination (OBA1) |
+| Balance sheet adjustment accounts | Adjustment accounts for receivables and payables |
+
+## Valuation methods
+| Method | Effect |
+|---|---|
+| Lowest value principle | Only losses are recognized (prudence) |
+| Strict lowest value principle | Losses on items and gains not offset |
+| Always valuate | Gains and losses are both posted |
+
+The method follows the accounting policy of the ledger.
+
+## Steps
+1. Maintain exchange rates for the key date.
+2. Post all foreign currency documents of the period.
+3. Run FAGL_FCV in **test mode** and review.
+4. Run with posting and set the **reversal posting date** (the first day of the next period).
+5. Review the documents and the gain or loss accounts.
+6. Confirm reversal in the next period.
+
+## Example
+Open vendor invoice USD 10,000, posted at 83.00, closing rate 84.00.
+| Account | Debit | Credit |
+|---|---|---|
+| Exchange loss (unrealized) | 10,000 | |
+| Adjustment of vendor balance | | 10,000 |
+
+Next month the valuation is reversed, and the realized difference arises when the invoice is paid.
+
+## Parallel ledgers
+Run the valuation for each ledger, using its valuation method and rate type.
+
+## Controls
+- Rates are approved and documented.
+- Valuation runs after all postings and before reporting.
+- Valuation is rerun if late postings are made.
+- Reconcile gain and loss accounts with the run log.

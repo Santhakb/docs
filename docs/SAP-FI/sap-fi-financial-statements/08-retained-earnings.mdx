@@ -1,0 +1,50 @@
+---
+title: Retained Earnings
+description: Carry-forward of profit or loss
+---
+
+# Retained Earnings
+
+## Concept
+Retained earnings is the accumulated profit or loss that has not been distributed. It is part of equity.
+
+## Reporting view
+| Time | What the balance sheet shows |
+|---|---|
+| During the year | Retained earnings from previous years plus **profit or loss for the current year**, which is calculated from the P&L accounts |
+| After the year-end carryforward | The previous result is part of retained earnings and the new year starts with zero P&L balances |
+
+The FSV has a **result node** that adds the current P&L result into equity.
+
+## Year-end transfer
+Program **FAGLGVTR** (Balance Carryforward) transfers:
+- Balance sheet balances to period 0 of the new year
+- P&L balances to the **retained earnings account** assigned in OB53 for the P&L statement account type
+
+## Example
+| Item | Amount |
+|---|---|
+| Revenue | 10,000,000 |
+| Expenses | -9,100,000 |
+| Profit for the year | 900,000 |
+| Retained earnings, opening | 3,000,000 |
+| Retained earnings after carryforward | 3,900,000 |
+
+## Dividends and appropriations
+Dividends and transfers to reserves are posted as separate G/L documents: Dr Retained earnings / Cr Dividend payable or Reserve. They are posted in the year of approval.
+
+## Settings
+| Item | Where |
+|---|---|
+| Retained earnings accounts | OB53 |
+| P&L statement account types | Master data of P&L accounts |
+| Result nodes | FSV |
+| Carryforward program | FAGLGVTR |
+
+## Checks
+- Balance sheet total is unchanged by the carryforward.
+- Retained earnings opening balance equals the prior closing plus result.
+- Rerun the carryforward after late postings in the old year.
+
+## Parallel ledgers
+Run the carryforward for each ledger. Different accounting principles can give different results and retained earnings.

@@ -1,0 +1,57 @@
+---
+title: Consignment
+description: Consignment stock and settlement
+---
+
+# Consignment
+
+## Vendor consignment
+The vendor places stock at the company's site, and the vendor **owns the stock** until the company withdraws it. The company has no liability until consumption.
+
+## Process
+| Step | Transaction | Accounting effect |
+|---|---|---|
+| Consignment purchase order | ME21N, item category K | None |
+| Receipt into consignment stock | MIGO 101 | None (no value) |
+| Withdrawal for use | Issue to cost center, order or transfer to own stock | Dr Consumption or Inventory, Cr Consignment liability (key KON) |
+| Settlement with the vendor | MRKO | Dr Consignment liability, Cr Vendor |
+
+## Flow
+```mermaid
+sequenceDiagram
+    participant V as Vendor
+    participant W as Warehouse
+    participant F as FI
+    V->>W: Delivers consignment stock
+    Note over W,F: No accounting entry
+    W->>F: Withdrawal of 10 units at 50
+    F->>F: Dr Consumption 500, Cr Consignment liability 500
+    W->>V: Settlement run
+    F->>F: Dr Consignment liability 500, Cr Vendor 500
+```
+
+## Example
+Withdrawal of 10 units at 50 plus 18 percent tax at settlement:
+| Event | Debit | Credit |
+|---|---|---|
+| Withdrawal | Consumption 500 | Consignment liability 500 |
+| Settlement | Consignment liability 500, Input tax 90 | Vendor 590 |
+
+## Customer consignment
+The company places stock at the customer's site.
+| Step | Effect |
+|---|---|
+| Fill-up | Stock moves to customer consignment, still company inventory |
+| Issue (sale) | Billing and cost of goods sold when the customer uses the stock |
+| Return or pickup | Stock moves back |
+
+## Controls
+- Settle regularly, so that liabilities are complete at period-end.
+- Reconcile consignment stock with the vendor.
+- Check the consignment liability account at each close.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No liability posted at withdrawal | Wrong item category or movement |
+| Settlement price differs | Consignment price from the info record |

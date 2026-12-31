@@ -1,0 +1,59 @@
+---
+title: Realized Exchange Differences
+description: Differences recognized during settlement
+---
+
+# Realized Exchange Differences
+
+## Definition
+A **realized exchange difference** is the gain or loss recognized when a foreign currency item is **cleared** at a rate different from the rate at which it was posted. It is real, because settlement fixes the amount in local currency.
+
+## Calculation
+Difference = local currency amount at clearing rate minus local currency amount at posting rate, for the cleared document currency amount.
+
+## Who gains and who loses
+| Item | Rate rises | Rate falls |
+|---|---|---|
+| Payable (vendor) | Loss | Gain |
+| Receivable (customer) | Gain | Loss |
+| Foreign currency bank balance | Gain | Loss |
+
+## Examples
+| Case | Posting rate | Clearing rate | Result |
+|---|---|---|---|
+| Vendor USD 1,000 | 83.00 | 83.60 | Loss 600 |
+| Vendor USD 1,000 | 83.00 | 82.50 | Gain 500 |
+| Customer USD 1,000 | 83.00 | 83.60 | Gain 600 |
+| Customer USD 1,000 | 83.00 | 82.50 | Loss 500 |
+
+## How SAP posts it
+```mermaid
+flowchart TD
+    A["Clearing of open items"] --> B["Compare local amounts at posting and clearing"]
+    B --> C{"Difference found?"}
+    C -->|No| D["No extra line"]
+    C -->|Yes| E["Add exchange difference line to clearing document"]
+    E --> F{"Gain or loss"}
+    F -->|Gain| G["Realized gain account"]
+    F -->|Loss| H["Realized loss account"]
+```
+
+## Accounts
+Realized gain and loss accounts are defined with the exchange rate difference account determination (OBA1) for the company code. Separate accounts are common for vendors, customers and G/L open items.
+
+## Open item accounts in G/L
+G/L accounts with open item management in foreign currency also create realized differences at clearing.
+
+## Effect on reports
+Realized differences are in the P&L of the period of clearing. They appear in the clearing document as additional lines.
+
+## Controls
+- Reconcile the accounts with the clearing documents.
+- Review large differences for rate errors.
+- Check that the right accounts are used for gains and for losses.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not found | Missing account determination |
+| Difference posted in the wrong period | Clearing date outside the expected period |

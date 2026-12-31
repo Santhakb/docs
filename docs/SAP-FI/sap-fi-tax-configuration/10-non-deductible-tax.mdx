@@ -1,0 +1,55 @@
+---
+title: Non-Deductible Tax
+description: Tax that cannot be recovered
+---
+
+# Non-Deductible Tax
+
+## Concept
+Some input tax cannot be recovered from the tax authority. The non-recoverable amount becomes part of the **cost** of the purchase and is posted to the expense or asset account instead of the input tax account.
+
+## Typical cases
+| Case | Examples |
+|---|---|
+| Legal restriction | Certain entertainment, personal use or vehicle costs |
+| Exempt business | Input tax on costs used for exempt sales |
+| Partial exemption | Pro-rata deduction rules |
+| Blocked credits | Items for which the law blocks credit |
+
+The exact list depends on the country. Check the rules with the tax team.
+
+## Posting example
+Invoice 100,000 plus 18,000 input tax, with 20 percent of the tax not deductible:
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Expense | 100,000 | |
+| 2 | Input tax (recoverable 14,400) | 14,400 | |
+| 3 | Expense (non-deductible 3,600) | 3,600 | |
+| 4 | Vendor | | 118,000 |
+
+The non-deductible portion is added to the expense.
+
+## Configuration
+| Item | Description |
+|---|---|
+| Tax code | A code with a non-deductible condition or percentage |
+| Condition types | Deductible and non-deductible parts |
+| Process keys | Key for the non-deductible tax and the target expense account |
+| Account determination | OB40 with the key for non-deductible tax |
+
+## Assets
+If the purchase is a fixed asset, the non-deductible tax increases the asset's acquisition cost.
+
+## Reports
+Tax reports show the recoverable amount only. The non-deductible portion appears in expense reports.
+
+## Controls
+- Use specific tax codes for non-deductible categories.
+- Review the list of categories regularly.
+- Keep evidence of the basis for the percentage.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Tax is claimed in full | Wrong tax code selected |
+| Cost center missing on the non-deductible part | Field status and account assignment |

@@ -1,0 +1,54 @@
+---
+title: Foreign Currency Fundamentals
+description: Currency concepts in SAP
+---
+
+# Foreign Currency Fundamentals
+
+## Why it matters
+A company that buys, sells or banks in more than one currency must record each transaction in its own **local currency** while keeping the original **transaction currency**. SAP does this automatically with exchange rates, and handles gains and losses.
+
+## Key concepts
+| Concept | Meaning |
+|---|---|
+| Transaction (document) currency | Currency of the business transaction, for example USD |
+| Local (company code) currency | Currency of the legal entity, for example INR |
+| Group currency | Common currency for group reporting |
+| Exchange rate | Price of one currency in another on a date |
+| Exchange rate type | Purpose of the rate (average, bank rate, valuation) |
+| Translation | Conversion of an amount from one currency to another |
+| Realized difference | Gain or loss arising when an item is settled |
+| Unrealized difference | Gain or loss on open items at period end |
+| Valuation | Revaluation of open items and balances at the closing rate |
+
+## Life cycle of a foreign currency item
+```mermaid
+flowchart LR
+    A["Transaction in USD"] --> B["Translated to local currency at posting rate"]
+    B --> C["Item stays open"]
+    C --> D["Period end valuation at closing rate"]
+    D --> E["Unrealized gain or loss posted and reversed"]
+    C --> F["Settlement in USD"]
+    F --> G["Realized gain or loss posted"]
+```
+
+## What SAP stores
+Each document line keeps the amount in the document currency and in the local, group and other configured currencies. All amounts are in the Universal Journal (ACDOCA), so reports can use any currency type.
+
+## Main configuration elements
+| Element | Section |
+|---|---|
+| Currency settings and decimal places | Currency Configuration |
+| Exchange rate types and rates | Exchange Rate Types, Exchange Rate Maintenance |
+| Valuation methods and accounts | Foreign Currency Valuation, Exchange Gain/Loss Accounts |
+
+## Main processes
+- Posting foreign currency invoices and payments
+- Recording realized differences at clearing
+- Valuing open items at period end
+- Reporting in several currencies
+
+## Controls
+- Rates are maintained before posting and approved by treasury.
+- Gain and loss accounts are reconciled every period.
+- Valuation is part of the month-end checklist.

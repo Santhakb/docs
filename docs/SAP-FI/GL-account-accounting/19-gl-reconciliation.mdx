@@ -1,0 +1,37 @@
+---
+title: G/L Reconciliation
+description: Reconcile G/L with subledgers
+---
+
+# G/L Reconciliation
+
+## Purpose
+G/L reconciliation proves that the balances of the general ledger agree with detailed records: subledgers (AP, AR, assets), bank statements, inventory and intercompany balances.
+
+## Main reconciliations
+| Area | Compare | Typical tool |
+|---|---|---|
+| Accounts payable | Vendor balances vs. payables reconciliation account | S_ALR_87012082, FBL1N |
+| Accounts receivable | Customer balances vs. receivables reconciliation account | S_ALR_87012172, FBL5N |
+| Assets | Asset values vs. asset G/L accounts | ABST2 |
+| Bank | Bank statement vs. bank G/L account | Bank reconciliation, FEBA |
+| Inventory | Stock valuation vs. inventory accounts | MB5L |
+| GR/IR | Open receipts and invoices vs. GR/IR account | MB5S, MR11 |
+| Intercompany | Balances of trading partners | Intercompany reconciliation reports |
+| CO | FI and CO totals | Not required in S/4HANA, same journal |
+
+## S/4HANA note
+Because FI and CO post in one document and subledgers update the G/L directly, a separate FI-CO reconciliation ledger is not needed. Differences usually come from migration or manual corrections.
+
+## Process
+1. Run the trial balance and note account balances.
+2. Run each subledger report with the same key date and currency type.
+3. Compare totals per reconciliation account.
+4. Investigate differences by listing documents and checking for postings made outside the normal flow.
+5. Document the reconciliation and sign-off.
+
+## Tips
+- Use the same posting date and ledger on both sides.
+- Include special G/L postings, which use alternative reconciliation accounts.
+- Keep a reconciliation checklist per account with owner and frequency.
+- Clear or explain items older than a defined age.

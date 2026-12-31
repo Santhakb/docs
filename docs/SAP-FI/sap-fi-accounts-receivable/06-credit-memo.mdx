@@ -1,0 +1,49 @@
+---
+title: Credit Memo
+description: Reduce customer receivables
+---
+
+# Credit Memo
+
+## Purpose
+A **customer credit memo** reduces the amount a customer owes. Typical reasons: returns, price corrections, rebates, damaged goods, billing errors.
+
+## Routes
+| Route | Tool |
+|---|---|
+| SD credit memo | Credit memo request (sales document), then billing |
+| Direct FI credit memo | FB75 |
+| Return process | Return order, goods receipt, credit memo |
+
+## Accounting entry
+Credit memo of 10,000 plus 1,800 tax:
+
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Revenue or sales deduction | 10,000 | |
+| 2 | Output tax (reversal) | 1,800 | |
+| 3 | Customer (posting key 11) | | 11,800 |
+
+The document type is normally DG, or the SD billing type for credit memos.
+
+## Linking to the invoice
+Enter the original **invoice reference** so that the credit memo is connected to the invoice. This supports clearing, tax reporting and dispute handling.
+
+## Settlement
+| Method | Result |
+|---|---|
+| Offset against open invoices | Cleared with F-32 or in payment application |
+| Refund | Paid to the customer by the outgoing payment process |
+| Left on account | Reduces the next invoice payment |
+
+## Controls
+- Approval workflow or credit memo blocks above a limit.
+- Reason codes for the credit memo.
+- Reference to the original invoice required.
+- Review of credit balances on customers each month.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Credit memo not offsetting | Different payer or customer on the invoice |
+| Wrong tax | Tax code or classification mismatch with the invoice |

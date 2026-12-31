@@ -1,0 +1,62 @@
+---
+title: Unrealized Exchange Differences
+description: Differences arising from period-end valuation
+---
+
+# Unrealized Exchange Differences
+
+## Definition
+An **unrealized exchange difference** is a gain or loss on open foreign currency items and balances, calculated at **period end** by revaluing them at the closing rate. It is not final until the items are settled.
+
+## Why it is posted
+Financial statements must show open foreign currency items at the closing rate. The valuation shows the effect on the balance sheet and P&L, but is reversed in the next period, because settlement will then create the realized difference.
+
+## Example
+Open vendor invoice USD 10,000 posted at 83.00 (INR 830,000). Closing rate 84.00.
+| Item | Amount in INR |
+|---|---|
+| Original value | 830,000 |
+| Value at closing rate | 840,000 |
+| Unrealized loss | 10,000 |
+
+Entry at month-end:
+| Account | Debit | Credit |
+|---|---|---|
+| Unrealized exchange loss | 10,000 | |
+| Payables adjustment (valuation) | | 10,000 |
+
+Reversal on the first day of the next period swaps the entry.
+
+## Lifecycle
+```mermaid
+flowchart LR
+    A["Item posted at 83.00"] --> B["Month end valuation at 84.00"]
+    B --> C["Unrealized loss 10,000 posted"]
+    C --> D["Reversal on first day of next month"]
+    D --> E["Settlement at actual rate"]
+    E --> F["Realized difference posted"]
+```
+
+## What is valued
+| Object | Method |
+|---|---|
+| Customer and vendor open items | Item by item |
+| G/L open items | Item by item |
+| Foreign currency balances (bank accounts) | Account balance |
+| Special G/L items | According to configuration |
+
+## Presentation
+- Unrealized gains and losses are shown in P&L as exchange differences.
+- Balance sheet adjustment accounts keep the valuation effect separate from the original receivable or payable.
+
+## Controls
+- Run valuation after all postings and before reports.
+- Rerun after late postings.
+- Check that the reversal ran in the next period.
+- Reconcile adjustment accounts to the valuation log.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Valuation posted twice | Run repeated without reversal handling |
+| Gain not posted | Lowest value principle suppresses gains |

@@ -1,0 +1,53 @@
+---
+title: Business Partner
+description: Supplier master data
+---
+
+# Business Partner
+
+## Concept
+In S/4HANA the **Business Partner (BP)** is the single master data object for suppliers and customers. A supplier is a BP with a **supplier role**. **Customer-Vendor Integration (CVI)** keeps the classic vendor tables (LFA1, LFB1, LFM1) in sync.
+
+## Transaction
+| Activity | T-code |
+|---|---|
+| Create, change, display Business Partner | BP |
+| Fiori | Business Partner apps for supplier maintenance |
+
+## Roles
+| Role | Use |
+|---|---|
+| Supplier, FI vendor (FLVN00) | Accounting data, company code level |
+| Supplier (FLVN01) | Purchasing data |
+| Business Partner (general) | General data, address, bank |
+
+## Data levels
+| Level | Examples |
+|---|---|
+| General | Name, address, tax numbers, bank details |
+| Company code | Reconciliation account, payment terms, payment methods, payment block, withholding tax, duplicate invoice check |
+| Purchasing organization | Currency, purchasing terms, incoterms |
+
+## Key company code fields
+| Field | Purpose |
+|---|---|
+| Reconciliation account | Links the vendor to the G/L |
+| Sort key | Fills assignment in line items |
+| Payment terms | Default for invoices |
+| Payment methods | Allowed methods for the payment program |
+| Payment block | Stops payments |
+| Check double invoice | Duplicate check |
+| Withholding tax data | WHT type and code |
+| Tolerance group | Clearing differences |
+
+## Number ranges and groupings
+BP numbers come from the **BP grouping**, linked to the vendor account group. The grouping decides number range and field control.
+
+## Bank details
+Bank accounts are stored on the BP with country, bank key and account number. They are used by the payment program and the payment media.
+
+## Governance
+- Approval for new suppliers and bank detail changes.
+- Duplicate supplier check by name, tax number and bank account.
+- Block suppliers instead of deleting them.
+- Review change logs for sensitive fields (bank, payment terms, reconciliation account).

@@ -1,0 +1,59 @@
+---
+title: Dunning Area
+description: Organizational grouping for dunning
+---
+
+# Dunning Area
+
+## Concept
+A **dunning area** divides dunning within a company code, so that different departments or business lines dun the same customer separately, for example by division or sales area.
+
+## When used
+| Case | Example |
+|---|---|
+| Different collection teams | One for consumer, one for business customers |
+| Different business lines | Each line sends its own reminders |
+| Separate processes by region | Local clerks for local customers |
+
+If not needed, dunning is done for the whole company code.
+
+## Structure
+```mermaid
+flowchart TD
+    A["Company code 1000"] --> B["Dunning area RETAIL"]
+    A --> C["Dunning area B2B"]
+    B --> D["Customer A items for retail"]
+    C --> E["Customer A items for B2B"]
+    D --> F["Separate dunning notice and level"]
+    E --> G["Separate dunning notice and level"]
+```
+
+## Setup
+| Step | Description |
+|---|---|
+| Define dunning areas | In the IMG for dunning (area keys per company code) |
+| Fill the area in the line items | Derived from the sales area, business area or entered |
+| Maintain area-specific data in the BP | Dunning procedure and clerk per area, if needed |
+| Select areas in the run | Parameters of F150 |
+
+## Effects
+| Item | Behavior |
+|---|---|
+| Dunning level | Stored per customer and area |
+| Notices | Separate notice for each area |
+| Blocks | Can be set per area |
+
+## Considerations
+- Use areas only where processes really differ, since they multiply the number of notices.
+- Make sure the area is filled on every invoice, otherwise items fall into a default area.
+- Report on dunning by area for management.
+
+## Controls
+- Define ownership for each area.
+- Check that every open item belongs to an area that is dunned.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Items not dunned | Area not selected in the run |
+| Customer receives several notices | Items in different areas |

@@ -1,0 +1,60 @@
+---
+title: WHT Base Amount
+description: Amount on which tax is calculated
+---
+
+# WHT Base Amount
+
+## Concept
+The **base amount** is the amount to which the WHT rate is applied. It depends on the WHT type and the law of the country.
+
+## Options for the base
+| Base | Meaning |
+|---|---|
+| Net amount | Invoice amount without indirect tax |
+| Gross amount | Invoice amount including indirect tax |
+| With cash discount | Base before discount |
+| Without cash discount | Base reduced by the discount |
+| Manual base | Entered by the user within allowed limits |
+
+Many tax laws apply WHT to the amount **excluding** indirect tax (VAT or GST) when the tax is shown separately on the invoice. Confirm the rule for your country.
+
+## How the base is derived
+```mermaid
+flowchart TD
+    A["Invoice gross 118,000"] --> B["Remove indirect tax 18,000"]
+    B --> C["Net amount 100,000"]
+    C --> D{"WHT type base setting"}
+    D -->|Net| E["Base 100,000"]
+    D -->|Gross| F["Base 118,000"]
+    E --> G["Apply rate 2 percent"]
+    F --> G
+    G --> H["WHT amount"]
+```
+
+## Example
+Invoice 100,000 plus 18,000 indirect tax, WHT rate 2 percent.
+| Setting | Base | WHT |
+|---|---|---|
+| Net amount | 100,000 | 2,000 |
+| Gross amount | 118,000 | 2,360 |
+
+## Base on partial lines
+In an invoice with several lines, the user can restrict the WHT base to the lines that are subject to the tax, for example only the service lines and not the reimbursed travel costs.
+
+## Base percentage
+A WHT code can apply to only part of the base, for example 50 percent of the amount, according to the law. The **base amount percentage** of the code controls this.
+
+## Changing the base
+Where the type allows manual entry, the user can change the base amount in the invoice. Restrict this by authorization and review changes in reports.
+
+## Controls
+- Test net and gross scenarios for every type.
+- Document the legal basis for the chosen base.
+- Review invoices where the base differs from the calculated value.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| WHT calculated on gross by mistake | Type base setting |
+| WHT zero | Base amount not set or lines not marked as WHT relevant |

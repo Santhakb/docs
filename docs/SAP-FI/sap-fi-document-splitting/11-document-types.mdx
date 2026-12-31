@@ -1,0 +1,59 @@
+---
+title: Document Types
+description: Document splitting behavior
+---
+
+# Document Types
+
+## Role
+Document splitting uses the **document type** to decide the **business transaction** and **variant**, and with them the splitting rules. A type that is not classified cannot be split correctly.
+
+## Classification
+In the IMG for document splitting, classify each document type:
+| Document type | Meaning | Business transaction | Variant |
+|---|---|---|---|
+| KR | Vendor invoice | Invoice | Standard |
+| KG | Vendor credit memo | Credit memo | Standard |
+| KZ | Vendor payment | Payment | Standard |
+| DR | Customer invoice | Invoice | Standard |
+| DG | Customer credit memo | Credit memo | Standard |
+| DZ | Customer payment | Payment | Standard |
+| SA | G/L posting | Transfer posting | Standard |
+| AB | Accounting document | Clearing or transfer | Standard |
+| AA, AF | Asset and depreciation | Per asset setup | Standard |
+| WE, WA | Goods movements | Per MM integration | Standard |
+
+The table shows an example; use your own types.
+
+## How the type drives splitting
+```mermaid
+flowchart LR
+    A["Document type"] --> B["Classification"]
+    B --> C["Business transaction"]
+    C --> D["Variant"]
+    D --> E["Splitting rules"]
+    E --> F["Split lines"]
+```
+
+## New and custom types
+When you create a new document type:
+1. Decide which business transaction it behaves like.
+2. Classify it in the document splitting configuration.
+3. Test postings with several characteristics.
+
+## Interaction with other settings
+| Setting | Effect |
+|---|---|
+| Account types allowed in the document type | Decides which lines can appear |
+| Reversal document type | Needs a consistent classification |
+| Number range | Not related to splitting |
+
+## Controls
+- Include the splitting classification in the document type design checklist.
+- Review document types used by interfaces, because they must also be classified.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No business transaction assigned | Type not classified |
+| Different results for similar types | Classified to different variants |

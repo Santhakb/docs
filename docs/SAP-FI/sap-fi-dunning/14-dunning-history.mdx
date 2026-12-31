@@ -1,0 +1,64 @@
+---
+title: Dunning History
+description: Track previous reminders
+---
+
+# Dunning History
+
+## Purpose
+The dunning history records every reminder: when, at which level and for which items. It controls the next run and supports collection and legal steps.
+
+## What is stored
+| Level | Information |
+|---|---|
+| Customer (company code) | Last dunned date, current dunning level |
+| Line item | Dunning level and last dunning date of the item |
+| Dunning notice | Copy of the notice and the items on it |
+| Run | Run date, identification and status |
+
+Main tables are the dunning data header (MHNK) and the dunned items (MHND).
+
+## How it is updated
+```mermaid
+flowchart TD
+    A["Dunning printout executed"] --> B["Customer last dunned date and level updated"]
+    A --> C["Item dunning level and date updated"]
+    A --> D["Notice stored in history"]
+    B --> E["Next run reads history"]
+    C --> E
+```
+
+## Where to view
+| View | How |
+|---|---|
+| Customer master | BP, company code data, correspondence tab, last dunned and level |
+| Line items | FBL5N with dunning level and dunning date columns |
+| Notices | FBMA to display dunning notices |
+| Reports | Customer lists by dunning level |
+
+## Uses
+| Use | Example |
+|---|---|
+| Next run | Interval and level logic |
+| Collections | Know who was reminded and when |
+| Disputes | Proof of notices sent |
+| Legal | Evidence of dunning before action |
+| Management reports | Customers at level 3 and the amounts |
+
+## Example
+| Customer | Last dunned | Level | Overdue |
+|---|---|---|---|
+| A | 6 March | 1 | 8,000 |
+| B | 20 March | 2 | 15,000 |
+| C | 3 April | 3 | 40,000 |
+
+## Controls
+- Do not change history without authorization.
+- Archive notices according to retention rules.
+- Reconcile the list of customers at level 3 with credit management.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Level shows after payment | Items not cleared or history not reset |
+| History missing | Printout step not run |

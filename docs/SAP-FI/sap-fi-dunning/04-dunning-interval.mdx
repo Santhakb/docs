@@ -1,0 +1,59 @@
+---
+title: Dunning Interval
+description: Frequency of reminders
+---
+
+# Dunning Interval
+
+## Concept
+The **dunning interval** is the minimum number of days between two dunning notices for the same customer. It prevents customers from receiving reminders too often.
+
+## Rule
+A customer is dunned again only if **at least the interval** has passed since the **last dunning date**, and the arrears justify the same or a higher level.
+
+## Timeline
+```mermaid
+flowchart LR
+    A["Invoice due day 0"] --> B["Grace period 3 days"]
+    B --> C["Level 1 at 5 days in arrears"]
+    C --> D["Interval 14 days"]
+    D --> E["Level 2 at 15 days in arrears if still unpaid"]
+    E --> F["Interval 14 days"]
+    F --> G["Level 3 at 30 days in arrears if still unpaid"]
+```
+
+## Example
+| Date | Event |
+|---|---|
+| 1 March | Invoice due |
+| 6 March | Level 1 notice (5 days in arrears) |
+| 20 March | Interval passed, level 2 notice (19 days in arrears) |
+| 3 April | Interval passed, level 3 notice (33 days in arrears) |
+
+## Scheduling runs
+Dunning runs are scheduled at a regular rhythm, such as weekly. The interval ensures that several runs inside the interval do not produce repeated notices.
+
+| Run rhythm | Interval | Effect |
+|---|---|---|
+| Weekly | 14 days | Every second run produces notices for a customer |
+| Monthly | 14 days | Each run can produce a notice |
+
+## Setting
+The interval is part of the dunning procedure (FBMP). It applies to all levels.
+
+## Special cases
+| Case | Behavior |
+|---|---|
+| New overdue invoice after dunning | Customer is dunned again only after the interval |
+| Always dun flag | Customer can be dunned even if the level does not change |
+| Dunning run date in the past | Uses the run date for the interval check |
+
+## Controls
+- Align the interval with the policy for customer contacts.
+- Do not change the interval during a collection campaign without review.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Customer not dunned in a run | Interval not yet passed |
+| Too many notices | Interval very short or runs without checking history |

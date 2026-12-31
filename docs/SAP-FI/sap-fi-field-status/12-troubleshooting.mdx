@@ -1,0 +1,50 @@
+---
+title: Troubleshooting
+description: Missing or suppressed field errors
+---
+
+# Troubleshooting
+
+## Typical symptoms
+| Symptom | Meaning |
+|---|---|
+| Message that a field is a required entry | An account, key or master data source requires it |
+| Required field not visible on the screen | Another source suppresses it |
+| Field is shown but cannot be changed | Display status in at least one source |
+| Different fields on the same account in two company codes | Different variants or groups |
+| Field status group not found when creating an account | Group is missing from the company code's variant |
+
+## Diagnosis steps
+1. Note the account, posting key, company code and the exact field name.
+2. Open the G/L account (FS03) and read the **field status group** in the Create/bank/interest tab.
+3. Open OBC4 for the variant of the company code (OBC5) and check the group's setting for the field group.
+4. Open OB41 for the posting key and check its field status.
+5. For customers and vendors, check the account group and Business Partner field control.
+6. Check transaction variants, screen variants and Fiori app settings.
+7. Apply the priority: suppressed, then display, then required, then optional.
+8. Check validation and substitution rules that may add messages.
+
+## Common fixes
+| Cause | Fix |
+|---|---|
+| Group requires a field that the key suppresses | Change the key or the group so they do not conflict |
+| Account uses the wrong group | Correct the group in the master record (if no postings prevent it) |
+| Variant not assigned or wrong | Assign the correct variant in OBC5 |
+| Required field cannot be derived | Add default account assignment or substitution |
+| Transaction variant hides the field | Adjust the variant or use another transaction |
+| Interface does not fill a required field | Fix the interface mapping |
+
+## Tools
+| Tool | Use |
+|---|---|
+| FS03 | Display the group on the account |
+| OBC4, OBC5 | Groups and variant assignment |
+| OB41 | Posting key field status |
+| SE16N on table SKB1 | Check the group stored for accounts |
+| SHD0 | Transaction variants |
+
+## Prevention
+- Keep a documented matrix of groups per account class.
+- Test changes with sample postings in all channels.
+- Use change control for field status changes.
+- Re-test after copying company codes or variants.

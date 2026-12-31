@@ -1,0 +1,44 @@
+---
+title: Balance Sheet Accounts
+description: Asset, liability and equity accounts
+---
+
+# Balance Sheet Accounts
+
+## Definition
+Balance sheet accounts record the financial position of the company. Their balances are **carried forward** to the next fiscal year.
+
+## Categories
+| Category | Normal balance | Examples |
+|---|---|---|
+| Assets | Debit | Fixed assets, inventory, trade receivables, bank, cash, prepaid expenses, input tax |
+| Liabilities | Credit | Trade payables, loans, accruals, provisions, output tax, withholding tax payable |
+| Equity | Credit | Share capital, reserves, retained earnings |
+
+## Master data settings
+| Setting | Typical value |
+|---|---|
+| G/L account type | Balance Sheet Account |
+| Open item management | On for clearing, GR/IR and bank clearing accounts |
+| Line item display | On |
+| Reconciliation account | Only for AR, AP and asset control accounts |
+| Currency | Local, or foreign for foreign bank accounts |
+| Post automatically only | On for accounts used only by integrated processes |
+
+## Special balance sheet accounts
+| Account | Purpose |
+|---|---|
+| GR/IR clearing | Goods received not yet invoiced |
+| Bank clearing | Items between payment and bank statement |
+| Cash discount clearing | Discounts taken or granted |
+| Tax accounts | Input and output tax |
+| Retained earnings | Receives P&L result at year-end |
+
+## Posting behavior
+- Postings update the balance of the account for the period and ledger.
+- Balances are carried forward by the balance carryforward program at year-end.
+- Reports: Balance Sheet by financial statement version and Trial Balance.
+
+## Controls
+- Sort and review clearing accounts regularly; non-zero balances mean unmatched items.
+- Reconciliation accounts must tie to the subledger totals.

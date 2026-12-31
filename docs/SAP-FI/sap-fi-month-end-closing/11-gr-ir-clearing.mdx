@@ -1,0 +1,57 @@
+---
+title: GR/IR Clearing
+description: Goods receipt/invoice receipt differences
+---
+
+# GR/IR Clearing
+
+## Concept
+The **GR/IR clearing account** (goods receipt / invoice receipt) holds the difference between goods or services received and invoices received for purchase orders.
+
+| Event | Entry |
+|---|---|
+| Goods receipt | Dr Inventory or expense / Cr GR/IR |
+| Invoice receipt | Dr GR/IR / Cr Vendor |
+
+When goods and invoice match, the GR/IR balance for that item is zero.
+
+## Balance meaning
+| Balance | Meaning |
+|---|---|
+| Credit balance | Goods received, invoice not yet received |
+| Debit balance | Invoice received, goods not yet received or booked |
+
+## Month-end tasks
+| Task | Tool |
+|---|---|
+| Run the GR/IR balance report by purchase order | MB5S |
+| Clear matched items automatically | F.13 on the GR/IR account |
+| Analyze items open for a long time | MB5S, purchase order history |
+| Follow up missing invoices and missing receipts | Purchasing |
+| Write off after investigation | MR11 |
+| Reconcile to the G/L balance | FAGLB03 |
+
+## Example
+| PO item | Goods received | Invoiced | GR/IR balance |
+|---|---|---|---|
+| 1 | 100,000 | 100,000 | 0 |
+| 2 | 60,000 | 0 | -60,000 (credit) |
+| 3 | 0 | 25,000 | 25,000 (debit) |
+
+Item 2 needs an invoice or a reduction of the receipt; item 3 needs the goods receipt.
+
+## Treatment of open items
+| Case | Action |
+|---|---|
+| Goods received, invoice expected | Keep as liability; check if accrual adds nothing |
+| Invoice received first | Post the receipt or investigate |
+| Old unresolved items | Clear with MR11 after approval, or reverse the receipt |
+| Price differences | Booked to price difference accounts at invoice receipt |
+
+## Controls
+- Review the age of GR/IR items monthly.
+- Agree the report total to the G/L balance.
+- Do not clear GR/IR manually with G/L postings; use the standard programs.
+- Investigate recurring causes: late invoices, wrong receipts, partial deliveries.
+
+See the FI-MM Integration section for the account determination.

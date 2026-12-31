@@ -1,0 +1,58 @@
+---
+title: Segment Reporting
+description: Producing segment-level statements
+---
+
+# Segment Reporting
+
+## Purpose
+Segment reporting presents balance sheet and P&L information by **segment** for external disclosure (for example IFRS 8). Document splitting makes the balance sheet by segment complete.
+
+## Chain
+```mermaid
+flowchart LR
+    A["Profit center master"] --> B["Segment assigned"]
+    B --> C["Document splitting by segment"]
+    C --> D["Universal Journal lines with segment"]
+    D --> E["Segment trial balance"]
+    E --> F["Segment balance sheet and P&L"]
+```
+
+## Prerequisites
+| Requirement | Description |
+|---|---|
+| Segments defined | Master data of segments |
+| Profit centers assigned to segments | Each profit center has one segment |
+| Segment as a splitting characteristic | Zero-balance and mandatory |
+| Account classification and rules complete | So all items split |
+| Default segment defined | For items with no assignment |
+
+## Example
+| Item | Consumer | Business | Total |
+|---|---|---|---|
+| Revenue | 6,000,000 | 4,000,000 | 10,000,000 |
+| Operating profit | 900,000 | 700,000 | 1,600,000 |
+| Receivables | 1,500,000 | 1,000,000 | 2,500,000 |
+| Payables | 900,000 | 700,000 | 1,600,000 |
+| Segment assets | 4,500,000 | 4,000,000 | 8,500,000 |
+
+## Producing the statements
+1. Run the trial balance with the segment as a dimension.
+2. Select the financial statement version and the segment.
+3. Check that the total of all segments agrees with the company code statement.
+4. Show unallocated items in a separate column.
+
+## Checks
+| Check | Why |
+|---|---|
+| Sum of segments equals company total | Completeness |
+| Balance sheet balances for each segment | Splitting works |
+| Default segment balance is small | Few gaps in derivation |
+| Intersegment items are identified and eliminated | Correct disclosure |
+
+## Controls
+- Freeze profit center to segment assignments during the year.
+- Review reports with the audit team before publishing.
+- Keep the reconciliation of segment totals as evidence.
+
+See the Segment Reporting file in the Financial Statements section for the presentation side.

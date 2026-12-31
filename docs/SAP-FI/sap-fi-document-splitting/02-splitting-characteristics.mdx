@@ -1,0 +1,53 @@
+---
+title: Splitting Characteristics
+description: Profit center and segment
+---
+
+# Splitting Characteristics
+
+## Definition
+A **splitting characteristic** is a field for which the system makes documents balance. The most common are **profit center** and **segment**.
+
+## Types of characteristic
+| Type | Meaning |
+|---|---|
+| Zero-balance | Each value of the characteristic must balance to zero in the document |
+| Mandatory | The characteristic must be filled in every relevant line |
+| Optional | Used for splitting when available, no balancing is enforced |
+
+## Typical set
+| Characteristic | Setting |
+|---|---|
+| Profit center | Zero-balance, mandatory |
+| Segment | Zero-balance, mandatory (derived from the profit center) |
+| Business area | Optional, only where still used |
+| Other fields | Rare, for specific reporting needs |
+
+## Effect
+```mermaid
+flowchart TD
+    A["Characteristic profit center"] --> B["Zero-balance"]
+    A --> C["Mandatory"]
+    D["Characteristic segment"] --> B
+    D --> E["Derived from profit center"]
+    B --> F["Each value balances in each document"]
+    C --> G["Default account assignment if missing"]
+```
+
+## Configuration
+In the IMG for document splitting, define the characteristics, select the zero-balance and mandatory indicators, and set the **default account assignment** for items without a value.
+
+## Relationship between profit center and segment
+Each profit center belongs to one segment, so the segment follows the profit center. If the profit center balances, the segment balances too.
+
+## Design guidelines
+- Use as few characteristics as needed.
+- Decide on zero-balance and mandatory flags with the reporting team.
+- Keep profit center and segment master data stable.
+- Test all business scenarios before go-live.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Postings fail with a missing characteristic | Mandatory flag with no default |
+| Segment missing | Profit center without a segment |

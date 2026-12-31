@@ -1,0 +1,43 @@
+---
+title: Reference Number
+description: External document identification
+---
+
+# Reference Number
+
+## Definition
+The **reference number** is the field in the document header that links the SAP document to an external document, such as a vendor invoice number, a bank advice or a customs document.
+
+## Related reference fields
+| Field | Level | Typical use |
+|---|---|---|
+| Reference (XBLNR) | Header | External invoice or document number, up to 16 characters |
+| Document header text (BKTXT) | Header | Free description |
+| Assignment (ZUORD) | Line item | Sorting and clearing key |
+| Reference key 1, 2, 3 (XREF1 to XREF3) | Line item | Additional matching keys for clearing and bank statement processing |
+| Reference transaction and key (AWTYP, AWKEY) | Header | Link to the originating document in MM, SD or other applications |
+
+## Why it matters
+- **Duplicate invoice check**: the system compares vendor, reference, document date and amount (according to configuration) to detect duplicates.
+- **Clearing**: automatic clearing and electronic bank statement matching use reference and assignment fields.
+- **Traceability**: links FI to source documents.
+- **Reconciliation**: supports comparison with supplier statements.
+
+## Settings
+| Setting | Location |
+|---|---|
+| Reference number required | Document type (OBA7) |
+| Duplicate invoice check | Vendor master (check for double invoice) and company code settings |
+| Reference key usage | Master data of customers and vendors, search strings in electronic bank statement |
+
+## Good practices
+- Enter the supplier's invoice number exactly as shown.
+- Do not reuse reference numbers for different documents.
+- Use consistent formats for payments, so bank statement interpretation works.
+- Keep reference and assignment data clean to reduce manual clearing.
+
+## Troubleshooting
+| Issue | Cause |
+|---|---|
+| Duplicate invoice warning | Same reference, date and amount for the vendor |
+| Items do not clear automatically | Assignment or reference does not match the clearing criteria |

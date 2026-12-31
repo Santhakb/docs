@@ -1,0 +1,62 @@
+---
+title: Foreign Currency Reporting
+description: Reporting in different currencies
+---
+
+# Foreign Currency Reporting
+
+## Currency choices in reports
+| Currency view | Use |
+|---|---|
+| Transaction currency | Open items in the original currency, supplier and customer statements |
+| Company code currency | Statutory reports and tax |
+| Group currency | Group reporting |
+| Hard or other currency types | Special reporting needs |
+| Display currency translated on the fly | Management views |
+
+## Reporting flow
+```mermaid
+flowchart LR
+    A["Universal Journal line items"] --> B["Amounts stored in each currency type"]
+    B --> C["Report selects currency type"]
+    C --> D["Optional translation to display currency"]
+    D --> E["Trial balance, statements, line items"]
+```
+
+## Typical reports
+| Report | Currency features |
+|---|---|
+| Vendor and customer line items (FBL1N, FBL5N) | Shows document and local currency, and can show a translated amount |
+| G/L line items and balances | Currency type selection for each report |
+| Trial balance | Local, group or other currency type |
+| Foreign currency open item list | Open items in original currency with valuation |
+| Exchange difference reports | Realized and unrealized differences |
+| Financial statements | Currency type chosen per statement |
+
+## Display currency translation
+Many apps and reports allow a **display currency** with a rate type and date. Use it for analysis only. Statutory reports use the stored amounts, not on-the-fly translation.
+
+## Exposure reporting
+| Report | Use |
+|---|---|
+| Open items by currency | Foreign currency exposure for treasury |
+| Aging in currency | Payment planning |
+| Balance of foreign currency accounts | Bank and cash positions |
+
+## Reconciliation
+| Check | Why |
+|---|---|
+| Local and transaction currency totals | Both sides stay in line |
+| Group currency vs local totals translated | Translation consistency |
+| Exchange difference accounts vs logs | Completeness |
+
+## Controls
+- Every report states currency type, rate type and date used.
+- Management reports use the same rate as the books, unless clearly marked.
+- Keep the reports used for external statements with their parameters.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Totals differ between two reports | Different currency types or translation dates |
+| Display amounts do not match postings | Report translated at a different rate |

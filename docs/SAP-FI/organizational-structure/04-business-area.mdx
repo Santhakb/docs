@@ -1,0 +1,38 @@
+---
+title: Business Area
+description: Cross-company reporting dimension and usage
+---
+
+# Business Area
+
+## Definition
+A **business area** is an organizational unit used to report across company codes by line of business (for example Retail, Wholesale, Services). It can span several company codes.
+
+## Typical use
+- Internal balance sheet and P&L by business line
+- Reporting across legal entities
+
+## Status in S/4HANA
+- Business area is still available but considered a **legacy** concept.
+- SAP recommends **profit center** and **segment** for new implementations.
+- Profit centers allow balance sheet reporting through document splitting, and segments support external reporting.
+- Do not design a new solution around business areas unless there is a specific need or you are migrating an existing one.
+
+## Configuration
+| Activity | T-code / path |
+|---|---|
+| Define business area | OX03 |
+| Define financial statement version for business area | Document splitting or reporting configuration |
+| Business area account assignment derived from | Plant and division, material master, cost center, internal order (derivation rules) |
+
+## Business area vs profit center vs segment
+| Aspect | Business area | Profit center | Segment |
+|---|---|---|---|
+| Purpose | Reporting by business line | Internal responsibility | External (IFRS 8) reporting |
+| Level | Across company codes | Within controlling area | Derived from profit center |
+| Status in S/4HANA | Legacy | Recommended | Recommended |
+
+## Limitations
+- Requires correct derivation, otherwise postings get no business area.
+- Balance sheet by business area depends on additional configuration.
+- Not integrated as naturally with the Universal Journal as profit center and segment.

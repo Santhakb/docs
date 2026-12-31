@@ -1,0 +1,47 @@
+---
+title: Vendor Account Groups
+description: Supplier grouping and controls
+---
+
+# Vendor Account Groups
+
+## Purpose
+The **vendor account group** classifies suppliers and controls master data behavior:
+- Number range
+- Which fields are required, optional, displayed or hidden
+- Whether the supplier is a **one-time vendor**
+
+In S/4HANA the **BP grouping** drives the number range and is mapped to the vendor account group during CVI.
+
+## Typical groups
+| Group | Use |
+|---|---|
+| Domestic suppliers | Local trading partners |
+| Foreign suppliers | Different currency, tax and bank requirements |
+| Intercompany suppliers | Related companies, trading partner assigned |
+| Employees | Expense reimbursement |
+| One-time vendors | Occasional suppliers without a master record |
+| Government and tax authorities | Statutory payments |
+
+## What a group controls
+| Control | Description |
+|---|---|
+| Number range | Internal or external numbering |
+| Field status | Mandatory fields such as tax number or bank details |
+| One-time account | Data entered in each document |
+| Company code data screen | Screen layout of the BP company code view |
+
+## One-time vendors
+A one-time vendor account holds many occasional suppliers. Name, address and bank are entered in the invoice and stored in the document. Use it sparingly, because it weakens duplicate checks and reporting.
+
+## Design guidelines
+- Keep groups few and based on process differences, not on size or region alone.
+- Align groups with number ranges so that the type of vendor is visible in the number.
+- Make tax number and bank details required where the law or process needs them.
+
+## Configuration
+Maintain account groups and screen layout in the vendor configuration of the IMG, and the BP groupings and CVI mapping in the Business Partner configuration. Check both after adding a group.
+
+## Common issues
+- BP creation fails because the grouping is not mapped to an account group.
+- Fields are missing because the group hides them.

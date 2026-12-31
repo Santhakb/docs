@@ -1,0 +1,69 @@
+---
+title: Invoice Verification
+description: Logistics invoice verification
+---
+
+# Invoice Verification
+
+## Purpose
+**Logistics invoice verification** (MIRO) checks supplier invoices against purchase orders and goods receipts before posting. It applies **tolerances** and blocks invoices that differ too much.
+
+## Process
+| Step | Description |
+|---|---|
+| 1 | Enter the invoice header: vendor, date, reference, amount, tax |
+| 2 | Reference the PO or goods receipt, and select the items |
+| 3 | The system proposes quantities and values |
+| 4 | Check price and quantity differences |
+| 5 | Simulate and post |
+
+## Tolerance decision
+```mermaid
+flowchart TD
+    A["Invoice item entered"] --> B{"Quantity matches receipt?"}
+    B -->|No| C{"Within quantity tolerance?"}
+    C -->|No| D["Block invoice"]
+    C -->|Yes| E["Post with variance"]
+    B -->|Yes| F{"Price matches PO?"}
+    F -->|No| G{"Within price tolerance?"}
+    G -->|No| D
+    G -->|Yes| E
+    F -->|Yes| H["Post normally"]
+    D --> I["Release with MRBR after review"]
+```
+
+## Tolerance keys
+Tolerances are set in OMR6 for each company code. Examples:
+| Key | Checks |
+|---|---|
+| DQ | Quantity variance |
+| PP | Price variance |
+| ST | Date variance |
+| BD and BR | Small differences, absolute and percentage |
+
+## Blocked invoices
+| Reason | Release |
+|---|---|
+| Price or quantity variance | MRBR after review |
+| Manual block | Remove the payment block |
+| Date variance | MRBR |
+
+## Special functions
+| Function | Use |
+|---|---|
+| Credit memo | MIRO with the credit memo option |
+| Subsequent debit or credit | Corrects price after the invoice |
+| Evaluated receipt settlement | Automatic invoicing for agreed prices (MRRL) |
+| Invoicing plan | For recurring or milestone invoicing |
+| Planned delivery costs | Costs from the PO |
+
+## Controls
+- Separate roles for receiving and invoicing.
+- Review blocked invoices daily.
+- Limit tolerance values by company code policy.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Quantity cannot be invoiced | Goods receipt not posted |
+| Tax code differs | Order tax code not suitable |

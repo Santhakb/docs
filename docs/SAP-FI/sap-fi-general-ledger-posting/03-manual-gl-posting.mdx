@@ -1,0 +1,46 @@
+---
+title: Manual G/L Posting
+description: Direct journal entries
+---
+
+# Manual G/L Posting
+
+## When used
+For transactions that no other process generates: accruals, reclassifications, opening balances, corrections and adjustments.
+
+## Steps in FB50
+1. Enter **company code**, **document date**, **posting date**, **document type** (default SA), **currency**.
+2. Add **reference** and **header text**.
+3. Enter lines: G/L account, debit or credit, amount, tax code, cost center or other assignments, text.
+4. Use **Simulate** to view the resulting document.
+5. **Post** and note the document number.
+
+## Steps in the Fiori app
+1. Open **Post General Journal Entries**.
+2. Enter header data and add items.
+3. Check messages and the account assignment fields.
+4. Post or park, depending on the process.
+
+## Speeding up entry
+| Tool | Use |
+|---|---|
+| Account assignment model (FKMT) | Reusable pattern of accounts and splits |
+| Sample documents | Template with accounts and no amounts |
+| Recurring entries | Scheduled repetition |
+| Copy from reference | Copy an earlier document |
+| Hold | Save work in progress privately |
+
+## Controls
+- Limit authorization to finance users.
+- Use approval workflow for large or sensitive entries.
+- Require reference and header text by validation for manual documents.
+- Review manual documents at closing by document type SA and entry date.
+
+## Common errors
+| Message idea | Cause |
+|---|---|
+| Account not created in company code | Extend the account |
+| Cost center required | Field status |
+| Posting period not open | Wrong date or period closed |
+| Account blocked for posting | Master data status |
+| Post automatically only | Account is not for manual posting |

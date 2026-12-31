@@ -1,0 +1,55 @@
+---
+title: Asset Accounting Fundamentals
+description: Purpose and integration with FI
+---
+
+# Asset Accounting Fundamentals
+
+## Purpose
+Asset Accounting (FI-AA) is the subledger for **fixed assets**. It records the full life of an asset: acquisition, depreciation, transfer, retirement and sale. It also supports reporting of asset values and the reconciliation to the general ledger.
+
+## Asset lifecycle
+| Stage | Activity |
+|---|---|
+| Create | Asset master record in an asset class |
+| Acquire | Purchase, in-house production or transfer |
+| Use | Monthly depreciation, time-dependent changes |
+| Move | Transfer to another asset or company code |
+| End | Scrap or sell the asset |
+| Close | Year-end checks and fiscal year change |
+
+## Key objects
+| Object | Role |
+|---|---|
+| Chart of depreciation | Framework for depreciation areas and classes |
+| Depreciation area | Valuation view (book, tax, group) |
+| Asset class | Grouping with default settings and account determination |
+| Asset master record | The individual asset |
+| Depreciation key | Calculation method |
+| Transaction type | Business reason of a posting (acquisition, retirement) |
+
+## Integration with FI and other modules
+| Module | Link |
+|---|---|
+| FI G/L | Reconciliation accounts for cost and accumulated depreciation |
+| AP | Asset invoices post to the asset |
+| MM | Purchase orders with asset account assignment |
+| CO | Depreciation posts to cost centers, assets under construction are settled from orders or projects |
+| Treasury and tax | Tax depreciation and reporting |
+
+## S/4HANA architecture
+- **New Asset Accounting** is integrated into the Universal Journal. Asset postings and depreciation are stored with all other accounting lines.
+- Each depreciation area is linked to a ledger or posts statistically.
+- Asset values are available in real time, without separate totals tables for reporting.
+- Fiori apps support asset creation, display and analysis.
+
+## Main transactions
+| Task | T-code |
+|---|---|
+| Create, change, display asset | AS01, AS02, AS03 |
+| Acquisition | F-90, ABZON |
+| Depreciation run | AFAB |
+| Retirement | ABAVN, F-92 |
+| Transfer | ABUMN, ABT1N |
+| Year-end | AJAB, AJRW |
+| Reconciliation | ABST2 |

@@ -1,0 +1,60 @@
+---
+title: Bank Charges
+description: Post fees and charges
+---
+
+# Bank Charges
+
+## Principle
+Bank fees and interest appear in the statement with their own external transaction codes. A **posting rule** books them to expense or income accounts, with no subledger clearing.
+
+## Flow
+```mermaid
+flowchart LR
+    A["Statement line: charges code, debit 590"] --> B["Mapping to bank charges rule"]
+    B --> C["Dr Bank charges expense 500"]
+    B --> D["Dr Input tax 90 where applicable"]
+    B --> E["Cr Bank main account 590"]
+```
+
+## Rules for typical lines
+| Line | Posting |
+|---|---|
+| Transaction fee | Dr Bank charges / Cr Bank |
+| Account maintenance fee | Dr Bank charges / Cr Bank |
+| Foreign exchange fee | Dr Bank charges or FX cost / Cr Bank |
+| Interest credited | Dr Bank / Cr Interest income |
+| Interest debited | Dr Interest expense / Cr Bank |
+| Tax on fees | Dr Input tax, if recoverable |
+
+## Setup
+| Step | Description |
+|---|---|
+| 1 | Create account symbols for charges, interest and tax |
+| 2 | Assign the G/L accounts per bank account |
+| 3 | Define posting rules for charges and interest |
+| 4 | Map the bank's codes to the rules |
+
+## Splitting fees and tax
+Some banks show the tax inside the fee line. In that case, calculate the tax with a tax code in the posting rule or post the full amount to expense and adjust by a periodic entry.
+
+## Cost assignment
+Bank charges are expenses. If the field status needs a cost center, use a default cost center in the posting rule or in the account assignment (OKB9).
+
+## Review
+| Check | Frequency |
+|---|---|
+| Charges by bank and type against the tariff | Quarterly |
+| Unusual charges | Monthly |
+| Interest against loan and deposit terms | Monthly |
+
+## Controls
+- Dispute wrong charges and record the credit when received.
+- Keep separate accounts for charges, interest and exchange fees.
+- Approve manual postings of charges.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Charges posted to suspense | Code not mapped |
+| Cost center error | Field status requires it |

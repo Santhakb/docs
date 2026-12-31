@@ -1,0 +1,71 @@
+---
+title: Bank Statement Formats
+description: MT940, CAMT.053 and BAI2
+---
+
+# Bank Statement Formats
+
+## Common formats
+| Format | Description | Typical use |
+|---|---|---|
+| MT940 | SWIFT end-of-day customer statement, text based | Worldwide, many banks |
+| CAMT.053 | ISO 20022 XML bank to customer statement | Modern replacement for MT940 |
+| BAI2 | Text format with numbered record types | United States |
+| MultiCash | Bank file format used in Germany and Europe | Some banks |
+| MT942 and CAMT.052 | Intraday statements | Liquidity information |
+
+## MT940 structure
+| Tag | Content |
+|---|---|
+| 20 | Transaction reference |
+| 25 | Account |
+| 28C | Statement and sequence number |
+| 60F | Opening balance |
+| 61 | Statement line with date, amount and transaction type |
+| 86 | Information to the account owner (note to payee) |
+| 62F | Closing balance |
+
+## CAMT.053 structure
+```mermaid
+flowchart TD
+    A["Document"] --> B["Statement"]
+    B --> C["Account identification"]
+    B --> D["Balances: opening and closing"]
+    B --> E["Entries"]
+    E --> F["Amount, credit or debit, booking date"]
+    E --> G["Bank transaction code"]
+    E --> H["Entry details with references"]
+```
+
+## BAI2 records
+| Record | Content |
+|---|---|
+| 01 | File header |
+| 02 | Group header |
+| 03 | Account identifier and balances |
+| 16 | Transaction detail |
+| 49 | Account trailer |
+| 98 and 99 | Group and file trailer |
+
+## How the format is chosen
+When running the import (FF_5), you choose the **format**. The import program reads the file and maps the fields to the statement header and items. The note to payee of the format (tag 86 in MT940, entry details in CAMT) feeds the search strings.
+
+## Practical points
+| Point | Advice |
+|---|---|
+| Format agreement | Agree format, version and content with the bank |
+| Test file | Obtain a test file with all transaction types |
+| References | Ask the bank to deliver references in the note to payee fully |
+| Character set | Check that special characters are handled |
+| Multiple accounts in one file | Supported, each statement is processed on its own |
+
+## Controls
+- Check the file count and totals against the bank portal.
+- Keep the original file in an archive.
+- Update the mapping when the bank changes the format.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| File not recognized | Wrong format selected |
+| Missing references | Bank truncates or omits data |

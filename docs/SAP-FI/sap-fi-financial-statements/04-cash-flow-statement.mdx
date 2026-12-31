@@ -1,0 +1,59 @@
+---
+title: Cash Flow Statement
+description: Operating, investing and financing cash flows
+---
+
+# Cash Flow Statement
+
+## Purpose
+The cash flow statement explains the change in cash and cash equivalents during the period, split into three activities.
+
+| Activity | Examples |
+|---|---|
+| Operating | Cash from customers, payments to suppliers and staff, tax paid |
+| Investing | Purchase and sale of assets, investments |
+| Financing | Loans taken and repaid, share capital, dividends |
+
+## Methods
+| Method | Description |
+|---|---|
+| Indirect | Starts with profit and adjusts for non-cash items and working capital changes |
+| Direct | Lists actual cash receipts and payments |
+
+Most companies use the indirect method.
+
+## Indirect method example
+| Line | Amount |
+|---|---|
+| Net profit | 900,000 |
+| Add: depreciation | 600,000 |
+| Increase in receivables | -300,000 |
+| Increase in inventory | -200,000 |
+| Increase in payables | 250,000 |
+| **Cash from operations** | **1,250,000** |
+| Purchase of fixed assets | -800,000 |
+| **Cash from investing** | **-800,000** |
+| Loan repayment | -200,000 |
+| Dividends paid | -150,000 |
+| **Cash from financing** | **-350,000** |
+| **Net change in cash** | **100,000** |
+
+## How it is supported in SAP
+| Approach | Description |
+|---|---|
+| Financial statement version | A version built from changes in balance sheet accounts and P&L items, using the indirect method |
+| Cash accounts | G/L accounts marked as cash accounts identify the cash and bank balances |
+| Group Reporting | Cash flow by FS items and flow types in consolidation |
+| Cash Management | Liquidity view based on bank and open items, not an accounting statement |
+
+The statutory cash flow statement usually needs additional mapping and often manual adjustments.
+
+## Data needs
+- Classification of every balance sheet account as operating, investing or financing.
+- Identification of non-cash items such as depreciation, provisions and unrealized exchange differences.
+- Comparative balances for the start and end of the period.
+
+## Controls
+- The net change in cash agrees with the change in cash accounts.
+- Document the mapping and assumptions.
+- Review each line against the notes.

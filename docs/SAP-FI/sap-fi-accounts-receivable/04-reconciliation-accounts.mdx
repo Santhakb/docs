@@ -1,0 +1,47 @@
+---
+title: Reconciliation Accounts
+description: Customer-to-G/L integration
+---
+
+# Reconciliation Accounts
+
+## Concept
+A customer **reconciliation account** is a G/L account with the reconciliation account type **Customers**. Every posting to a customer updates it automatically, so the sum of customer balances equals the G/L balance.
+
+## Setting up
+1. Create the G/L account as a balance sheet account.
+2. In company code data, set **Reconciliation account for account type: Customers**.
+3. Activate open item management and line item display.
+4. Assign the account in the company code data of each customer.
+
+## Typical accounts
+| Account | Used for |
+|---|---|
+| Trade receivables, domestic | Local customers |
+| Trade receivables, export | Foreign customers |
+| Receivables from related parties | Intercompany |
+| Employee receivables | Staff advances and sales |
+| Receivables from government | Public sector customers |
+
+## Special G/L transactions
+Special G/L indicators post to alternative reconciliation accounts:
+| Indicator (standard) | Meaning |
+|---|---|
+| A | Down payment received |
+| F | Down payment request (statistical) |
+| G | Guarantee |
+| W | Bill of exchange |
+| E | Reserve for bad debt |
+
+Check your own system, since indicators can be added or changed.
+
+## Rules
+- No direct posting to the reconciliation account.
+- Changing the reconciliation account in master data needs care, because open items stay on the old account until reclassified.
+- Keep the number of accounts in line with reporting needs.
+
+## Reconciliation
+Compare the sum of customer balances with the reconciliation accounts (see AR Reconciliation).
+
+## Reclassification
+At period-end, program **F101** reclassifies credit balances on customers to liabilities and receivables by remaining term.

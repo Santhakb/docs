@@ -1,0 +1,52 @@
+---
+title: Tax Line Items
+description: Splitting tax-related items
+---
+
+# Tax Line Items
+
+## Concept
+Tax lines (input and output tax) are created by the system from the tax code. For document splitting they have their own item categories, and they are split **in proportion to the base lines** (expense or revenue) that carry the tax.
+
+## Example
+Vendor invoice with 18 percent input tax:
+| Base line | Profit center | Base | Tax |
+|---|---|---|---|
+| Expense 1 | A | 100,000 | 18,000 |
+| Expense 2 | B | 50,000 | 9,000 |
+| Total | | 150,000 | 27,000 |
+
+The tax account has two split lines, one for each profit center.
+
+## Flow
+```mermaid
+flowchart LR
+    A["Base line A 100,000 tax code I1"] --> B["Tax line A 18,000"]
+    C["Base line B 50,000 tax code I1"] --> D["Tax line B 9,000"]
+    B --> E["Input tax account"]
+    D --> E
+    E --> F["Tax lines carry profit center A and B"]
+```
+
+## Rules
+| Rule | Detail |
+|---|---|
+| Tax item category | Input and output tax accounts are classified accordingly |
+| Base item category | Expense or revenue lines |
+| Rounding | Small rounding differences are put on the largest line or in the clearing |
+| Non-deductible tax | Added to the expense line and follows its profit center |
+| Reverse charge | Input and output lines follow the base line |
+
+## Reporting by profit center
+Tax balances by profit center are useful for analysis but not for the tax return, which is by company code. Always reconcile the total of all profit centers to the tax report.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Tax line has the default profit center | Base lines have no profit center |
+| Tax lines not split | Item category of the tax account not classified |
+| Rounding differences | Several tax codes with small amounts |
+
+## Controls
+- Reconcile tax accounts in total.
+- Review tax lines on the dummy profit center.

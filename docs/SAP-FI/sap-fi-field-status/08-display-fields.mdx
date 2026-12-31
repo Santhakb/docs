@@ -1,0 +1,39 @@
+---
+title: Display Fields
+description: Read-only fields
+---
+
+# Display Fields
+
+## Definition
+A field with **display** status is shown on the screen but cannot be changed by the user. The value comes from a default, a derivation, a substitution or a related object.
+
+## Typical use
+| Case | Example |
+|---|---|
+| Value derived from other data | Profit center derived from the cost center |
+| Default controlled centrally | Cost center from default account assignment (OKB9) |
+| Value from master data | Account currency |
+| Information only | Reconciliation account number on a subledger line |
+| Locked after creation | Fields of an existing document that must not change |
+
+## Priority
+Display ranks after suppress and before required and optional. When one source says display and another says required, the field is **display only**, so a value must already be present or the posting fails.
+
+## Combination examples
+| Source A | Source B | Result |
+|---|---|---|
+| Display | Optional | Display |
+| Display | Required | Display |
+| Display | Suppressed | Suppressed |
+
+## Display in document change
+When you change a posted document, fields that cannot be changed under the document change rules are shown as display only.
+
+## Best practices
+- Use display for fields that the system derives, so users do not overwrite them.
+- Make sure the derivation fills the field, otherwise posting fails with a missing value.
+- Avoid using display to block a field when the right control is authorization or validation.
+
+## Troubleshooting
+A "required field not ready for input" type of problem usually means display or suppress in one source and required in another. See the Troubleshooting file.

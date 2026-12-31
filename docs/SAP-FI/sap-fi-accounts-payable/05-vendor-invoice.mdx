@@ -1,0 +1,59 @@
+---
+title: Vendor Invoice
+description: Invoice posting
+---
+
+# Vendor Invoice
+
+## Two routes
+| Route | Used for | Tool |
+|---|---|---|
+| Direct FI invoice | Services and expenses without a purchase order | FB60, Fiori: Create Supplier Invoice |
+| Logistics invoice verification | Invoices with a purchase order and goods or service receipt | MIRO |
+
+## Posting a direct invoice (FB60)
+1. Enter the **vendor**, **invoice date**, **posting date** and **reference**.
+2. Enter the **amount** and **tax code**; select **Calculate tax** if needed.
+3. Enter the **payment terms** (default from master data) and the baseline date.
+4. Enter the expense lines: G/L account, amount, cost center or order.
+5. Simulate, check and post.
+
+## Accounting entry
+Invoice of 100,000 plus 18,000 input tax:
+
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Expense (cost center) | 100,000 | |
+| 2 | Input tax (automatic) | 18,000 | |
+| 3 | Vendor (posting key 31) | | 118,000 |
+
+## Important fields
+| Field | Role |
+|---|---|
+| Reference | Duplicate check and traceability |
+| Invoice date | Document date, base for payment terms |
+| Baseline date | Start of the due date calculation |
+| Payment terms | Due date and discount |
+| Payment block | Prevents payment |
+| Withholding tax | Deduction at invoice or payment |
+
+## Variants
+| Variant | Use |
+|---|---|
+| Park (FV60) | Review before posting |
+| Post with reference | Copy a similar invoice |
+| Recurring | Standard repeated invoices |
+| Invoice with down payment clearing | Settle an advance |
+
+## Controls
+- Invoices above a threshold go through approval.
+- Duplicate invoice check is active.
+- Expense accounts require cost center or order.
+- Document type KR with required reference.
+
+## Errors
+| Message idea | Cause |
+|---|---|
+| Posting period not open for account type K | Vendor period closed |
+| Possible duplicate invoice | Same reference, date and amount |
+| Tax code invalid | Tax category conflict on the account |

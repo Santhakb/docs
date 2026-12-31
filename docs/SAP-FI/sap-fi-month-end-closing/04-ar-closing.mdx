@@ -1,0 +1,47 @@
+---
+title: AR Closing
+description: Customer reconciliation
+---
+
+# AR Closing
+
+## Aim
+Make sure revenue and receivables of the period are complete and that the customer subledger agrees with the G/L.
+
+## Tasks
+| Task | Description | Tool |
+|---|---|---|
+| Billing completeness | All deliveries and services of the month are billed | Billing due list (VF04) |
+| Blocked billing | Review billing documents blocked for accounting | Release (VFX3) |
+| Unapplied cash | Clear on-account receipts | F-32, bank statement post-processing |
+| Credit memos | Post credit notes related to the period | FB75, billing |
+| Dunning | Run reminders as per calendar | F150 |
+| Disputes | Review disputed items | Dispute management |
+| Doubtful receivables | Provision for bad debt | See provisions |
+| Foreign currency valuation | Revalue open items | FAGL_FCV |
+| Credit balances | Reclassify to liabilities | F101 |
+| Reconciliation | Compare customer balances with reconciliation accounts | S_ALR_87012172 |
+| Close the period | Close account type D | OB52 |
+
+## Reconciliation example
+| Item | Amount |
+|---|---|
+| Customer balance list total | 5,150,000 |
+| Trade receivables reconciliation accounts | 5,150,000 |
+| Difference | 0 |
+
+## Revenue cut-off
+| Case | Treatment |
+|---|---|
+| Goods shipped before month-end, not billed | Bill or accrue revenue according to policy |
+| Billed but goods not delivered | Do not recognize revenue; correct billing |
+| Services delivered, billed next month | Accrued income |
+
+## Checks
+- Reconcile revenue accounts with the billing totals.
+- Review large and old open items.
+- Review on-account payments and credit balances.
+- Confirm that output tax accounts agree with billing.
+
+## Sign-off
+The AR lead signs the reconciliation, the aging and the provision calculation before the customer period is closed.

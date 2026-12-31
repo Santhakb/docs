@@ -1,0 +1,53 @@
+---
+title: AR Fundamentals
+description: Accounts Receivable overview
+---
+
+# AR Fundamentals
+
+## Purpose
+Accounts Receivable (AR) records and manages what customers owe the company: invoices, credit memos, incoming payments and open balances. AR is a **subledger** of the general ledger.
+
+## The AR process (order-to-cash, finance view)
+1. Maintain the customer as a Business Partner.
+2. Create the sales order and deliver the goods or services.
+3. Bill the customer, which posts the receivable and revenue.
+4. Monitor credit exposure and collect on the due date.
+5. Receive payment and clear the invoice.
+6. Chase overdue items with dunning, handle disputes and write off bad debt.
+7. Report, age and reconcile the open items.
+
+## Key objects
+| Object | Description |
+|---|---|
+| Customer | Business Partner with the customer role |
+| Customer invoice | Document that increases the receivable |
+| Credit memo | Document that reduces the receivable |
+| Incoming payment | Document that settles open items |
+| Open item | Unpaid invoice or credit memo |
+| Reconciliation account | G/L account that mirrors customer balances |
+
+## Typical documents
+| Document | Type | Posting key |
+|---|---|---|
+| Customer invoice | DR (billing documents often RV) | 01 debit customer |
+| Customer credit memo | DG | 11 credit customer |
+| Incoming payment | DZ | 15 credit customer |
+| Customer document | DA | 01 or 11 |
+
+## Integration
+| Module | Link |
+|---|---|
+| SD | Billing creates the receivable and revenue |
+| FI G/L | Reconciliation accounts, revenue and tax |
+| Credit Management | Credit limits and exposure |
+| Bank | Bank statements and payment clearing |
+| Tax | Output tax |
+
+## Key controls
+- Credit checks before delivery.
+- Segregation of duties between master data, billing and cash application.
+- Dunning, dispute handling and reconciliation of balances.
+
+## In S/4HANA
+Customers are Business Partners, line items are in the Universal Journal, and Fiori apps support line items, balances, overdue receivables and collections.

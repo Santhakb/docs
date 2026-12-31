@@ -1,0 +1,58 @@
+---
+title: Accounting Documents
+description: Document header, line items and posting
+---
+
+# Accounting Documents
+
+Every financial transaction in SAP creates an **accounting document**. It is the legal evidence of the posting and cannot be deleted, only reversed.
+
+## Structure
+### Document header (BKPF)
+Contains information valid for the whole document:
+- Company code, document number, fiscal year (the unique key)
+- Document type
+- Document date, posting date, entry date
+- Reference, header text
+- Document currency
+- User who entered it
+
+### Line items
+Each line carries:
+- Posting key and account (G/L, customer, vendor, asset)
+- Amount in document currency and local currency
+- Tax code
+- Cost center, profit center, segment and other account assignments
+- Text, assignment, payment terms (for subledger lines)
+
+## Key rules
+- A document must have **at least two line items** and balance to zero.
+- Maximum 999 line items in classic FI posting screens (more via mass posting).
+- Document number is unique per company code and fiscal year.
+
+## Types of documents
+| Type | Description |
+|---|---|
+| Real (posted) | Updates ledgers and balances |
+| Parked | Saved but not posted, no effect on balances |
+| Noted item | Memo only, no accounting effect |
+| Recurring | Template that generates documents at intervals |
+| Sample | Template without amounts, reusable |
+
+## Common transactions
+| Transaction | Purpose |
+|---|---|
+| FB50 / Fiori: Post General Journal Entries | G/L posting |
+| FB60 | Vendor invoice (enjoy transaction) |
+| FB70 | Customer invoice |
+| FB03 | Display document |
+| FB08 | Reverse document |
+| FBV0 | Post parked document |
+
+## Dates
+- **Document date**: date on the original paper document.
+- **Posting date**: decides the posting period.
+- **Entry date**: system date of entry (cannot be changed).
+
+## Document in S/4HANA
+The header remains in BKPF, but line items are stored in **ACDOCA** (Universal Journal), which also holds controlling and asset information. See the Universal Journal topic.

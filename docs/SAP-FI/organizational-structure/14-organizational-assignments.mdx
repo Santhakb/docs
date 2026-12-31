@@ -1,0 +1,55 @@
+---
+title: Organizational Assignments
+description: Relationships and dependencies between organizational units
+---
+
+# Organizational Assignments
+
+## Overview of relationships
+
+<div style={{ textAlign: 'center', margin: '20px 0' }}>
+  <img
+    src={require('./img/SAP Organizational Hierarchy Classes.png').default}
+    alt="SAP Organizational Hierarchy"
+    style={{ width: '100%', maxWidth: '1100px', height: 'auto' }}
+  />
+</div>
+
+## Assignment table
+| From | To | Cardinality | T-code |
+|---|---|---|---|
+| Company code | Company | many to one | OX16 |
+| Company code | Chart of accounts | many to one | OB62 |
+| Company code | Fiscal year variant | many to one | OB37 |
+| Company code | Posting period variant | many to one | OBBP |
+| Company code | Controlling area | many to one | OX19 |
+| Company code | Credit control area | many to one | OB38 |
+| Company code | Ledger | many to many | FINSC_LEDGER |
+| Plant | Company code | many to one | OX14 |
+| Sales organization | Company code | many to one | OVX3 |
+| Purchasing organization | Company code | one to many (can be cross-company) | OX17 |
+| Cost center | Profit center | many to one | Cost center master |
+| Profit center | Segment | many to one | Profit center master |
+
+## Rules to remember
+1. A company code has one chart of accounts, one fiscal year variant and one posting period variant.
+2. All company codes in a controlling area share the same chart of accounts and fiscal year variant.
+3. A plant belongs to exactly one company code.
+4. A sales organization belongs to exactly one company code.
+5. A purchasing organization can be assigned to one company code or be cross-company.
+6. A profit center has one segment.
+7. Business areas and functional areas are derived from account assignment.
+
+## Design guidelines
+- Plan the structure before configuring: legal entities, currencies, fiscal calendars and reporting needs.
+- Keep the number of company codes equal to the number of legal entities.
+- Use profit centers and segments instead of business areas.
+- Keep naming conventions stable and document all assignments.
+
+## Troubleshooting
+| Symptom | Likely cause |
+|---|---|
+| Cannot assign company code to controlling area | Different chart of accounts or fiscal year variant |
+| Plant posts to wrong company code | Wrong plant assignment (OX14) |
+| No credit check in sales | Company code missing credit control area assignment |
+| Posting period not open | PPV or period intervals (OB52) |

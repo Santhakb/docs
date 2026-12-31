@@ -1,0 +1,57 @@
+---
+title: Account Determination Fundamentals
+description: How SAP selects G/L accounts
+---
+
+# Account Determination Fundamentals
+
+## Idea
+In integrated processes, users do not enter G/L accounts. Purchasing, sales, assets, banks and tax postings pick the accounts through **configuration tables**. Each table links a **key** (what kind of posting it is) and some **context** (chart of accounts, class, modifier) to a **G/L account**.
+
+## General principle
+```mermaid
+flowchart LR
+    A["Business event"] --> B["Posting key or process key"]
+    A --> C["Context: chart, class, group, modifier"]
+    B --> D["Configuration table"]
+    C --> D
+    D --> E["G/L account"]
+    E --> F["Accounting document line"]
+```
+
+## Where each area is configured
+| Area | Tool | Key elements |
+|---|---|---|
+| Materials management | OBYC | Transaction key, valuation class, modifiers |
+| Sales and billing | VKOA | Customer and material account assignment groups, account key |
+| Tax | OB40 | Process key, tax code |
+| Assets | AO90 | Account determination key, depreciation area |
+| Bank and payments | FBZP, account symbols | House bank, account ID, payment method |
+| Exchange differences | OBA1 and valuation method | Realized and valuation accounts |
+| Customers and vendors | Master data | Reconciliation account in the Business Partner |
+| CO default | OKB9 | Default cost center for accounts |
+
+## Benefits
+| Benefit | Description |
+|---|---|
+| Consistency | Same event always posts to the same account |
+| Control | Accounts can be blocked for manual posting |
+| Speed | No manual account entry in logistics |
+| Audit | Mapping is documented in tables |
+
+## Typical errors
+| Error | Meaning |
+|---|---|
+| Account not defined | No table entry for the key and context |
+| Wrong account | Wrong class, group or modifier |
+| Account blocked | Account exists but is blocked in master data |
+
+## Design steps
+1. Define the chart of accounts and account groups.
+2. Design accounts for each process area.
+3. Maintain determination tables.
+4. Test each process with sample postings and simulation tools.
+5. Document the mapping of keys, classes and accounts.
+
+## Governance
+Changes to determination tables change future postings for every document that uses them. Put them under change control with testing and approval from the finance owner.

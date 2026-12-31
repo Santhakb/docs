@@ -1,0 +1,50 @@
+---
+title: Client
+description: Client concept and organizational hierarchy
+---
+
+# Client
+
+## Definition
+The **client** is the highest organizational unit in an SAP system. It is a self-contained unit with its own master data, transaction data, user master records and configuration.
+
+A client usually represents a corporate group, a business entity or a separate environment (for example Development client 100, Quality client 200).
+
+## Client-dependent vs client-independent data
+| Type | Examples | Visible in |
+|---|---|---|
+| Client-dependent | Company codes, G/L accounts, Business Partners, documents, most configuration | Only that client |
+| Client-independent | ABAP programs, table structures, some system settings, currency exchange rate type definitions (in some cases) | All clients in the system |
+
+## Standard clients
+| Client | Purpose |
+|---|---|
+| 000 | SAP reference client, used for system administration and upgrades (do not configure here) |
+| 001 | Copy of 000, sometimes used as a template |
+| 066 | EarlyWatch client (historic) |
+
+## Client settings (SCC4)
+- Client role: Production, Test, Customizing, Demo, Training, SAP reference
+- Currency of the client
+- Changes and transports allowed or not
+- Protection against client copy / comparison tools
+
+## Client in the landscape
+A typical three-system landscape:
+- **Development (DEV)**: configuration is created here
+- **Quality (QAS)**: configuration is tested
+- **Production (PRD)**: live data, configuration is locked and arrives only through transports
+
+## Organizational hierarchy position
+```text
+Client
+ └── Company
+      └── Company Code
+           ├── Business Area / Profit Center / Segment
+           └── Plant, Sales Org., Purchasing Org. (logistics assignments)
+```
+
+## Key points
+- Data is isolated between clients, so users cannot see data in other clients.
+- All company codes of a group that share a chart of accounts and reporting should normally sit in one client.
+- Client copy (SCCL) copies configuration and optionally master or transaction data.

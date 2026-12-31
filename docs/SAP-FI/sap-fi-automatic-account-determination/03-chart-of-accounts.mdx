@@ -1,0 +1,55 @@
+---
+title: Chart of Accounts
+description: Account structure used for determination
+---
+
+# Chart of Accounts
+
+## Role
+All determination tables are tied to a **chart of accounts**. The chart provides the list of valid accounts, and each company code uses the chart assigned to it.
+
+## Relationship
+```mermaid
+flowchart TD
+    A["Company code"] --> B["Chart of accounts"]
+    B --> C["G/L accounts"]
+    B --> D["Determination tables: OBYC, VKOA, OB40, AO90"]
+    D --> E["Account picked for a posting"]
+    C --> F["Account created in the company code?"]
+    E --> F
+    F --> G["Posting allowed"]
+```
+
+## Conditions for an account to be usable
+| Condition | Check |
+|---|---|
+| Exists in the chart | Chart-level master data |
+| Created in the company code | Company code data of the account |
+| Not blocked or marked for deletion | Status |
+| Correct currency | Account currency vs document |
+| Account type suits the posting | Balance sheet or P&L, cost element, reconciliation |
+| Field status allows the posting | CO assignment, tax code |
+
+## Design guidelines
+| Guideline | Reason |
+|---|---|
+| Reserve number ranges for automatic accounts | Easy to identify and protect |
+| Name accounts by function (for example Inventory raw materials, GR/IR) | Clear audit trail |
+| One operating chart across the group | Same tables everywhere |
+| Create all accounts in every company code that uses the process | Avoid errors in postings |
+
+## Several charts
+If several operating charts exist, maintain tables for each. Copy a table to another chart and map the accounts.
+
+## Change of chart
+Do not change the chart of a company code after postings. Create a new company code or use a migration project.
+
+## Controls
+- Review the list of automatic accounts every year.
+- Run a check for accounts used in determination that are blocked or missing in company codes.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not found in the company code | Not extended from the chart |
+| Different results across company codes | Different charts or tables |

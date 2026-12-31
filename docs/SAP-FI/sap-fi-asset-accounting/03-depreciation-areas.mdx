@@ -1,0 +1,55 @@
+---
+title: Depreciation Areas
+description: Different valuation views
+---
+
+# Depreciation Areas
+
+## Definition
+A **depreciation area** is a separate valuation of the same asset for a purpose such as financial reporting, tax or group reporting. Each area has its own depreciation key, useful life and values.
+
+## Typical areas
+| Area | Purpose |
+|---|---|
+| Book depreciation | Statutory books under the leading accounting principle |
+| Local GAAP or second principle | Parallel accounting |
+| Tax depreciation | Calculation under the tax law |
+| Cost accounting | Management view |
+| Group depreciation | Consolidated reporting |
+
+Area numbers depend on the chart; check your chart.
+
+## Posting behavior
+Each area is set up to:
+| Option | Description |
+|---|---|
+| Post in real time | Values update the G/L at once |
+| Post depreciation only | Depreciation is posted, cost is not |
+| Do not post | Statistical area for reporting only |
+
+In S/4HANA each posting area is assigned to a **ledger** and thus to an accounting principle.
+
+## Derived areas
+A **derived area** takes its values from another area, with a rule. Example: a group area derived from the book area with a delta.
+
+## Area setup
+Maintained in the IMG (area setup, transaction OADB). Settings include:
+- Depreciation area type and posting rule
+- Ledger and accounting principle
+- Default depreciation key and period control
+- Currency
+- Fiscal year variant if different
+
+## Area values in the asset master
+Each area appears as a row in the master record, with depreciation key, useful life and start date, which can differ per area.
+
+## Example
+Machine bought for 100,000:
+| Area | Method | Annual depreciation |
+|---|---|---|
+| Book | Straight line, 10 years | 10,000 |
+| Tax | Declining balance, 15 percent | 15,000 first year |
+
+## Controls
+- Reconcile each posting area to its G/L accounts.
+- Document the purpose and owner of each area.

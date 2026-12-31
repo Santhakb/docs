@@ -1,0 +1,49 @@
+---
+title: Tax Reporting
+description: Tax-related financial reports
+---
+
+# Tax Reporting
+
+## Purpose
+Tax reports summarize input and output tax by period and tax code to prepare returns and to support audits.
+
+## Standard reports
+| Report | Use |
+|---|---|
+| Advance return for tax on sales and purchases (RFUMSV00) | Summary of tax by tax code and period |
+| Line items on tax accounts (FBL3N, FAGLL03) | Documents behind balances |
+| G/L account balances on tax accounts (FAGLB03) | Balance by period |
+| Vendor and customer invoice listings | Detail for return schedules |
+| Trial balance | Tax account balances in context |
+
+## Reporting by tax code
+Tax codes are the main key. A tax report lists, for each code, the base amount and the tax amount, split between input and output tax.
+
+## Country-specific reporting
+Many countries need statutory returns and electronic documents, such as e-invoices, in a specific format. These are provided by country versions, add-ons or partner solutions. For India, for example, GST returns and e-invoicing are handled with localization and certified tools. Check the available solutions for your countries.
+
+## Return preparation steps
+1. Close the posting period and complete all invoices.
+2. Run the tax reports for the period.
+3. Reconcile the report to the tax accounts.
+4. Prepare the return with schedules from the reports.
+5. Review and approve.
+6. Post the settlement and payment.
+7. File the return and archive the evidence.
+
+## Drill-down
+From tax code totals to line items and to the source documents (vendor invoice, billing document).
+
+## Reports for audit
+| Report | Purpose |
+|---|---|
+| Tax code usage | List of documents by tax code |
+| Documents with manual tax | Control of overridden amounts |
+| Zero-tax postings | Check of exemptions |
+| Reverse charge listing | Review of recipient-accounted items |
+
+## Controls
+- Use the same selection parameters as the return period.
+- Keep the report output with the filed return.
+- Restrict access to tax reports to authorized users.

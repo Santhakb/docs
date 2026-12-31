@@ -1,0 +1,46 @@
+---
+title: Outgoing Payments
+description: Supplier payments
+---
+
+# Outgoing Payments
+
+## Sources
+| Source | Description |
+|---|---|
+| Automatic payment program | F110 creates the payment documents and files |
+| Manual payment | F-53 or F-58 |
+| Cheques | Printed in the payment run or manually |
+| Bank initiated debits | Direct debits and standing orders posted from the statement |
+
+## Postings
+| Step | Entry |
+|---|---|
+| Payment run or manual payment | Dr Vendor / Cr Outgoing payments clearing |
+| Bank statement | Dr Outgoing payments clearing / Cr Bank main account |
+
+Because the clearing account is cleared by the statement, the open items on it show payments the bank has not yet executed.
+
+## Payment media
+The payment run produces the bank file or the cheque print. After the bank confirms execution, the statement closes the clearing item.
+
+## Statement matching
+The outgoing item in the statement is matched to the clearing item by reference, payment run identification, amount or cheque number, according to the search strings and algorithm.
+
+## Cheques
+| Event | Handling |
+|---|---|
+| Cheque printed | Item remains on the clearing account |
+| Cheque presented | Bank statement clears the item |
+| Cheque voided | Reverse in cheque management and reopen the invoice |
+| Stale cheque | Review and cancel according to policy |
+
+## Failed payments
+When the bank rejects a payment, the statement shows a return. Post the return and reverse or reset the payment document so that the invoice is open again.
+
+## Controls
+- Compare the payment file total to the bank confirmation.
+- Review outgoing clearing items older than the expected execution time.
+- Restrict who can change bank data and release payment files.
+
+See the Automatic Payment Program section for the payment run.

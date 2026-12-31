@@ -1,0 +1,55 @@
+---
+title: Cost Allocations
+description: Distributing costs
+---
+
+# Cost Allocations
+
+## Purpose
+Allocations pass costs from senders (for example service cost centers) to receivers (for example production cost centers), so that costs show where they are used.
+
+## Methods
+| Method | T-code | Cost element used | Use |
+|---|---|---|---|
+| Assessment | KSU5 | Secondary | Many costs, one total amount |
+| Distribution | KSV5 | Original primary | Keep the original cost types |
+| Direct activity allocation | KB21N | Secondary (activity) | Service activities with a price |
+| Indirect activity allocation | KSC5 | Secondary | Activity quantities from usage |
+| Periodic reposting | KSW5 | Original primary | Reassign costs without allocation |
+| Manual repost | KB61 | Original | One-time correction |
+
+## Choosing a method
+```mermaid
+flowchart TD
+    A["Need to allocate costs"] --> B{"Keep original cost types?"}
+    B -->|Yes| C["Distribution or reposting"]
+    B -->|No| D{"Allocation by activity quantity?"}
+    D -->|Yes| E["Activity allocation"]
+    D -->|No| F["Assessment"]
+```
+
+## Period-end sequence
+| Order | Step |
+|---|---|
+| 1 | Post all primary costs |
+| 2 | Reposting and distributions |
+| 3 | Assessments of service costs |
+| 4 | Activity allocation and price calculation |
+| 5 | Order settlement |
+| 6 | Reports and review |
+
+## Cycles
+Most allocations run as **cycles**, with segments that define sender, receiver and the basis of the allocation. Cycles are stored per controlling area and can be run for several periods.
+
+## Controls
+- Each cycle has an owner and a purpose.
+- Allocation is executed after the costs are final.
+- Test a cycle before the live run, and keep logs.
+- Check that totals sent equal totals received.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Nothing allocated | Sender has no costs in the period |
+| Allocation to the wrong receiver | Wrong receiver group |
+| Rerun creates duplicates | Not reversed before a new run |

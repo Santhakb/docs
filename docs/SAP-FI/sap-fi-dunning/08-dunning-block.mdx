@@ -1,0 +1,62 @@
+---
+title: Dunning Block
+description: Preventing reminders
+---
+
+# Dunning Block
+
+## Concept
+A **dunning block** stops dunning for a customer, an item or a dunning area. It is used for disputes, payment plans, special customers or items under review.
+
+## Levels
+| Level | Where it is set |
+|---|---|
+| Customer | Business Partner company code data, correspondence tab |
+| Line item | Dunning block field or dunning key in the item |
+| Dunning area | Block for the combination of customer and area |
+| Proposal | Block set while editing the dunning proposal |
+| Dispute | Dispute case that sets a block on the item |
+
+## Decision in the run
+```mermaid
+flowchart TD
+    A["Customer in dunning run"] --> B{"Customer blocked?"}
+    B -->|Yes| C["Skip customer"]
+    B -->|No| D{"Item blocked?"}
+    D -->|Yes| E["Exclude item"]
+    D -->|No| F["Item included"]
+    F --> G["Level and amount checks"]
+    E --> G
+```
+
+## Setting a block
+| Method | Description |
+|---|---|
+| Single item | Change the item in FB02 or from FBL5N |
+| Many items | FBL5N, select items, change the dunning block in a mass change |
+| Customer | Change the BP and save |
+| Disputes | Dispute management sets the block automatically |
+
+Dunning blocks use block reasons, which are defined in the IMG.
+
+## Typical uses
+| Case | Action |
+|---|---|
+| Customer disputes an invoice | Block the item, open a dispute case |
+| Agreed payment plan | Block items or the customer until the plan ends |
+| Customer in insolvency | Block dunning and start legal handling |
+| Key customer visit | Temporary block |
+
+## Releasing
+Remove the block when the reason ends. Report on blocks that have lasted a long time.
+
+## Controls
+- Authorization for setting and removing blocks is limited.
+- Each block has a reason and a review date.
+- Monthly report of blocked items and customers.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Customer never dunned | Block in the master data |
+| Item missing from the notice | Item-level block |

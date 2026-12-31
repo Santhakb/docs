@@ -1,0 +1,41 @@
+---
+title: Optional Fields
+description: Optional information
+---
+
+# Optional Fields
+
+## Definition
+An **optional entry** field is displayed and may be filled, but posting is possible when it is empty.
+
+## Typical optional fields
+| Field | Why optional |
+|---|---|
+| Item text | Useful documentation, not always needed |
+| Assignment | Helps sorting and clearing, can be defaulted by the sort key |
+| Profit center on expense lines | Often derived from the cost center |
+| Tax code on non-tax accounts | Used only when taxes apply |
+| Business area, segment | Derived or defaulted |
+| Value date | Needed only on bank accounts |
+
+## When optional is a good choice
+- The value is helpful but can be derived automatically.
+- The field applies only to some transactions on the same account.
+- The value is controlled by other rules (validation, substitution, derivation).
+
+## Defaults for optional fields
+| Mechanism | Example |
+|---|---|
+| Sort key in G/L master | Fills assignment with a document or customer number |
+| Default account assignment (OKB9) | Provides a cost center or profit center |
+| Substitution | Fills a field from rules |
+| Derivation | Profit center from cost center or order |
+| User parameters | Default company code, currency |
+
+## Optional vs suppressed
+Use optional when users may legitimately need the field. Use suppressed when they should not use it at all, for example a cost center on a balance sheet account.
+
+## Governance
+- Review optional fields periodically; frequently empty ones may be removed from the screen.
+- Fields that auditors rely on should be required or derived, not optional.
+- Monitor reports for blank values in optional fields that matter for reporting.

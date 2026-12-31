@@ -1,0 +1,66 @@
+---
+title: Multi-Currency Payments
+description: Process different currencies
+---
+
+# Multi-Currency Payments
+
+## Types
+| Type | Description |
+|---|---|
+| Same-currency payment | Paid from an account in the payment currency, no conversion |
+| Cross-currency payment | Paid from an account in another currency, the bank converts |
+| Foreign currency to a foreign bank | Cross-border payment with charges and correspondent banks |
+
+## Decision flow
+```mermaid
+flowchart TD
+    A["Payment in USD 100,000"] --> B{"USD account available?"}
+    B -->|Yes| C["Pay from the USD account"]
+    B -->|No| D{"Convert with the bank?"}
+    D -->|Yes| E["Pay from INR account, bank converts at its rate"]
+    D -->|No| F["Buy USD first with a treasury deal"]
+    C --> G["No exchange difference at payment"]
+    E --> H["Exchange difference between document and bank rate"]
+    F --> G
+```
+
+## Key points
+| Point | Description |
+|---|---|
+| Routing by currency | Choose an account in the payment currency where possible |
+| Exchange rate | Bank rate, treasury rate or corporate rate |
+| Exchange difference | Posted when the rate differs from the invoice rate |
+| Cut-off times | Differ by currency and bank |
+| Value dates | Depend on the currency's settlement cycle |
+| Charges | Instructions such as SHA (shared), OUR (payer pays), BEN (beneficiary pays) |
+
+## Format data
+| Field | Content |
+|---|---|
+| Instructed amount and currency | Currency the beneficiary receives |
+| Equivalent amount | When the debit account is in another currency |
+| Charge bearer | Who pays bank fees |
+| Intermediary bank | Correspondent bank for cross-border payments |
+| Regulatory reporting codes | Required by some countries |
+
+## Accounting
+For a payment with a bank conversion at a rate of 83.60 against an invoice rate of 83.00:
+| Account | Debit INR | Credit INR |
+|---|---|---|
+| Vendor | 83,000 | |
+| Exchange loss | 600 | |
+| Bank clearing | | 83,600 |
+
+## Controls
+- Monitor exposure by currency and payments awaiting conversion.
+- Compare bank rates to market rates.
+- Keep the rate source and policy documented.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Payment rejected for currency | Account or beneficiary cannot receive the currency |
+| Bank charges differ from plan | Charge instruction in the format |
+
+See the Foreign Currency section for the accounting.

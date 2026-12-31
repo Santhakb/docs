@@ -1,0 +1,43 @@
+---
+title: Entry Date
+description: Date the document was entered into SAP
+---
+
+# Entry Date
+
+## Definition
+The **entry date** is the date on which the document was actually entered into the system. It is set automatically from the system date and **cannot be changed**.
+
+## Stored data
+| Field | Meaning |
+|---|---|
+| Entry date (CPUDT) | System date of entry |
+| Entry time (CPUTM) | System time |
+| User (USNAM) | User who entered the document |
+
+## Why it matters
+- **Audit**: shows when a document was created, regardless of its posting date.
+- **Cut-off analysis**: identifies backdated or late postings.
+- **Monitoring**: detects postings made after period closing or on unusual days.
+- **Reporting**: selection by entry date in line item reports.
+
+## Comparing the three dates
+| Date | Source | Changeable |
+|---|---|---|
+| Document date | Original document | Yes, before posting |
+| Posting date | Chosen by user | Yes, before posting |
+| Entry date | System | No |
+
+## Example
+Document dated 28 March, posted for 31 March, entered on 5 April:
+- Document date 28.03, posting date 31.03, entry date 05.04.
+This indicates a late entry into an open March period, which a reviewer may want to confirm.
+
+## Audit queries
+- List documents where posting date is more than a few days before entry date.
+- List manual documents entered on weekends or holidays.
+- List documents entered by users who also approve the same type.
+
+## Notes
+- Documents created by interfaces and batch jobs also carry the entry date and the technical user.
+- Entry date is not used to assign a posting period.

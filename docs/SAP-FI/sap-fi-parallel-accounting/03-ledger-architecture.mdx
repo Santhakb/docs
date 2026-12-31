@@ -1,0 +1,58 @@
+---
+title: Ledger Architecture
+description: Leading and non-leading ledgers
+---
+
+# Ledger Architecture
+
+## Types of ledger
+| Ledger | Description |
+|---|---|
+| Leading ledger (0L) | Main ledger, integrated with all modules, there is one per client |
+| Non-leading ledger | Additional full ledger for another accounting principle |
+| Extension ledger | Holds only adjustments on top of a base ledger |
+
+## Structure
+```mermaid
+flowchart TB
+    A["Universal Journal ACDOCA"] --> B["Leading ledger 0L"]
+    A --> C["Non-leading ledger L2"]
+    A --> D["Extension ledger E1"]
+    D -. "based on" .-> B
+    B --> E["Group reporting"]
+    C --> F["Local statutory reporting"]
+    D --> G["Base plus adjustments reporting"]
+```
+
+## Data storage
+All ledgers share the table ACDOCA. The field **ledger** (RLDNR) separates them. Each standard ledger stores its own set of lines for a document. An extension ledger stores only its own adjustment lines, and reports combine them with the base ledger.
+
+## Configuration
+| Activity | Where |
+|---|---|
+| Define ledgers and currency types | FINSC_LEDGER |
+| Assign company codes to ledgers | Ledger settings (company code assignment) |
+| Define ledger groups | IMG, Ledgers, Ledger Groups |
+| Assign accounting principles | IMG, Parallel Accounting settings |
+
+## Settings per ledger
+| Setting | Meaning |
+|---|---|
+| Ledger type | Standard or extension |
+| Leading or non-leading | Flag for standard ledgers |
+| Currency types | Which currencies the ledger keeps |
+| Fiscal year variant | Own variant per company code if the principle needs it |
+| Accounting principle | Link to the principle |
+| Document splitting | Active per ledger according to the setup |
+
+## Rules
+- Every company code must be assigned to the leading ledger.
+- Non-leading ledgers are assigned to the company codes that need them.
+- Ledgers are created before the first posting; adding them later needs a migration.
+
+## Design questions
+| Question | Why |
+|---|---|
+| How many ledgers? | Cost of maintenance versus reporting need |
+| Standard or extension ledger? | Full second view or only adjustments |
+| Which company codes? | Local statutory needs by country |

@@ -1,0 +1,59 @@
+---
+title: Business Transactions
+description: Classification of accounting transactions
+---
+
+# Business Transactions
+
+## Definition
+A **business transaction** classifies the type of accounting posting for document splitting, for example invoice, payment, transfer posting or clearing. Each document type is assigned to one business transaction.
+
+## Typical business transactions
+| Business transaction | Examples |
+|---|---|
+| Invoice | Vendor invoice, customer invoice, G/L invoice-like posting |
+| Credit memo | Vendor and customer credit memos |
+| Payment | Outgoing and incoming payments |
+| Clearing | Clearing without payment |
+| Transfer posting | G/L transfer between accounts |
+| Down payment | Down payment request and payment |
+| Bank transfer | Transfers between bank accounts |
+
+Names and numbers are delivered by SAP and can be extended.
+
+## How it works
+```mermaid
+flowchart LR
+    A["Posting with document type KR"] --> B["Document type classification"]
+    B --> C["Business transaction Invoice"]
+    C --> D["Variant of the transaction"]
+    D --> E["Splitting rules for the line items"]
+```
+
+## Why business transactions exist
+Different events need different splitting. For example:
+- In an **invoice**, the vendor line takes the characteristics of the expense lines.
+- In a **payment**, the bank line takes the characteristics of the cleared invoice.
+
+## Assignment
+Document types are assigned to business transactions in the IMG (classify document types for document splitting). Each type gets a business transaction and a variant.
+
+## Example
+| Document type | Description | Business transaction |
+|---|---|---|
+| KR | Vendor invoice | Invoice |
+| KZ | Vendor payment | Payment |
+| DR | Customer invoice | Invoice |
+| DZ | Customer payment | Payment |
+| SA | G/L posting | Transfer posting |
+
+## Governance
+- Review the classification when new document types are created.
+- Keep a list of document types, business transactions and variants.
+- Test each document type with a sample posting.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No business transaction found | Document type not classified |
+| Wrong splitting result | Document type classified as another transaction |

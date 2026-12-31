@@ -1,0 +1,47 @@
+---
+title: Bank Master Data
+description: External bank details
+---
+
+# Bank Master Data
+
+## Definition
+Bank master data describes **external banks**: their identification, name and address. It is used by house banks, supplier and customer bank details, and payment files.
+
+## Transactions
+| Activity | T-code |
+|---|---|
+| Create bank | FI01 |
+| Change bank | FI02 |
+| Display bank | FI03 |
+
+## Key fields
+| Field | Meaning |
+|---|---|
+| Bank country | Country of the bank |
+| Bank key | Country-specific key (for example the IFSC code in India, sort code in the UK) |
+| Bank name | Name of the bank |
+| Address data | Street, city, region |
+| SWIFT or BIC code | International bank identifier |
+| Bank group | Optional grouping for payment optimization |
+| Bank number | Local number where applicable |
+
+## Where it is used
+| User | Use |
+|---|---|
+| House banks | Company's own banks |
+| Business Partner | Supplier and customer bank accounts refer to the bank key |
+| Payment media | Bank identifiers in the file |
+| Bank statement | Identification of the paying bank |
+
+## Loading banks
+Banks can be created manually or loaded from a **bank directory** provided by the country's authority or a data provider. Use the directory for large volumes and update it regularly.
+
+## IBAN
+In countries with IBAN, the IBAN is stored together with the bank account number in the Business Partner or house bank data. The system can derive IBAN from account and bank key and checks validity.
+
+## Governance
+- Create banks only when the directory does not have them.
+- Restrict changes to a small group.
+- Block banks that are no longer valid.
+- Avoid duplicates by searching by SWIFT code and bank key first.

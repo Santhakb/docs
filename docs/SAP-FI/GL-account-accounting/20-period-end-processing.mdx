@@ -1,0 +1,47 @@
+---
+title: Period-End Processing
+description: G/L closing activities
+---
+
+# Period-End Processing
+
+## Typical month-end sequence
+| Step | Activity | Tool |
+|---|---|---|
+| 1 | Complete sub-process postings (invoices, receipts, payments) | AP, AR, MM, SD |
+| 2 | Post recurring entries | F.14 |
+| 3 | Post accruals and deferrals | FBS1, accrual engine |
+| 4 | Depreciation run | AFAB |
+| 5 | Foreign currency valuation | FAGL_FCV |
+| 6 | GR/IR clearing and inventory closing | MR11, MMPV |
+| 7 | CO allocations | Assessment, distribution cycles |
+| 8 | Reclassify receivables and payables | F101 |
+| 9 | Reconcile G/L with subledgers and bank | See G/L Reconciliation |
+| 10 | Review trial balance and clearing accounts | Trial Balance |
+| 11 | Close the posting period | OB52 or Manage Posting Periods |
+| 12 | Produce financial statements | Fiori reports, F.01 |
+
+## Year-end additions
+- Open special periods 13 to 16 for audit adjustments.
+- Run balance carryforward (FAGLGVTR).
+- Run asset year-end closing.
+- Archive or lock the old year as required.
+
+## Reversals
+Reverse month-end accruals and valuations at the start of the next period using F.81 or automatic reversal dates.
+
+## Controls
+- Use a closing calendar with owners and deadlines (Financial Closing Cockpit).
+- Close subledger periods before the G/L period.
+- Keep a prior period open only for authorized users and only for a short time.
+- Retain evidence for audit: reconciliation sheets, approval, screenshots or exported reports.
+
+## Common issues
+| Problem | Action |
+|---|---|
+| Posting period is not open | Open it for the right account type in OB52 |
+| MM period closed but FI open | Align period control (MMPV) |
+| Valuation not reversed | Check reversal date and run reversal job |
+| Balances differ after closing | Reopen, correct, rerun programs, close again |
+
+Detailed steps appear in the Month-End Closing and Year-End Closing sections.

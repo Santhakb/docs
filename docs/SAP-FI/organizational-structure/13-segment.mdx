@@ -1,0 +1,45 @@
+---
+title: Segment
+description: External segment reporting
+---
+
+# Segment
+
+## Definition
+A **segment** is a part of a company (a product group, geography or division) for which separate financial information is published under **IFRS 8 / segment reporting** standards.
+
+## Key concept
+- Segment is **derived from the profit center**: each profit center has exactly one segment.
+- Segment is a field on every Universal Journal line (SEGMENT).
+- Balance sheet by segment is possible with **document splitting** (segment as splitting characteristic).
+
+## Configuration
+| Activity | Path |
+|---|---|
+| Define segments | IMG: Financial Accounting, General Ledger Accounting, Master Data, Segment |
+| Assign segment in profit center master | KE52 / Manage Profit Centers |
+| Set segment as document splitting characteristic | Document splitting configuration |
+
+## Business use
+- Required where external reporting must show results by operating segment.
+- Segment reporting for the **leading ledger** with split balance sheet and P&L.
+- Supports intercompany transactions: segment elimination in group reports.
+
+## Segment vs profit center
+| Aspect | Profit center | Segment |
+|---|---|---|
+| Audience | Internal management | External stakeholders and auditors |
+| Granularity | Detailed | Aggregated (several profit centers per segment) |
+| Maintained in | Master data of profit center | Defined separately, assigned to profit center |
+
+## Example
+| Profit center | Segment |
+|---|---|
+| Retail Mumbai | Consumer |
+| Retail Delhi | Consumer |
+| Enterprise Sales | Business |
+
+## Key points
+- Segment cannot be changed freely after postings; review before go-live.
+- Define a default segment for postings without a profit center.
+- Segment reporting depends on correct profit center assignment.

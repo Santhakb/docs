@@ -1,0 +1,48 @@
+---
+title: Reversal Documents
+description: Cancellation of incorrect postings
+---
+
+# Reversal Documents
+
+## Definition
+A **reversal document** cancels an earlier accounting document by posting the opposite entry. Both documents stay in the system and refer to each other.
+
+## What is stored
+| Field | Where | Meaning |
+|---|---|---|
+| Reversal document number | Original document header (STBLG) | Number of the document that reversed it |
+| Reversal fiscal year | Original header (STJAH) | Fiscal year of the reversal |
+| Reverse indicator | Reversal document | Marks it as a reversal |
+| Reversal reason | Reversal document | Reason code for audit |
+
+## Controls
+| Control | Configuration |
+|---|---|
+| Reversal document type | Defined per document type (OBA7) |
+| Reversal posting key | Defined per posting key (OB41) |
+| Reversal reasons | OBCR |
+| Negative posting | Company code setting; reversal posts negative amounts in the same accounts |
+| Reversal posting date | Chosen at reversal, must be in an open period |
+
+## Types of reversal
+| Type | Behavior |
+|---|---|
+| Standard reversal | Debit and credit swapped |
+| Negative posting | Same debit or credit with negative amounts, turnover is not inflated |
+| Automatic reversal | Accruals with reversal date, run by F.81 |
+| Reversal with clearing reset | Cleared items must be reset (FBRA) before reversal |
+
+## Transactions
+FB08, F.80, F.81, FBRA, FBU8 for cross-company code documents. Fiori: Reverse Journal Entry.
+
+## Rules
+1. A document can be reversed only once.
+2. A reversal document cannot be reversed again; post a new document instead.
+3. Documents created in other modules are normally reversed there.
+4. Reversal must be done in an open posting period.
+
+## Audit
+- Document display shows the link between original and reversal.
+- Reports can filter reversed documents with the reversal indicator.
+- Check reasons for patterns of repeated reversals by user.

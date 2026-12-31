@@ -1,0 +1,52 @@
+---
+title: Payment Blocks
+description: Preventing selected invoices from payment
+---
+
+# Payment Blocks
+
+## Effect in the payment run
+Items or suppliers with a payment block that is not allowed to be changed in the proposal are **not selected**. They appear in the exception list with the reason.
+
+## Block levels
+| Level | Where set |
+|---|---|
+| Item | Payment block field in the invoice, or FB02 later |
+| Supplier | Payment block in the company code data of the Business Partner |
+| Invoice verification | Block R from logistics invoice verification |
+| Payment method | Method not allowed for the item or vendor |
+
+## Block keys
+Defined with **OB27**:
+| Key | Meaning |
+|---|---|
+| Blank | No block |
+| A | Blocked for payment |
+| R | Invoice verification block |
+| Asterisk | Skip account, supplier excluded from proposals |
+
+Each key has the attribute **changeable in the payment proposal**. If set, a user can remove the block while editing the proposal; if not, the item stays blocked.
+
+## Release options
+| Option | Use |
+|---|---|
+| Change the item (FB02) | Release before the run |
+| Release in the proposal | If the key allows it |
+| MRBR | Release invoice verification blocks |
+| Change the supplier block | Release all items of the supplier |
+
+## Typical reasons
+| Reason | Action |
+|---|---|
+| Disputed invoice | Block until resolved |
+| Awaiting approval | Block until approved |
+| Bank data under verification | Supplier level block |
+| Legal or compliance hold | Supplier and item blocks |
+
+## Controls
+- Authorization for setting and releasing blocks is separate.
+- Weekly report of blocked items by age.
+- Note the reason in the item text.
+- Do not release blocks inside a proposal without review.
+
+See the Accounts Payable section for details on block configuration.

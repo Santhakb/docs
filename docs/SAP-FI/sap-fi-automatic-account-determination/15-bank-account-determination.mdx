@@ -1,0 +1,62 @@
+---
+title: Bank Account Determination
+description: Bank and clearing accounts
+---
+
+# Bank Account Determination
+
+## Areas
+| Process | Where accounts are determined |
+|---|---|
+| Payment run (outgoing) | FBZP: bank determination (house bank, account ID, G/L and clearing account) |
+| Manual payments | Bank account entered, with clearing account from FBZP where used |
+| Electronic bank statement | Account symbols assigned to the bank account |
+| Lockbox | Posting rules and account symbols |
+
+## Payment run determination
+```mermaid
+flowchart TD
+    A["Payment method and currency of the item"] --> B["FBZP ranking of house banks"]
+    B --> C["Bank account for the house bank and method"]
+    C --> D["Bank sub-account: outgoing clearing"]
+    C --> E["Bank main account for the bank account"]
+    D --> F["Payment document: Dr Vendor, Cr Outgoing clearing"]
+```
+
+## Elements of FBZP bank determination
+| Step | Content |
+|---|---|
+| Ranking order | Priority of banks by payment method and currency |
+| Bank accounts | Accounts with the G/L bank account and clearing accounts |
+| Available amounts | Funds available per account |
+| Value date | Days to bank value date |
+| Expenses and charges | Bank charges per payment |
+
+## Electronic bank statement
+The statement uses **account symbols** such as BANK, INCLR and OUTCLR, assigned to G/L accounts for each bank account (OT84).
+
+| Symbol | Account (example) |
+|---|---|
+| BANK | 113100 Bank main account |
+| INCLR | 113190 Incoming clearing |
+| OUTCLR | 113195 Outgoing clearing |
+
+## Consistency
+Use the **same clearing accounts** in the payment program and in the bank statement posting rules, so that payments posted by the payment run are cleared by the statement.
+
+```mermaid
+flowchart LR
+    A["Payment run posts to OUTCLR 113195"] --> B["Statement posts Dr OUTCLR, Cr BANK"]
+    B --> C["Clearing account returns to zero"]
+```
+
+## Checks
+- G/L accounts exist and match the currency of the bank account.
+- Clearing accounts are open item managed.
+- Each bank account has all assignments before the first payment.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No bank determined | Ranking or account assignment missing |
+| Clearing account does not clear | Different accounts used in FBZP and EBS |

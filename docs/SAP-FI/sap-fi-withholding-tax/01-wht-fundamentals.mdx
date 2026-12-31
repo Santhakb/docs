@@ -1,0 +1,53 @@
+---
+title: WHT Fundamentals
+description: Purpose of withholding tax
+---
+
+# WHT Fundamentals
+
+## Purpose
+Withholding tax (WHT) is tax that the payer deducts from a payment to a supplier and pays directly to the tax authority. It collects income tax at the source. In India this is **TDS** (tax deducted at source). Other countries have similar schemes.
+
+## Who does what
+| Party | Role |
+|---|---|
+| Payer (your company) | Deducts the tax, pays it to the authority, files returns, issues certificates |
+| Supplier | Receives the net amount and uses the certificate to claim credit |
+| Tax authority | Receives the tax and the return |
+
+## Overall flow
+```mermaid
+flowchart LR
+    A["Supplier invoice 100,000"] --> B["System calculates WHT 2,000"]
+    B --> C["Supplier receives net 98,000"]
+    B --> D["WHT payable account credited 2,000"]
+    D --> E["Company deposits WHT with tax authority"]
+    E --> F["Return filed and certificate issued"]
+```
+
+## What SAP provides
+| Function | Description |
+|---|---|
+| WHT types and codes | Define what is deducted and at which rate |
+| Supplier data | Which suppliers are subject to WHT and under which code |
+| Calculation | At invoice posting or at payment |
+| Posting | Separate lines on WHT payable accounts |
+| Exemptions and thresholds | Certificates, minimum amounts and accumulation |
+| Reporting | Reports and certificates for the authority and suppliers |
+
+## Extended withholding tax
+SAP S/4HANA uses **extended withholding tax** for most implementations. It must be activated for the company code and supports several WHT types per supplier, thresholds and accumulation. See Withholding Tax Types.
+
+## Simple example
+Supplier invoice for professional services of 100,000. WHT rate 2 percent (illustration only).
+| Item | Amount |
+|---|---|
+| Invoice base | 100,000 |
+| WHT deducted | 2,000 |
+| Paid to supplier | 98,000 |
+| Paid to tax authority | 2,000 |
+
+## Key points
+- Rates, sections and rules are set by law and change; confirm with the tax team.
+- WHT is a liability of the payer until deposited.
+- Missing or wrong deduction can lead to penalties and disallowed expenses.

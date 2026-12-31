@@ -1,0 +1,59 @@
+---
+title: Intercompany Reconciliation
+description: Verify related company balances
+---
+
+# Intercompany Reconciliation
+
+## Aim
+Make sure that intercompany receivables and payables, revenue and cost between group companies match, so they can be eliminated in consolidation.
+
+## Basis
+Each intercompany posting carries a **trading partner** (company ID). Reports can select balances by company and partner.
+
+## Typical intercompany items
+| Item | Examples |
+|---|---|
+| Trade | Sales and purchases between group companies |
+| Loans | Principal and interest |
+| Allocations | Shared service charges |
+| Dividends | Declared and paid |
+| Cost recharges | Management fees |
+
+## Process
+1. Run the intercompany balances by trading partner in each company code.
+2. Exchange balances with the partner (confirmation).
+3. Compare receivable in entity A with payable in entity B.
+4. Investigate differences and post adjustments in the right entity.
+5. Document the result and sign-off.
+
+## Example
+| Entity | Receivable from B | Payable to A | Difference |
+|---|---|---|---|
+| A | 1,200,000 | | |
+| B | | 1,150,000 | 50,000 |
+
+Possible causes: invoice in transit, different posting period, wrong rate, partial payment, wrong partner.
+
+## Common causes
+| Cause | Action |
+|---|---|
+| Timing | Post missing document in the partner company |
+| Currency | Compare in transaction currency, then in group currency |
+| Pricing disputes | Settle through the dispute process |
+| Wrong trading partner | Correct the posting |
+| Unrecorded items | Accrue on the receiving side |
+
+## Tools
+| Tool | Use |
+|---|---|
+| Trial balance and line items with trading partner | Reconciliation by partner |
+| Intercompany matching in Group Reporting | Where used |
+| Reports on open intercompany items | Aged balances |
+
+## Controls
+- Close intercompany reconciliation before consolidation.
+- Use common cut-off dates and exchange rates.
+- Settle old differences through approved entries.
+
+See the Intercompany Accounting section for elimination and settlement.

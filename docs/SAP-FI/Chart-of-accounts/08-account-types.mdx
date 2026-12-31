@@ -1,0 +1,39 @@
+---
+title: Account Types
+description: Balance Sheet and P&L accounts
+---
+
+# Account Types
+
+## Main categories
+| Category | Description | Year-end |
+|---|---|---|
+| **Balance Sheet account** | Assets, liabilities, equity | Balance is carried forward to the next year |
+| **P&L account** | Revenue and expenses | Balance is transferred to retained earnings, starts at zero next year |
+
+## G/L account types in S/4HANA
+The field **G/L Account Type** on the master record:
+
+| Type | Meaning |
+|---|---|
+| Balance Sheet Account | Appears on the balance sheet |
+| Primary Costs or Revenue | P&L accounts that are also cost elements for CO postings |
+| Secondary Costs | CO-only accounts for internal allocations |
+| Non-Operating Expense or Income | P&L accounts outside CO assignment |
+| Cash Account | Marks cash-related accounts for cash flow reporting |
+
+## Primary and secondary cost elements
+- **Primary** costs come from external postings in FI and need an account assignment such as a cost center.
+- **Secondary** costs only exist in CO (allocations, settlements) and never update FI balance sheet accounts directly.
+
+## Other settings that depend on type
+| Setting | Balance sheet | P&L |
+|---|---|---|
+| Open item management | Common (clearing accounts, bank clearing) | Not used |
+| Line item display | Usually on | Usually on |
+| Retained earnings account | Assigned for P&L result | Used as carry-forward target |
+
+## Important rules
+- The balance sheet or P&L indicator is set at chart level and applies to all company codes.
+- Changing the type is only possible without postings.
+- Account type also decides whether account assignment (cost center, order) is mandatory.

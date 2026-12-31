@@ -1,0 +1,47 @@
+---
+title: Incoming Payments
+description: Customer receipts
+---
+
+# Incoming Payments
+
+## Channels
+| Channel | Description |
+|---|---|
+| Electronic bank statement | Statement lines are matched to customer items automatically |
+| Lockbox | Bank sends a file with checks and remittance details |
+| Manual posting | F-28 or Fiori: Post Incoming Payments |
+| Direct debit | The company collects from the customer account |
+| Cheque deposit | Cheque is entered and cleared when credited |
+
+## Two-step posting through the bank statement
+| Step | Posting area | Entry |
+|---|---|---|
+| 1 | G/L | Dr Bank main account / Cr Incoming payments clearing |
+| 2 | Subledger | Dr Incoming payments clearing / Cr Customer, clearing the invoices |
+
+Step 2 clears the invoices through the search strings and interpretation algorithms of the statement.
+
+## Manual posting
+In F-28 the receipt is posted with Dr Bank (or Bank clearing) and Cr Customer, clearing the selected items. Use it for urgent cases or items that could not be matched.
+
+## On-account receipts
+If the customer cannot be identified, the receipt is posted to a **suspense account**. If the customer is known but the invoice is not, it is posted **on account** to the customer.
+
+## Differences
+| Case | Treatment |
+|---|---|
+| Short payment | Partial payment or residual item with reason code |
+| Overpayment | On account credit |
+| Bank charges deducted | Posted to the bank charges account |
+| Currency difference | Realized exchange gain or loss |
+
+## Controls
+- Daily review of unapplied cash and suspense postings.
+- Separation of duties between invoicing and cash application.
+- Reconcile the incoming clearing account to the statement.
+
+## Reports
+FBL5N for customer items, FBL3N for the clearing and main accounts, and the post-processing list of the bank statement for open items.
+
+See the Accounts Receivable section for customer clearing details.

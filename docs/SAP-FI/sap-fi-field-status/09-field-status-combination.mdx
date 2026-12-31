@@ -1,0 +1,59 @@
+---
+title: Field Status Combination
+description: Interaction between controls
+---
+
+# Field Status Combination
+
+## Rule of priority
+When several sources set the status of the same field, the system takes the strongest according to this order:
+
+1. **Suppressed** (highest)
+2. **Display**
+3. **Required entry**
+4. **Optional entry** (lowest)
+
+## Combination matrix
+| Source A | Source B | Result |
+|---|---|---|
+| Optional | Optional | Optional |
+| Optional | Required | Required |
+| Optional | Display | Display |
+| Optional | Suppressed | Suppressed |
+| Required | Required | Required |
+| Required | Display | Display |
+| Required | Suppressed | Suppressed |
+| Display | Suppressed | Suppressed |
+
+## Sources that are combined
+| Source | Configuration |
+|---|---|
+| Field status group of the G/L account | OBC4 |
+| Posting key | OB41 |
+| Account group (customer, vendor master data) | Master data configuration |
+| Transaction or screen variant | SHD0 and screen variants |
+| Fiori app settings | App configuration |
+
+## Worked example
+Account: expense account with field status group "Cost center required".
+Posting key: 40 (G/L debit) with cost center optional.
+Result: required.
+
+If the posting key suppressed the cost center, the result would be suppressed. The posting fails because the account requires a value the user cannot enter.
+
+## Common conflicts
+| Conflict | Result | Fix |
+|---|---|---|
+| Group requires, posting key suppresses | Field hidden, posting blocked | Adjust the key or group |
+| Group requires, transaction variant hides | Field hidden, posting blocked | Remove the hiding in the variant |
+| Group display, default empty | Field read-only and empty | Provide the default or change the status |
+
+## Analysis approach
+1. Note the account and posting key of the line.
+2. Read the field status group of the account (FS03) and its setting in OBC4.
+3. Read the posting key setting in OB41.
+4. Check account group and screen or transaction variants.
+5. Apply the priority rule to find the result.
+
+## Tip
+Keep a matrix of account classes and posting keys that shows the result of the combination for key fields, and review it after every change.

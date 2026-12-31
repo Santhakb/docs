@@ -1,0 +1,53 @@
+---
+title: Useful Life
+description: Depreciation period
+---
+
+# Useful Life
+
+## Definition
+The **useful life** is the period over which an asset is depreciated, entered in years and periods for each depreciation area.
+
+## Where it is set
+| Level | Description |
+|---|---|
+| Asset class | Default useful life for new assets |
+| Asset master | Individual useful life in each area |
+| Change | AS02, with effect from a date |
+
+## Components
+| Component | Meaning |
+|---|---|
+| Planned useful life | Total years and periods |
+| Expired useful life | Time already used |
+| Remaining life | Planned minus expired |
+| Depreciation start | Derived from the capitalization date and period control |
+
+## Period control
+Period control decides how the start and end months are handled:
+| Option | Example |
+|---|---|
+| From the start of the acquisition month | Full month in the acquisition month |
+| From the following month | First depreciation in the next month |
+| Mid-year convention | Half-year depreciation in the first year |
+| By day | Pro-rata by days |
+
+## Example
+Asset capitalized on 15 June, cost 120,000, 10 years straight line:
+| Rule | First period |
+|---|---|
+| From acquisition month | June |
+| Following month | July |
+
+Annual depreciation is 12,000, or 1,000 per month.
+
+## Changing useful life
+If the estimate changes, update the useful life in the master data. The system recalculates the remaining depreciation over the new remaining life. Retroactive changes may create a catch-up posting in the next run, according to the key.
+
+## Local policy
+Useful lives follow company policy and local law. Document the policy per class and keep the evidence for audit.
+
+## Controls
+- Review classes and lives yearly.
+- Approve changes to useful life.
+- Check assets with zero or very long lives.

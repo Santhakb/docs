@@ -1,0 +1,38 @@
+---
+title: Ledger
+description: Leading and non-leading ledgers
+---
+
+# Ledger
+
+## Concept
+In S/4HANA, a **ledger** is a set of accounting records within the Universal Journal. All ledgers share the same ACDOCA table, with ledger identified by the field **RLDNR**.
+
+## Types of ledger
+| Ledger | Description |
+|---|---|
+| **Leading ledger** (0L) | Main ledger, reports to the primary accounting standard (for example IFRS). Its data integrates with CO, AA, MM, SD. Uses the company code currencies and fiscal year variant. |
+| **Non-leading ledger** | Parallel ledger for another accounting standard (for example local GAAP). Has its own accounting principle, fiscal year variant if needed, and its own currency settings. |
+| **Extension ledger** | Technically linked to a base ledger, carries only additional adjustments and reads the base ledger data (see Ledger Architecture). |
+
+## Key points
+- Leading ledger gets all postings automatically.
+- Non-leading ledgers receive the same postings unless a posting is specific to a ledger.
+- Postings are made to a **ledger group** (a set of ledgers) to select the ledgers affected.
+- The first non-leading ledger is typically used for tax or local statutory books.
+
+## Configuration
+| Activity | T-code / path |
+|---|---|
+| Define settings for ledgers and currency types | FINSC_LEDGER |
+| Assign company code to ledger | FINSC_LEDGER (company code settings) |
+| Define ledger groups | IMG: Financial Accounting, General Ledger Accounting, Ledgers, Ledger Groups |
+| Assign accounting principle to ledger | Accounting principle assignment in IMG |
+
+## Example
+- Leading ledger **0L**: IFRS
+- Non-leading ledger **L2**: Local GAAP
+- Postings of depreciation differ per ledger through depreciation areas.
+
+## Reporting
+All ledger reporting is possible by choosing the ledger in Fiori and classic reports (Trial Balance, G/L line items).

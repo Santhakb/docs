@@ -1,0 +1,64 @@
+---
+title: Foreign Currency Invoices
+description: Posting foreign currency transactions
+---
+
+# Foreign Currency Invoices
+
+## Principle
+A foreign currency invoice is entered in the **invoice currency**. The system translates it to local and group currency at the rate of the translation date and keeps the original amount for open item management.
+
+## Posting steps
+1. Enter the vendor or customer, invoice date and posting date.
+2. Select the document **currency** (for example USD).
+3. Check the **exchange rate** proposed or enter a manual rate.
+4. Enter amounts in the document currency.
+5. Check the local currency amounts in the simulation and post.
+
+## Example: vendor invoice
+Invoice USD 1,000 at 83.00 on the posting date.
+| Account | Debit INR | Credit INR | Document currency |
+|---|---|---|---|
+| Expense | 83,000 | | USD 1,000 |
+| Vendor | | 83,000 | USD 1,000 |
+
+The vendor open item shows USD 1,000 and INR 83,000.
+
+## Sequence
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant S as SAP
+    participant R as Rate table
+    participant L as Ledgers
+    U->>S: Post invoice USD 1,000
+    S->>R: Read rate type M for posting date
+    R-->>S: Rate 83.00
+    S->>S: Translate to INR and group currency
+    S->>L: Update vendor and expense lines
+    S-->>U: Document posted
+```
+
+## Customer invoices
+Billing in SD uses the pricing exchange rate type and the billing date. The accounting document is posted with the same logic.
+
+## Tax in foreign currency
+Tax is calculated in the document currency and translated, or taken in local currency according to country rules. Check the tax settings for your country.
+
+## Account currency
+| G/L account setting | Effect |
+|---|---|
+| Local currency | Accepts any document currency |
+| Specific foreign currency | Accepts only that currency |
+| Balances in local currency only | Accepts any currency but keeps local balances |
+
+## Controls
+- Rates must exist for the posting date.
+- Review documents with manual rates.
+- Check that suppliers and customers have the right default currency.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No exchange rate | Missing rate in TCURR |
+| Account accepts only another currency | Account currency setting |

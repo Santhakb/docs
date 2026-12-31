@@ -1,0 +1,40 @@
+---
+title: Tolerance Groups
+description: Permitted posting and payment differences
+---
+
+# Tolerance Groups
+
+## Purpose
+Tolerance groups define limits for **employees** (how much they may post and approve) and for **customers and vendors** (how large a difference may be accepted when clearing).
+
+## Types of tolerances
+| Tolerance | Defined for | T-code |
+|---|---|---|
+| Employee tolerance group | Posting and clearing limits per user group | OBA4 |
+| Customer or vendor tolerance | Difference allowed when clearing open items | OBA3 |
+| G/L account clearing tolerance | Difference allowed when clearing G/L accounts | OBA0 |
+| Assign users to tolerance group | | OB57 |
+
+## Employee tolerance (OBA4)
+| Setting | Meaning |
+|---|---|
+| Upper limit for posting procedures | Maximum amount per document and per customer, vendor or G/L line |
+| Permitted payment differences | Amount and percentage up to which a difference in clearing can be posted automatically |
+| Cash discount adjustment | Maximum percentage by which the user may change a discount |
+
+## Customer and vendor tolerance (OBA3)
+- Set by company code and tolerance group in the business partner master.
+- Define limits for gains and losses on payment differences, and the posting to a separate account.
+- Differences within the limits are posted automatically to a difference account; larger ones create a residual item or a partial payment.
+
+## Example
+A clerk with group A has these limits: documents up to 100,000 per line, payment differences up to 50 or 2 percent. A customer pays 9,980 for a 10,000 invoice. The 20 difference is within tolerance, so the item clears and the difference is posted to the payment difference account.
+
+## Configuration notes
+- A tolerance group with blank key is the default for users without assignment.
+- Link the difference account to the account determination for payment differences.
+
+## Controls
+- Keep clerk limits small and approver limits higher.
+- Review the difference accounts regularly for unusual patterns.

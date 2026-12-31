@@ -1,0 +1,48 @@
+---
+title: Asset Transfer
+description: Internal asset transfers
+---
+
+# Asset Transfer
+
+## Types
+| Type | Description | T-code |
+|---|---|---|
+| Within a company code | From one asset to another asset in the same company code | ABUMN |
+| Between company codes | Intercompany transfer with a receiving asset | ABT1N |
+| Partial transfer | Part of an asset transferred | ABUMN with partial amount |
+| Transfer of AuC | Settlement to the final asset | See Asset Under Construction |
+
+## Not a transfer
+A change of **cost center**, location or responsible person is a time-dependent change in the master data. It does not create a posting.
+
+## Within a company code
+1. Create or select the receiving asset.
+2. Run ABUMN, enter the sending asset, the receiving asset and the posting date.
+3. Choose the transaction type, and transfer the whole asset or an amount.
+4. Post.
+
+## Accounting effect
+Transfer of an asset with cost 100,000 and accumulated depreciation 40,000:
+| Account | Debit | Credit |
+|---|---|---|
+| New asset: acquisition cost | 100,000 | |
+| Old asset: acquisition cost | | 100,000 |
+| Old asset: accumulated depreciation | 40,000 | |
+| New asset: accumulated depreciation | | 40,000 |
+
+Net book value is unchanged, and depreciation continues on the new asset.
+
+## Between company codes
+ABT1N retires the asset in the sending company code and acquires it in the receiving company code. Values can be transferred at book value. Intercompany clearing and, where required, a sale at transfer price are handled by separate settings.
+
+## Reasons
+- Reclassification between asset classes
+- Split or merge of assets
+- Capitalization of a component
+- Move to another legal entity
+
+## Controls
+- Approval for transfers and especially for intercompany transfers.
+- Review of the effect on depreciation areas and tax.
+- Reconciliation after transfers.

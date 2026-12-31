@@ -1,0 +1,49 @@
+---
+title: Vendor Aging
+description: Overdue supplier liabilities
+---
+
+# Vendor Aging
+
+## Purpose
+Aging groups open vendor items by how long they are due or overdue. It shows liquidity needs, late payment risk and missed discounts.
+
+## Typical buckets
+| Bucket | Meaning |
+|---|---|
+| Not yet due | Due in the future |
+| 1 to 30 days overdue | Recently overdue |
+| 31 to 60 days overdue | Overdue |
+| 61 to 90 days overdue | Seriously overdue |
+| Over 90 days | Critical |
+
+## Reports
+| Report | Use |
+|---|---|
+| FBL1N with aging layout | Line items with due date and days overdue |
+| S_ALR_87012078 | Due date analysis for open items |
+| Fiori AP analytics | Overdue payables and payment forecast, where available |
+
+## Calculation basis
+- **Net due date** from baseline date and terms.
+- **Key date** for the report.
+- Items in foreign currency are shown in the document or local currency.
+
+## Use cases
+| Use | Example |
+|---|---|
+| Cash planning | What must be paid in the next 14 days |
+| Supplier relations | Overdue invoices that risk supply |
+| Discount capture | Items still inside the discount window |
+| Month-end | Aging of GR/IR and accruals compared with payables |
+
+## Points to watch
+- Items with a payment block appear in aging but will not be paid.
+- Partial payments leave the invoice open at the full amount in the aging.
+- Credit memos reduce the net exposure; show them in the analysis.
+- Items with a due date in the past because of wrong baseline dates distort the analysis.
+
+## Controls
+- Review aged items every week.
+- Escalate items over 90 days with an owner and a plan.
+- Reconcile the total of the aging report to the payables reconciliation account.

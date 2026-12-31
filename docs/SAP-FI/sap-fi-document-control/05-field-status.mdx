@@ -1,0 +1,58 @@
+---
+title: Field Status
+description: Mandatory, optional and suppressed fields
+---
+
+# Field Status
+
+## Concept
+Field status controls the fields on the document entry screen. Each field can be:
+
+| Status | Behavior |
+|---|---|
+| Required entry | Must be filled before posting |
+| Optional entry | May be filled |
+| Display | Shown but cannot be changed (often set by the system) |
+| Suppressed (hidden) | Not shown |
+
+## Sources of field control
+When you post a line item, the system combines settings from:
+1. **Field status group** of the G/L account (company code data).
+2. **Posting key** field status.
+3. **Transaction-specific** and screen-level logic in some functions.
+4. For customers and vendors, the **account group** in master data.
+
+## Rules for combining
+| Combination | Result |
+|---|---|
+| Suppressed in any source | Field hidden |
+| Display in any source (and not suppressed) | Field display only |
+| Required in any source (and not suppressed) | Field required |
+| Otherwise | Optional |
+
+So **suppress wins over required**, and required wins over optional.
+
+## Typical use
+- Make **cost center** mandatory for expense accounts.
+- Hide **cost center** on balance sheet accounts.
+- Make **reference** or **assignment** required for clearing accounts.
+- Hide **value date** except on bank accounts.
+
+## Where to configure
+| Activity | T-code |
+|---|---|
+| Field status variants and groups | OBC4 |
+| Assign variant to company code | OBC5 |
+| Posting key field status | OB41 |
+
+## Troubleshooting
+| Symptom | Check |
+|---|---|
+| Field mandatory but not visible | Conflict: required in one source, suppressed in another |
+| Field missing on the screen | Group or posting key suppresses it |
+| Cannot post without a cost center | Group requires it, use the correct account or CO object |
+
+## Design tips
+- Create a small set of groups, aligned to account classes.
+- Test with each document type and posting key after changes.
+- Document the groups so that master data teams assign them consistently.

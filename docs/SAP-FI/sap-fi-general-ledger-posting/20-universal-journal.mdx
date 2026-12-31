@@ -1,0 +1,50 @@
+---
+title: Universal Journal
+description: Understand ACDOCA
+---
+
+# Universal Journal
+
+## What a posting writes
+Each posting creates a header in **BKPF** and line items in **ACDOCA**. ACDOCA holds financial, controlling, asset and material ledger data in one structure.
+
+## Key fields
+| Field | Meaning |
+|---|---|
+| RLDNR | Ledger |
+| RBUKRS | Company code |
+| GJAHR, BELNR, DOCLN | Fiscal year, document number, line |
+| RACCT | G/L account |
+| RCNTR | Cost center |
+| PRCTR | Profit center |
+| SEGMENT | Segment |
+| POPER | Posting period |
+| DRCRK | Debit or credit |
+| RWCUR, WSL | Transaction currency and amount |
+| RHCUR, HSL | Company code currency and amount |
+| RKCUR, KSL | Group currency and amount |
+
+## Ledgers in ACDOCA
+Each ledger has its own rows for the same document (the ledger field differs). Extension ledgers store only their own adjustments.
+
+## What this means for posting
+- A manual G/L posting immediately appears in FI and CO reports.
+- Cost centers and profit centers are filled on the same line.
+- There is no separate reconciliation step between FI and CO.
+- Balances are calculated from line items when a report runs.
+
+## Viewing the data
+| Tool | Use |
+|---|---|
+| SE16N on ACDOCA | Technical view of line items |
+| Display Line Items in General Ledger | Fiori report on the journal |
+| FB03 | Document display with the ledger view |
+| Trial Balance | Aggregated view |
+
+## Compatibility
+BSEG and index views such as BSIS and BSID still exist for programs that use them, but the data comes from the journal.
+
+## Good practice
+- Use the Fiori and standard reports rather than direct table access for business analysis.
+- Include ledger and currency type in every analysis.
+- See the Universal Journal section of the course for the full data model.

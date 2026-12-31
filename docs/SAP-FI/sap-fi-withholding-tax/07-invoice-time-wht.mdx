@@ -1,0 +1,63 @@
+---
+title: Invoice-Time WHT
+description: Deduction during invoice posting
+---
+
+# Invoice-Time WHT
+
+## Concept
+With **invoice-time WHT**, the tax is calculated and posted when the supplier invoice is posted. The supplier account is credited with the net amount, and the WHT payable account with the tax.
+
+## Sequence
+```mermaid
+sequenceDiagram
+    participant U as AP clerk
+    participant S as SAP
+    participant V as Vendor account
+    participant W as WHT payable
+    participant E as Expense and tax
+    U->>S: Post invoice 100,000 plus tax 18,000
+    S->>S: Read WHT type and code from supplier
+    S->>S: Calculate WHT 2,000 on base 100,000
+    S->>E: Debit expense 100,000 and input tax 18,000
+    S->>V: Credit vendor 116,000
+    S->>W: Credit WHT payable 2,000
+```
+
+## Posting
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Expense | 100,000 | |
+| 2 | Input tax | 18,000 | |
+| 3 | Vendor | | 116,000 |
+| 4 | WHT payable | | 2,000 |
+
+The vendor balance is 116,000. The payment later is for this net amount.
+
+## In the posting screen
+- The **Withholding Tax** tab in the invoice shows the types and codes from the supplier.
+- Base amount, rate and WHT amount are displayed and can be changed within the rules.
+- Several types can appear in one document.
+
+## When it is used
+- Where the law requires deduction at the time of credit or invoice.
+- Where the company wants to deduct at the earliest point to avoid mistakes at payment.
+
+## Effects on later steps
+| Step | Effect |
+|---|---|
+| Payment run | Pays 116,000, no further WHT calculation |
+| Partial payment | Vendor balance reduces by the net |
+| Reversal of the invoice | WHT is reversed together with the invoice |
+| Reports | Tax appears in the period of the invoice |
+
+## Controls
+- Check WHT tab on invoices above a threshold.
+- Review postings where WHT was removed.
+- Reconcile WHT payable to the report each period.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No WHT on invoice | Subject to WHT flag, type is for payment, or threshold not reached |
+| Wrong rate | Code or validity date |

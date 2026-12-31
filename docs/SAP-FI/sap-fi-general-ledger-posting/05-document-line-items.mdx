@@ -1,0 +1,47 @@
+---
+title: Document Line Items
+description: Account and amount details
+---
+
+# Document Line Items
+
+## Role
+Line items carry the account, the amount and the account assignments. In S/4HANA they are stored in the Universal Journal (ACDOCA).
+
+## Fields per line
+| Field | Meaning |
+|---|---|
+| Line item number | Sequence within the document |
+| Posting key or debit/credit | Direction and account type |
+| Account | G/L, customer, vendor, asset or material |
+| Amount | In document currency and local currency |
+| Tax code | Tax relevant to the line |
+| Cost center, order, WBS | CO account assignment |
+| Profit center, segment | Reporting dimensions |
+| Assignment | Sorting and clearing key |
+| Item text | Description |
+| Quantity and unit | Where required by the account |
+| Value date | For bank accounts |
+
+## Line types
+| Type | Example |
+|---|---|
+| Entered | Items typed by the user |
+| Tax | Created automatically from the tax code |
+| Cross-company clearing | Created for postings between company codes |
+| Split items | Created by document splitting |
+| Rounding and difference | Created automatically |
+
+## Limits
+Posting screens allow up to 999 line items in one document. Use mass processes for larger volumes.
+
+## Subledger lines
+Customer, vendor and asset lines also carry payment terms, baseline date, special G/L indicator or asset transaction type.
+
+## Display
+Document display (FB03) shows items in the entered view and the general ledger view. The ledger view includes automatically created lines.
+
+## Tips
+- Keep one purpose per line.
+- Use the same assignment pattern across similar entries so that clearing works.
+- Avoid unnecessary tax or dimension fields that are derived anyway.

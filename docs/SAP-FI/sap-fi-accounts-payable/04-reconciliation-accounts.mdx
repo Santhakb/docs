@@ -1,0 +1,38 @@
+---
+title: Reconciliation Accounts
+description: Vendor-to-G/L integration
+---
+
+# Reconciliation Accounts
+
+## Concept
+A vendor **reconciliation account** is a G/L account with the reconciliation account type **Vendors**. Every posting to a vendor updates the account automatically, so the sum of the vendor balances equals the G/L balance.
+
+## Setting up
+1. Create the G/L account as a balance sheet account.
+2. In company code data, select **Reconciliation account for account type: Vendors**.
+3. Mark it as open item managed with line item display.
+4. Assign it in the BP company code data of each supplier.
+
+## Typical accounts
+| Account | Used for |
+|---|---|
+| Trade payables, domestic | Local suppliers |
+| Trade payables, foreign | Import suppliers |
+| Payables to related parties | Intercompany |
+| Employee payables | Expense claims |
+| Payables for services | Optional split by supplier type |
+
+## Special G/L accounts
+Down payments, guarantees and bills of exchange use **alternative reconciliation accounts**, determined through the special G/L indicator. Typical example: vendor down payments (special G/L indicator A) post to a down payment account instead of the trade payables account.
+
+## Rules
+- No direct posting to the reconciliation account.
+- Changing the reconciliation account in master data needs care, since existing open items remain on the old account until a reclassification is posted.
+- Use as few accounts as the reporting requires.
+
+## Reconciliation
+Compare the sum of vendor balances with the reconciliation accounts (see AP Reconciliation). Because both update from the same document, differences come from migration or from manual changes in the system.
+
+## Reclassification
+At period-end, program **F101** can reclassify debit balances in vendor accounts and payables by remaining term for the balance sheet.

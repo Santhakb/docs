@@ -1,0 +1,61 @@
+---
+title: Exchange Rate Types
+description: Different exchange rate purposes
+---
+
+# Exchange Rate Types
+
+## Concept
+An **exchange rate type** classifies exchange rates by purpose. For the same currency pair and date there can be several rates, one for each type.
+
+## Common types
+| Type | Typical use |
+|---|---|
+| M | Average rate, standard translation of postings |
+| B | Bank selling rate |
+| G | Bank buying rate |
+| Closing rate type | Valuation at period end (often a custom type) |
+| Budget or planning type | Plan data and forecasts |
+| Historical type | Fixed historical rates for equity or special items |
+
+Check your system, because types are customer defined.
+
+## Where each type is used
+```mermaid
+flowchart LR
+    A["Document posting"] --> B["Type from document type, default M"]
+    C["Foreign currency valuation"] --> D["Valuation type, for example closing rate"]
+    E["Payment and bank"] --> F["Bank buying or selling type"]
+    G["Group translation"] --> H["Average or closing type by item"]
+    I["Planning"] --> J["Planning type"]
+```
+
+## Configuration (OB07)
+| Setting | Meaning |
+|---|---|
+| Type key and description | Identifier of the type |
+| Reference type | Take rates from another type, with optional margin |
+| Inverse rates | Allow a rate to be derived from the opposite pair |
+| Base currency | Triangulation through a base currency |
+| Alternative exchange rate type | Fallback type |
+
+## Document type link
+Each document type can name an exchange rate type, so that, for example, vendor invoices use rate type M and bank postings use another type.
+
+## Example
+| Date | Pair | Type M | Type B | Type G |
+|---|---|---|---|---|
+| 1 March | USD to INR | 83.00 | 83.30 | 82.70 |
+
+A vendor invoice posted with type M gets 83.00; a payment with a bank selling rate of 83.30 gets that rate.
+
+## Governance
+- Keep the list of types short and documented.
+- Do not change the meaning of a type after use.
+- Control who can change rates by type.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No exchange rate found | Rate not maintained for the type, pair and date |
+| Different amounts in two documents | Different types used |

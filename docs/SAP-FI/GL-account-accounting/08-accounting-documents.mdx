@@ -1,0 +1,60 @@
+---
+title: Accounting Documents
+description: Document header and line items
+---
+
+# Accounting Documents
+
+## Structure
+Every posting creates an accounting document:
+- **Header** (table BKPF): company code, document number, fiscal year, document type, dates, currency, reference, user.
+- **Line items**: stored in the Universal Journal (ACDOCA), with BSEG kept for compatibility.
+
+Key = company code + document number + fiscal year.
+
+## Important header fields
+| Field | Meaning |
+|---|---|
+| Document type | Classifies the document, controls number range and allowed account types |
+| Document date | Date of the original business document |
+| Posting date | Decides period and fiscal year |
+| Entry date | System date of entry |
+| Reference | External document number |
+| Reversal info | Reversal document number and reason |
+
+## Document display and change
+| Activity | T-code |
+|---|---|
+| Display | FB03 |
+| Change (limited fields) | FB02 |
+| Display change documents | FB04 |
+| Display document in Fiori | Manage Journal Entries |
+
+Only fields that do not affect balances can be changed, such as text, assignment, reference and payment terms on open items. The rules are set by **document change rules**.
+
+## Document status
+| Status | Description |
+|---|---|
+| Posted | Updates ledgers |
+| Parked | Saved without effect on balances |
+| Reversed | Cancelled by a reversal document |
+| Cleared | Open item has been cleared |
+
+## Document types for G/L
+| Type | Use |
+|---|---|
+| SA | G/L account document |
+| AB | Accounting document, general |
+| AA | Asset posting |
+| WA | Goods issue |
+| WE | Goods receipt |
+
+Each type is assigned a number range.
+
+## Audit trail
+- Every document has a creator, date and time.
+- Document changes are logged and shown in FB04.
+- Documents cannot be deleted after posting.
+
+## Drill-down
+In reports, double-click a line item to open the document and use the document flow link to see the originating logistics document.

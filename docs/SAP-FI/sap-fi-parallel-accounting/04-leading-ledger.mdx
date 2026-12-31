@@ -1,0 +1,54 @@
+---
+title: Leading Ledger
+description: Main accounting ledger
+---
+
+# Leading Ledger
+
+## Definition
+The **leading ledger** (delivered as **0L**) is the main ledger of the client. It supports the principle that the group uses for consolidation, and it is integrated with every module.
+
+## Characteristics
+| Property | Description |
+|---|---|
+| Integration | Receives postings from FI, CO, MM, SD, assets, payroll and interfaces |
+| Fiscal year variant | The variant of the company code |
+| Currencies | Company code currency, plus group and other currency types as configured |
+| Accounting principle | Typically the group principle, such as IFRS |
+| Reporting default | Reports select the leading ledger by default |
+| Required | Each company code must have it |
+
+## Integration view
+```mermaid
+flowchart LR
+    A["MM goods receipts"] --> L["Leading ledger 0L"]
+    B["SD billing"] --> L
+    C["AP and AR"] --> L
+    D["Asset postings"] --> L
+    E["CO allocations"] --> L
+    F["Payroll and interfaces"] --> L
+    L --> G["Group reporting"]
+```
+
+## What it controls
+- Tax and cost accounting are usually derived from the leading ledger unless separate ledgers are created.
+- Document splitting, account determination and field control are based on the company code, and apply to all ledgers.
+- Closing and carryforward are executed for the leading ledger first.
+
+## Choosing the leading principle
+| Option | Consequence |
+|---|---|
+| Leading ledger follows the group principle | Group reporting needs no extra mapping |
+| Leading ledger follows local GAAP | The group view is a non-leading ledger or an extension, which needs more adjustments |
+
+Most groups use the group principle (for example IFRS) as the leading one.
+
+## Rules
+- The leading ledger cannot be removed.
+- Its fiscal year variant must be valid for the company code.
+- Change of the leading principle after go-live is a major change.
+
+## Controls
+- Reconcile every other ledger against the leading ledger.
+- Restrict ledger-specific postings to experienced accountants.
+- Check that subledgers (AP, AR, assets) reconcile to the leading ledger first.

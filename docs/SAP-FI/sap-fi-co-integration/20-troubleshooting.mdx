@@ -1,0 +1,66 @@
+---
+title: Troubleshooting
+description: Missing or invalid CO assignments
+---
+
+# Troubleshooting
+
+## Diagnosis tree
+```mermaid
+flowchart TD
+    A["Posting rejected or CO assignment wrong"] --> B{"Message: account assignment obligatory?"}
+    B -->|Yes| C["Account is a primary cost element: add cost center or order"]
+    B -->|No| D{"CO object valid and unlocked?"}
+    D -->|No| E["Check validity dates, status and locks"]
+    D -->|Yes| F{"Company code in the controlling area?"}
+    F -->|No| G["Assign in OX19 or OKKP"]
+    F -->|Yes| H{"CO period open?"}
+    H -->|No| I["Open the CO period OKP1"]
+    H -->|Yes| J["Check derivation and field status"]
+```
+
+## Common problems
+| Symptom | Likely cause |
+|---|---|
+| Cost center required | Account is a primary cost element, or field status requires it |
+| Cost center not valid on the date | Validity period of the cost center |
+| Cost center locked | Lock indicator in the master data |
+| Order cannot be posted | Order not released, closed or locked |
+| Controlling area not found | Company code not assigned |
+| Account is not a cost element | G/L account type is not primary or secondary costs |
+| Wrong profit center | Master data of cost center or order |
+| Allocation shows no amount | Sender has no costs, wrong cost element group, or period |
+| Settlement fails | Missing settlement rule or receiver |
+| CO period locked | Period lock in OKP1 |
+
+## Step by step
+1. Read the message and note the object, date and account.
+2. Display the **G/L account** and check the type (primary costs, secondary costs).
+3. Display the **cost center, order or project** and check validity, status and locks.
+4. Check the **controlling area** and company code assignment (OKKP, OX19).
+5. Check **field status** and default account assignment (OKB9).
+6. Check the **CO period** (OKP1).
+7. For allocation problems, check the **cycle** and the sender, receivers and key figures.
+8. Repeat the posting after the fix.
+
+## Tools
+| Tool | Use |
+|---|---|
+| KS03, KO03 | Display cost center and order |
+| KSB1, KOB1 | Line items |
+| OKKP | Controlling area settings |
+| OKP1 | Period locks |
+| FAGLL03 | G/L line items with CO objects |
+
+## Typical fixes
+| Problem | Fix |
+|---|---|
+| Missing object | Create or extend the master data |
+| Wrong period | Open the period or post in the right date |
+| Wrong assignment | Reverse and repost, or use a CO repost |
+| Missing default | Maintain OKB9 where policy allows |
+
+## Prevention
+- Check master data validity before month-end.
+- Review cost elements when creating new G/L accounts.
+- Include CO checks in the closing checklist.

@@ -1,0 +1,66 @@
+---
+title: Clearing Accounts
+description: Manage temporary bank postings
+---
+
+# Clearing Accounts
+
+## Role
+Clearing accounts hold items between the business posting and the bank statement. They make **timing differences** visible and keep the bank main account equal to the statement.
+
+## Accounts
+| Account | Posted by | Cleared by |
+|---|---|---|
+| Incoming payments clearing | Receipts entered manually, lockbox or customer payment postings | Statement credit |
+| Outgoing payments clearing | Payment run and manual payments | Statement debit |
+| Transfer account | Transfers between own banks | Both statement lines |
+| Cheque clearing | Cheques issued or received | Cheque presented |
+
+## Life cycle of an outgoing item
+```mermaid
+stateDiagram-v2
+    [*] --> Posted: Payment run posts Cr outgoing clearing
+    Posted --> Cleared: Statement debit matched
+    Posted --> Rejected: Bank returns payment
+    Rejected --> Reversed: Payment reset and reversed
+    Posted --> Aged: Not executed by bank
+    Aged --> Investigated
+    Investigated --> Cleared
+    Investigated --> Reversed
+```
+
+## Setup
+| Item | Setting |
+|---|---|
+| Open item management | On |
+| Line item display | On |
+| Sort key and assignment | Reference for matching |
+| Currency | Account currency or local |
+
+## Daily and monthly review
+| Task | Reason |
+|---|---|
+| List open items by age | Spot items that should have cleared |
+| Reconcile to the bank advice | Timing differences |
+| Clear manually when needed | F-03 for matched items |
+
+## Reports
+FBL3N and FAGLL03 with open item selection, and the aging layout.
+
+## Example
+| Item | Amount | Age | Status |
+|---|---|---|---|
+| Payment run 20261201 | 800,000 | 2 days | In transit |
+| Cheque 556677 | 25,000 | 40 days | Investigate |
+| Transfer to ICICI | 100,000 | 1 day | In transit |
+
+## Controls
+- Every item over a few days has an owner and a reason.
+- Clearing accounts are zero or explained at period end.
+- Changes of clearing account setup are controlled.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Items stay open although bank executed | Reference not found |
+| Account not open item managed | Master data setting |

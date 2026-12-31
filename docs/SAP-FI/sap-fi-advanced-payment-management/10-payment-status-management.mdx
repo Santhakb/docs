@@ -1,0 +1,73 @@
+---
+title: Payment Status Management
+description: Track payment lifecycle
+---
+
+# Payment Status Management
+
+## Purpose
+Status management shows where each payment stands: in the company, at the bank, or finished. It uses internal statuses and the status codes from the bank.
+
+## Lifecycle
+```mermaid
+stateDiagram-v2
+    [*] --> Created
+    Created --> InApproval
+    InApproval --> Approved
+    InApproval --> Cancelled
+    Approved --> Sent
+    Sent --> Accepted: Bank accepts message
+    Sent --> Rejected: Bank rejects
+    Accepted --> Executed: Booked at bank
+    Accepted --> Rejected: Later rejection
+    Executed --> Reconciled: Matched to statement
+    Rejected --> Created: Corrected and resubmitted
+    Reconciled --> [*]
+    Cancelled --> [*]
+```
+
+## Bank status codes (ISO 20022)
+| Code | Meaning |
+|---|---|
+| ACTC | Accepted, technical validation passed |
+| ACCP | Accepted, customer profile checked |
+| ACSP | Accepted, settlement in process |
+| ACSC | Settlement completed |
+| PDNG | Pending |
+| RJCT | Rejected |
+
+The bank sends them in pain.002 or in notifications.
+
+## Internal statuses
+| Status | Meaning |
+|---|---|
+| Created | Request validated |
+| In approval | Waiting for approvers |
+| Approved | Ready to send |
+| Sent | Message delivered |
+| Accepted | Bank confirmed receipt |
+| Executed | Bank booked the payment |
+| Rejected | Bank or company rejected |
+| Reconciled | Matched with the statement |
+
+## Where status is stored
+Each status change is stored with a time and user or system, and linked to the payment request, the payment document and the bank reference.
+
+## Use
+| Use | Example |
+|---|---|
+| Follow-up | Payments sent but not confirmed |
+| Customer service | Answer supplier questions |
+| Liquidity | Expected cash outflow dates |
+| Audit | Proof of each stage |
+
+## Controls
+- Status updates are automatic wherever possible.
+- Payments in one status for too long raise an alert.
+- Manual status changes need approval and a note.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Status stays at sent | Bank report not received or not matched |
+| Rejected payment not visible | Report not processed |

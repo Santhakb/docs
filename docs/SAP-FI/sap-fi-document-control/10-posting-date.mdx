@@ -1,0 +1,47 @@
+---
+title: Posting Date
+description: Financial posting date
+---
+
+# Posting Date
+
+## Definition
+The **posting date** is the date on which the document is recorded in the ledgers. It determines the **fiscal year and posting period** of the document.
+
+## Effects
+| Effect | Description |
+|---|---|
+| Period and fiscal year | Determined by the fiscal year variant |
+| Balances | Updates the balance of that period |
+| Exchange rate | Often used as translation date |
+| Reporting | Included in period and year reports by posting date |
+| Clearing | Clearing documents have their own posting date and clearing date |
+| Reversal | Reversal uses its own posting date |
+
+## Rules
+- The posting period must be open for the account type, otherwise posting fails.
+- All items of a document share the same posting date.
+- The posting date can be in a different calendar month than the document date.
+- For non-calendar fiscal years, the date to period mapping follows the fiscal year variant.
+
+## Examples
+| Document date | Posting date | Period |
+|---|---|---|
+| 28 Mar | 31 Mar | Period of March |
+| 28 Mar | 3 Apr | Period of April |
+
+## Back-dated and future postings
+- Back-dating is possible only when the older period is open or the user has special authorization.
+- Future dates are possible when the future period is open; use carefully because they affect forecasts and aging.
+
+## MM and SD consistency
+Logistics documents use their own period control. The goods movement date and invoice posting date should match open periods in both MM and FI.
+
+## Reports
+- Use posting date selection in line item reports and the trial balance.
+- Use entry date to investigate when documents were created, as it differs from the posting date.
+
+## Best practices
+- Keep policy that posting date equals the date of the business event or period end.
+- Do not post into closed periods without approval.
+- Review documents with a large gap between document date and posting date.

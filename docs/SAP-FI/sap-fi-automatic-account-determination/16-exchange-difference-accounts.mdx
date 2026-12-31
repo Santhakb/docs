@@ -1,0 +1,62 @@
+---
+title: Exchange Difference Accounts
+description: Currency gain and loss accounts
+---
+
+# Exchange Difference Accounts
+
+## Types of differences
+| Difference | When it arises |
+|---|---|
+| Realized gain or loss | At clearing, when the rate differs from posting |
+| Valuation gain or loss (unrealized) | At period end, from revaluation |
+| Rounding difference | From translation and rounding |
+| Exchange difference in invoice verification | MM invoice in foreign currency (key KDM) |
+
+## Where accounts are defined
+| Difference | Configuration |
+|---|---|
+| Realized, vendors, customers and G/L | OBA1 (exchange rate difference accounts) |
+| Valuation, with adjustment accounts | Valuation method and valuation area (OB59, FAGL_FCV settings) |
+| Rounding | Account determination for rounding differences |
+| MM exchange differences | OBYC with key KDM |
+
+## Flow
+```mermaid
+flowchart TD
+    A["Clearing of foreign currency items"] --> B["Realized difference"]
+    B --> C["OBA1: gain or loss account"]
+    D["Period-end valuation"] --> E["Unrealized difference"]
+    E --> F["Valuation method: gain or loss account"]
+    E --> G["Adjustment account in the balance sheet"]
+    H["Invoice verification with foreign currency"] --> I["OBYC key KDM"]
+```
+
+## Accounts used (examples)
+| Account | Use |
+|---|---|
+| Realized exchange gain | Gains at clearing |
+| Realized exchange loss | Losses at clearing |
+| Unrealized exchange gain | Gains from valuation |
+| Unrealized exchange loss | Losses from valuation |
+| Payables valuation adjustment | Counter account for vendor valuation |
+| Receivables valuation adjustment | Counter account for customer valuation |
+| Rounding differences | Small translation differences |
+
+## Rules
+- Use separate accounts for realized and unrealized differences.
+- Define accounts for each company code and chart that posts in foreign currency.
+- Each valuation area can have its own accounts when ledgers differ.
+
+## Checks
+| Check | Reason |
+|---|---|
+| Accounts exist in all company codes | Prevent errors in clearing |
+| Reversal of valuation works | Adjustment accounts return to zero |
+| Compare balances to treasury reports | Control |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not found at clearing | Missing OBA1 entry |
+| Valuation not posted | Missing account in the valuation method |

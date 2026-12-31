@@ -1,0 +1,64 @@
+---
+title: Centralized Payment Processing
+description: Central payment management
+---
+
+# Centralized Payment Processing
+
+## Concept
+With **centralized payment processing**, one organizational unit, often a shared service center or treasury, makes payments for several company codes. The bank relationships and the payment tools are held centrally.
+
+## Decentralized versus centralized
+```mermaid
+flowchart TD
+    subgraph Dec["Decentralized"]
+        A1["Company A payment run"] --> B1["Bank A"]
+        A2["Company B payment run"] --> B2["Bank B"]
+        A3["Company C payment run"] --> B3["Bank C"]
+    end
+    subgraph Cen["Centralized"]
+        C1["Company A requests"] --> H["Central payment hub"]
+        C2["Company B requests"] --> H
+        C3["Company C requests"] --> H
+        H --> D1["Selected banks"]
+    end
+```
+
+## Benefits
+| Benefit | Description |
+|---|---|
+| Fewer bank accounts | Lower cost and simpler control |
+| Standard process | Same approvals and formats everywhere |
+| Better cash visibility | Central view of all payments |
+| Stronger security | Fewer places where payment data is handled |
+| Cost savings | Volume pricing and fewer bank interfaces |
+
+## Models
+| Model | Description |
+|---|---|
+| Shared service center | Central team prepares and releases payments |
+| Payment factory | Central entity pays on behalf of others, see Payment Factory |
+| Treasury hub | Treasury centralizes bank connectivity and routing |
+
+## What stays local
+| Local | Central |
+|---|---|
+| Invoices and vendor master data | Payment execution |
+| Approval of the business purpose | Approval of the payment release |
+| Local statutory reporting | Bank communication |
+
+## Design points
+- Define which payment types are central (suppliers, payroll, tax) and which stay local.
+- Agree service levels and cut-off times with the entities.
+- Decide how the paying entity is shown on the supplier payment.
+
+## Controls
+- Clear roles and delegation of authority.
+- Reconciliation of central payments to each entity's books.
+- Regular review of bank accounts and signatories.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Entity cannot see payment status | No status reporting shared |
+| Intercompany balances not cleared | Settlement not defined, see Payment Factory |

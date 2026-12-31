@@ -1,0 +1,45 @@
+---
+title: Document Parking
+description: Save incomplete documents
+---
+
+# Document Parking
+
+## Purpose
+Parking saves a document without posting it, so another person can complete or approve it later. A parked document does not change balances.
+
+## Park vs hold
+| Park | Hold |
+|---|---|
+| Has a document number | No number |
+| Visible to other users | Private to the user |
+| Used for review and approval | Used to pause data entry |
+
+## Transactions
+| Activity | T-code |
+|---|---|
+| Park G/L document | FV50 |
+| Park vendor invoice | FV60 |
+| Park customer invoice | FV70 |
+| Change parked document | FBV2 |
+| Post parked document | FBV0 |
+| Delete parked document | FBV4 |
+
+In Fiori, use the park or draft function of the journal entry apps where the app offers it.
+
+## Typical process
+1. Preparer enters the entry and parks it.
+2. Reviewer opens the parked document, checks and changes if needed.
+3. Approver releases it or workflow routes it.
+4. Poster uses FBV0 and posts it.
+
+## What is checked
+Entry checks such as required fields run at parking. Full checks, including period and balance, run at posting.
+
+## Controls
+- Separate authorizations for parking and posting.
+- Review the list of parked documents before closing, since they are not part of the ledgers.
+- Delete obsolete parked documents with a documented reason.
+
+## Reporting
+List parked documents by company code, user and date (FBV0 selection) and include the count in the closing checklist.

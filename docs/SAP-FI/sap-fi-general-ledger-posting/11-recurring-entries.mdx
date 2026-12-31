@@ -1,0 +1,53 @@
+---
+title: Recurring Entries
+description: Repeated transactions
+---
+
+# Recurring Entries
+
+## Purpose
+Post the same entry every month, quarter or year without retyping it: rent, insurance, lease, subscriptions, fixed allocations.
+
+## Components
+| Component | Description |
+|---|---|
+| Recurring entry original document | Template, no effect on balances |
+| Recurring entry program | Creates real documents on the schedule |
+
+## Creating the template (FBD1)
+1. Enter company code, document type, currency and header text.
+2. Set the recurring parameters:
+   - First run date and last run date
+   - Interval in months
+   - Run date (day of month)
+3. Enter the line items with accounts, amounts and account assignments.
+4. Save the template; it gets its own document number.
+
+## Running the entries (F.14)
+1. Enter the company code, the template number and the run date range.
+2. Run it in test mode and read the log.
+3. Run it in update mode. Depending on the settings it creates a batch input session, which is processed in SM35, or posts directly.
+4. Check that the real documents exist and the next run date moved forward.
+
+## Example
+| Parameter | Value |
+|---|---|
+| Template | Monthly office rent 50,000 |
+| First run | 01.04.2027 |
+| Last run | 01.03.2028 |
+| Interval | 1 month |
+| Result | 12 documents with posting dates on the run dates |
+
+## Maintenance
+| Task | Transaction |
+|---|---|
+| Change the template | FBD2 |
+| Display | FBD3 |
+| Delete | FBD4 |
+
+When the amount changes, change the template and tell the finance team that the next run uses the new value.
+
+## Controls
+- Schedule F.14 early in the closing calendar.
+- Review the log for blocked accounts, closed periods and authorization errors.
+- Review all templates annually and end those that are obsolete.

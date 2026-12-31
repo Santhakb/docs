@@ -1,0 +1,45 @@
+---
+title: Field Status Fundamentals
+description: Purpose of field control
+---
+
+# Field Status Fundamentals
+
+## Purpose
+Field status controls **which fields a user sees and must fill** when posting a document. It keeps entry screens short, enforces mandatory information (for example a cost center on expenses) and prevents irrelevant data.
+
+## Four statuses
+| Status | Behavior |
+|---|---|
+| Required entry | The field must be filled, otherwise the document cannot be posted |
+| Optional entry | The field is shown and may be filled |
+| Display | The field is shown but is not open for input |
+| Suppressed (hidden) | The field is not shown |
+
+## Where field control comes from
+A line item field is controlled by several sources at the same time:
+1. **Field status group** of the G/L account (company code level)
+2. **Posting key** field status
+3. **Account group** of the customer or vendor master data (for subledger accounts)
+4. Screen variants, transaction variants and Fiori app settings
+
+The system combines them into one final status per field. See Field Status Combination for the rules.
+
+## Why it matters
+| Benefit | Example |
+|---|---|
+| Data quality | Cost center required on expense accounts |
+| Control | Hide fields that users should not use on bank accounts |
+| Usability | Fewer fields on the screen, faster posting |
+| Reporting | Mandatory dimensions (profit center, segment, assignment) are always filled |
+
+## Configuration overview
+| Object | T-code |
+|---|---|
+| Field status variants and groups | OBC4 |
+| Assign variant to company code | OBC5 |
+| Posting key field status | OB41 |
+| G/L account groups (master data fields) | OBD4 |
+
+## Key idea
+Field status is **account-driven** and **posting-key-driven**, not document-type-driven. It is also a data entry control only; business rules across fields belong in validation.

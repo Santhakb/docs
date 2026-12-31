@@ -1,0 +1,49 @@
+---
+title: Field Status Groups
+description: G/L account field control
+---
+
+# Field Status Groups
+
+## Definition
+A **field status group** defines the status (required, optional, display, suppressed) for each **field group** on the document entry screen. It is assigned to a G/L account in the company code data.
+
+## Field groups
+Fields are bundled into field groups such as:
+| Field group | Examples of fields |
+|---|---|
+| General data | Assignment, item text |
+| Payment transactions | Payment terms, baseline date, payment method |
+| Additional account assignments | Cost center, order, profit center, segment, functional area |
+| Document header | Reference, header text |
+| Tax data | Tax code |
+| Asset fields | Asset number, transaction type |
+| Quantities | Quantity, base unit |
+
+Exact group names differ by release, so check the list in OBC4.
+
+## Example design
+| Account class | Cost center | Profit center | Assignment | Tax code | Value date |
+|---|---|---|---|---|---|
+| Expense accounts | Required | Optional | Optional | Optional | Suppressed |
+| Revenue accounts | Suppressed | Required | Optional | Optional | Suppressed |
+| Bank accounts | Suppressed | Optional | Required | Suppressed | Optional |
+| Clearing accounts | Suppressed | Optional | Required | Suppressed | Suppressed |
+| Tax accounts | Suppressed | Suppressed | Optional | Display | Suppressed |
+
+This is an illustration. Define your own groups with the business and audit requirements.
+
+## Configuration
+1. Open OBC4 and select the variant.
+2. Create or select a group.
+3. Open the field groups and set each field to suppress, display, required or optional.
+4. Save and assign the group to the accounts.
+
+## Design guidelines
+- Use a small number of groups, matched to account classes.
+- Name groups by purpose so master data teams assign them correctly.
+- Avoid one group per account.
+- Keep a mapping document: account range to group.
+
+## Governance
+Changes to groups should go through change control, because they affect every posting to the accounts that use them.

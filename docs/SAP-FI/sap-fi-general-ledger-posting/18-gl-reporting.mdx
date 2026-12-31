@@ -1,0 +1,47 @@
+---
+title: G/L Reporting
+description: Balances and line items
+---
+
+# G/L Reporting
+
+## Main reports
+| Report | Transaction or app | Use |
+|---|---|---|
+| Trial Balance | Fiori: Trial Balance | Balances by account with filters |
+| G/L account balances | FAGLB03, FS10N | Balance by period with drill-down |
+| G/L line items | FAGLL03, FBL3N | Postings behind a balance |
+| Display Line Items in General Ledger | Fiori | Line items with many dimensions |
+| Document journal | S_ALR_87012287 | List of documents by date and type |
+| Financial statements | F.01, Fiori | Balance Sheet and P&L by version |
+| Manage Journal Entries | Fiori | Search and review documents |
+
+## Selections
+- Company code, ledger, fiscal year and period
+- Account range or account group
+- Document type, user, entry date
+- Profit center, segment, cost center
+- Open, cleared or all items
+
+## Layouts and variants
+Create layouts for columns and sorting, and variants for selections. Share them with the team and use them in closing.
+
+## Drill-down
+Balance, then line items, then the document, then the source document (document flow).
+
+## Typical review checks
+| Check | Report |
+|---|---|
+| Manual postings in the period | Line items by document type SA |
+| Late postings | Entry date after period end |
+| Large items | Sort by amount |
+| Clearing accounts | Open items with aging |
+| Intercompany | Trading partner selection |
+
+## Performance
+- Restrict the period and account range.
+- Use ledger and company code filters.
+- Avoid unlimited line item lists for large accounts.
+
+## Export
+Export to Excel or schedule extracts where the app or job supports it.

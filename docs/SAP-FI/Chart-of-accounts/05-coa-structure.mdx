@@ -1,0 +1,51 @@
+---
+title: COA Structure
+description: Account number ranges and naming
+---
+
+# COA Structure
+
+## Design goals
+- Logical numbering that makes accounts easy to find.
+- Room for growth within each range.
+- Compatibility with the group chart and statutory requirements.
+
+## Typical numbering scheme
+| Range | Content |
+|---|---|
+| 1xxxxx | Assets |
+| 2xxxxx | Liabilities |
+| 3xxxxx | Equity |
+| 4xxxxx | Revenue |
+| 5xxxxx | Cost of goods sold |
+| 6xxxxx | Operating expenses |
+| 7xxxxx | Other income and expense, finance cost |
+| 8xxxxx | Taxes and appropriations |
+| 9xxxxx | Statistical, secondary cost elements, balance carry-forward |
+
+This is only an example; many companies follow the standard of their auditors or group.
+
+## Naming conventions
+- Short text (20 characters) and long text (50 characters) in each language.
+- Describe the nature of the account, not a person or a project.
+- Avoid abbreviations that are not understood by auditors.
+
+## Sub-ranges to reserve
+| Account type | Suggested handling |
+|---|---|
+| Reconciliation accounts | Dedicated range, no manual posting |
+| Tax accounts | Dedicated range (input, output, withholding) |
+| Clearing accounts | Dedicated range |
+| Cost elements (primary) | Within expense and revenue ranges |
+| Secondary cost elements | Dedicated range (for allocations) |
+
+## Design tips
+- Use the account number length defined in OB13 (maximum 10 characters).
+- Keep gaps between ranges so that new accounts fit logically.
+- Put accounts that share a function (for example bank accounts) next to each other.
+- Do not encode the company code or department into the account number.
+
+## Governance
+- Define who may request, approve and create new accounts.
+- Keep a master list and change history.
+- Review inactive and duplicate accounts regularly.

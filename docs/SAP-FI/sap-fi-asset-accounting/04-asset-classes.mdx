@@ -1,0 +1,52 @@
+---
+title: Asset Classes
+description: Grouping asset categories
+---
+
+# Asset Classes
+
+## Definition
+An **asset class** groups assets of the same kind, such as buildings, machinery, vehicles or computers. It provides defaults for new assets and controls account determination.
+
+## What an asset class defines
+| Setting | Description |
+|---|---|
+| Account determination key | Links to the G/L accounts (see Account Determination) |
+| Screen layout rule | Which fields appear in the asset master |
+| Number range | Interval from which asset numbers are taken |
+| Default depreciation key and useful life | By depreciation area |
+| Asset type | For example tangible, intangible, leased, low value, assets under construction |
+| Time-dependent fields | Cost center, location and others |
+
+## Examples
+| Class | Example use |
+|---|---|
+| Land | Not depreciated |
+| Buildings | Long useful life |
+| Plant and machinery | Medium useful life |
+| Vehicles | Short useful life |
+| Computers and IT | Short useful life, low value |
+| Intangible assets | Software, licenses |
+| Assets under construction | Capital projects |
+
+## Special classes
+| Class type | Features |
+|---|---|
+| Assets under construction | No depreciation, settled to final assets |
+| Low value assets | Collective handling or immediate write-off |
+| Leased assets | Lease accounting |
+| Financial leasing | Special posting rules |
+
+## Configuration
+Asset classes are defined in the IMG, for example with transaction OAOA. Each class must have an account determination assigned. Number ranges are assigned in the class.
+
+## Design guidelines
+- Base classes on accounting and tax needs, not on small differences.
+- Keep the list manageable and consistent across the group.
+- Define classes with the finance and tax teams.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Asset cannot be created | Class missing in the chart or no number range |
+| Wrong accounts in posting | Account determination key of the class |

@@ -1,0 +1,47 @@
+---
+title: Customer Clearing
+description: Clear outstanding invoices
+---
+
+# Customer Clearing
+
+## Concept
+Clearing matches open items of a customer so that they net to zero. A **clearing document** is created and the items are marked cleared.
+
+## Methods
+| Method | Tool |
+|---|---|
+| Payment posting | F-28 clears while posting the payment |
+| Bank statement | Automatic clearing during import |
+| Manual clearing | F-32 clears items without a bank posting |
+| Post with clearing | F-30 posts a document and clears at once |
+| Automatic clearing | F13 clears accounts by criteria |
+| Reset | FBRA removes a wrong clearing |
+
+## Manual clearing steps (F-32)
+1. Enter the customer, company code and clearing date.
+2. Select the open items to be cleared.
+3. Assign the items so that the difference is zero.
+4. Simulate and post.
+
+## Typical cases
+| Case | Result |
+|---|---|
+| Invoice and credit memo of equal value | Cleared without bank posting |
+| Payment on account matched to invoices | Cleared in one document |
+| Payment with difference in tolerance | Cleared, difference posted automatically |
+| Payment with a larger difference | Partial or residual item |
+
+## Customer and vendor netting
+If the same partner is also a supplier and the link is set in the master data, customer and vendor items can be cleared against each other in the payment program or manually.
+
+## Matching criteria
+Automatic clearing uses fields such as assignment, reference, invoice number or document number. Consistent entry of these fields drives the clearing rate.
+
+## Reset
+**FBRA** cancels the clearing. If a payment document was posted together with the clearing, reverse it after the reset.
+
+## Controls
+- Review unapplied cash and unmatched credit memos weekly.
+- Restrict reset authorization.
+- Track the auto-clearing rate as a KPI.

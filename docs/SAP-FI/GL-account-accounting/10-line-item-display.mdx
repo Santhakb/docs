@@ -1,0 +1,48 @@
+---
+title: Line Item Display
+description: G/L transaction history
+---
+
+# Line Item Display
+
+## Purpose
+Line item display shows the individual postings behind an account balance. It is the main tool for audit trails, analysis and reconciliation.
+
+## Reports
+| Report | Notes |
+|---|---|
+| FAGLL03 | G/L account line items (reads the Universal Journal, all ledgers and dimensions) |
+| FBL3N | Classic G/L line item display |
+| Fiori: Display Line Items in General Ledger | Modern line item report |
+| FAGLB03 | Account balance with drill-down to line items |
+| FBL1N / FBL5N | Vendor and customer line items |
+
+## Settings
+Master data field **Line item display** must be selected, otherwise the account shows only balances.
+
+## Selection options
+- Status: open items, cleared items, all items
+- Posting date, fiscal year and period
+- Ledger and currency type
+- Dimension filters: profit center, cost center, segment, document type, text
+
+## Layout and variants
+- Choose a layout to define columns, sort and totals.
+- Save variants for selection and layout, and set defaults.
+- Add fields such as account assignment, reference and text.
+
+## Drill-down
+- Double-click a line to open the document.
+- Use Environment menu or document flow to see the originating logistics document.
+- Display changes and splitting information.
+
+## Export
+Export to Excel, PDF or spreadsheet; schedule through background jobs or Fiori where supported.
+
+## Sort key
+The sort key in the master data controls how the Assignment field is pre-filled, for example by document number, value date or customer number. It helps clearing and sorting.
+
+## Tips
+- Run reports by posting date for period analysis.
+- Include entry date for audit questions.
+- For large accounts, filter by dimension to improve performance.

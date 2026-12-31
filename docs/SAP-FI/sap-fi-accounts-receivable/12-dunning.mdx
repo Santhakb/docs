@@ -1,0 +1,59 @@
+---
+title: Dunning
+description: Overdue payment reminders
+---
+
+# Dunning
+
+## Purpose
+Dunning is the automated process that sends **payment reminders** for overdue customer invoices, with increasing urgency.
+
+## Key elements
+| Element | Description |
+|---|---|
+| Dunning procedure | Rules: dunning interval, number of levels, grace periods, minimum amounts |
+| Dunning levels | Steps from friendly reminder to final notice |
+| Dunning area | Optional organizational grouping |
+| Dunning block | Excludes items or customers |
+| Dunning forms | Letters for each level |
+| Dunning charges and interest | Optional fees on overdue items |
+
+## Configuration and master data
+| Item | Where |
+|---|---|
+| Dunning procedure | FBMP |
+| Customer settings | BP company code data: procedure, clerk, dunning block |
+| Item block | Dunning block in the invoice |
+
+## Dunning run (F150)
+| Step | Action |
+|---|---|
+| 1 | Enter run date and identification |
+| 2 | Maintain parameters: company code, customer range, dunning date |
+| 3 | Schedule the proposal |
+| 4 | Edit the proposal: remove or block customers and items |
+| 5 | Schedule the printout or the e-mail output |
+| 6 | Check the dunning history |
+
+## What is selected
+- Items past due by more than the grace period.
+- Customers above the minimum amount.
+- Items not blocked and of the right account type.
+- Customers whose last dunning date satisfies the interval.
+
+## Example of a procedure
+| Level | Days overdue | Action |
+|---|---|---|
+| 1 | 5 | Friendly reminder |
+| 2 | 15 | Firm reminder |
+| 3 | 30 | Final notice |
+
+## Dunning history
+Each customer shows the last dunning date and level. The level is used for the next run and for collection reports.
+
+## Controls
+- Check the proposal before printing.
+- Block disputed items and customers under payment plans.
+- Review letters for legal and language requirements.
+
+See the Dunning section of the course for the full configuration.

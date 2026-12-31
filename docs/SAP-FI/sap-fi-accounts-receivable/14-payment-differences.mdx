@@ -1,0 +1,51 @@
+---
+title: Payment Differences
+description: Underpayments and overpayments
+---
+
+# Payment Differences
+
+## Causes
+| Cause | Example |
+|---|---|
+| Cash discount taken incorrectly | Customer pays after the discount date |
+| Short payment | Deduction for returns, damages, freight |
+| Overpayment | Duplicate payment or wrong amount |
+| Bank charges | Deducted by the customer's bank |
+| Exchange rate | Different rate at payment |
+| Rounding | Small differences |
+
+## Options when posting the payment
+| Option | Result |
+|---|---|
+| Within tolerance | Difference posted automatically to a difference account |
+| Partial payment | Invoice stays open in full |
+| Residual item | Invoice cleared, new open item for the difference |
+| On account | Excess left as an open credit |
+| Reason code | Difference is documented and may open a dispute case |
+
+## Tolerance groups
+| Setting | Description |
+|---|---|
+| OBA3 | Customer or vendor tolerance by company code and group |
+| OBA4 | User limits for posting differences |
+| Limits | Absolute amount and percentage for gains and losses |
+
+## Reason codes
+A reason code explains the difference (for example damaged goods, price dispute) and controls how it is posted: as a residual item, a write-off or a dispute case. Reason codes support analysis of the most common causes.
+
+## Example
+Invoice 100,000, customer pays 98,500:
+
+| Treatment | Result |
+|---|---|
+| Within tolerance of 2,000 | 1,500 written off, invoice cleared |
+| Above tolerance | Residual item of 1,500 with a reason code |
+
+## Overpayments
+If the customer pays more than the invoice, post the excess on account and either offset it against the next invoice or refund it.
+
+## Controls
+- Keep tolerances small and review the difference accounts regularly.
+- Require reason codes for residual items.
+- Analyze recurring deductions by customer.

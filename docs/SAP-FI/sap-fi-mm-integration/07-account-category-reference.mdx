@@ -1,0 +1,58 @@
+---
+title: Account Category Reference
+description: Connection between valuation class and account determination
+---
+
+# Account Category Reference
+
+## Definition
+The **account category reference** groups valuation classes. It defines **which valuation classes are allowed** for a material type, and so which accounts the material can use.
+
+## Chain
+```mermaid
+flowchart TD
+    A["Material type ROH"] --> B["Account category reference 0001"]
+    B --> C["Valuation class 3000"]
+    B --> D["Valuation class 3040"]
+    C --> E["Account determination OBYC"]
+    D --> E
+```
+
+## Setup
+| Step | Where |
+|---|---|
+| Define account category references and assign valuation classes | IMG, Materials Management, Valuation and Account Assignment, Account Determination, Define Valuation Classes (OMSK) |
+| Assign the reference to the material type | Material type configuration (OMS2) |
+| Check in the material master | Valuation class field accepts only allowed values |
+
+## Example
+| Account category reference | Allowed valuation classes | Material types |
+|---|---|---|
+| Reference for raw materials | 3000, 3040 | ROH |
+| Reference for finished goods | 7900, 7920 | HALB, FERT |
+| Reference for trading goods | 3100 | HAWA |
+
+Use your own references and classes.
+
+## Why it exists
+- It prevents users from assigning a class that does not fit the material type.
+- It keeps account determination clean and predictable.
+- Changes to a reference apply to all material types that use it.
+
+## Rules
+- A material type has exactly one account category reference.
+- Valuation classes must exist in the reference before use in materials.
+- Do not change the reference after materials with stock exist, unless there is a plan.
+
+## Checks
+| Check | Tool |
+|---|---|
+| List of references and classes | IMG report or OMSK |
+| Material type assignment | OMS2 |
+| Test by creating a material | MM01 |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Valuation class not accepted | Not part of the reference |
+| Account not found after adding a class | Class added but OBYC not extended |

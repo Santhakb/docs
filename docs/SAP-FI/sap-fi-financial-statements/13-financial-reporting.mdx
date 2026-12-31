@@ -1,0 +1,51 @@
+---
+title: Financial Reporting
+description: Standard and custom reports
+---
+
+# Financial Reporting
+
+## Standard reports
+| Report | Transaction or app | Use |
+|---|---|---|
+| Financial statements | F.01 and Fiori financial statement apps | Balance sheet and P&L by FSV |
+| Trial balance | Fiori: Trial Balance | Balances by account |
+| G/L account balances | FAGLB03 | Balance by period with drill-down |
+| G/L line items | FAGLL03, Display Line Items in General Ledger | Postings behind a balance |
+| Document journal | S_ALR_87012287 | Documents by date and type |
+| Subledger reports | FBL1N, FBL5N, asset reports | Vendors, customers, assets |
+
+## Custom reports
+| Option | Description |
+|---|---|
+| Custom Analytical Queries | Fiori app to build queries on journal data |
+| Report Painter and Report Writer | Classic report design for specific layouts |
+| Analysis for Office | Excel front end on queries |
+| SAP Analytics Cloud | Dashboards and planning |
+| CDS views | Data models for new reports |
+| Custom fields and logic | Extend data and calculations |
+
+## Choosing between standard and custom
+| Situation | Choice |
+|---|---|
+| Statutory statements in standard layout | Standard, with FSV |
+| Special layout or calculations | Custom query or report |
+| Ad hoc analysis by users | Fiori analytical apps |
+| Group dashboards | Analytics Cloud or embedded analytics |
+
+## Report development process
+1. Define the requirement, audience and frequency.
+2. Identify data source and dimensions.
+3. Build the query or report on the Universal Journal views.
+4. Test against the trial balance.
+5. Apply authorizations.
+6. Document and release with a variant.
+
+## Authorizations
+Control access by company code, ledger, account range and profit center. Check the authorization objects used by each report.
+
+## Good practices
+- Reuse the standard data model and FSV.
+- Reconcile each report to the trial balance.
+- Use variants for selections and layouts.
+- Keep a catalog of reports with owners and purpose.

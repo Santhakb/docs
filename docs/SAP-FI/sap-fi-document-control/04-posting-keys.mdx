@@ -1,0 +1,61 @@
+---
+title: Posting Keys
+description: Debit and credit indicator and account type
+---
+
+# Posting Keys
+
+## Purpose
+A **posting key** is a two-digit code on every line item. It controls:
+- **Debit or credit**
+- **Account type** (G/L, customer, vendor, asset, material)
+- Layout of the entry screen through its **field status**
+- Whether the line is for **payment transactions**, **special G/L** or reversal
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define posting keys | OB41 |
+
+Account types: A assets, D customers, K vendors, M materials, S G/L accounts.
+
+## Standard posting keys
+| Key | Dr/Cr | Account type | Typical use |
+|---|---|---|---|
+| 01 | Debit | Customer | Customer invoice |
+| 11 | Credit | Customer | Customer credit memo |
+| 15 | Credit | Customer | Incoming payment |
+| 21 | Debit | Vendor | Vendor credit memo |
+| 25 | Debit | Vendor | Outgoing payment |
+| 31 | Credit | Vendor | Vendor invoice |
+| 40 | Debit | G/L | General debit |
+| 50 | Credit | G/L | General credit |
+| 70 | Debit | Asset | Asset debit posting |
+| 75 | Credit | Asset | Asset credit posting |
+| 81 | Debit | G/L | Costs |
+| 91 | Credit | G/L | Costs |
+| 86 | Debit | G/L | GR/IR clearing |
+| 96 | Credit | G/L | GR/IR clearing |
+| 89 | Debit | Material | Stock inward |
+| 99 | Credit | Material | Stock outward |
+
+## Special G/L posting keys
+| Key | Account type | Use |
+|---|---|---|
+| 09 | Customer, debit | Special G/L debit, for example down payment request |
+| 19 | Customer, credit | Special G/L credit, for example customer down payment |
+| 29 | Vendor, debit | Special G/L debit, for example vendor down payment |
+| 39 | Vendor, credit | Special G/L credit, for example bill of exchange |
+
+Special G/L postings use an indicator to select the alternative reconciliation account.
+
+## Reversal posting key
+Each posting key has a **reversal posting key** (for example 40 reverses to 50). It is used for reversal documents unless negative posting applies.
+
+## Field status of the key
+The key controls fields such as payment terms, baseline date and tax code on customer and vendor lines.
+
+## Notes
+- Most standard keys must not be changed; copy and adapt them if needed.
+- In the Fiori journal entry app the user selects debit or credit directly and the system chooses the key.
+- Always verify the key assignments in your own OB41 configuration.

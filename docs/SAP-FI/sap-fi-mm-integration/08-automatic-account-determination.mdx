@@ -1,0 +1,56 @@
+---
+title: Automatic Account Determination
+description: How SAP selects G/L accounts
+---
+
+# Automatic Account Determination
+
+## Purpose
+Automatic account determination selects the G/L accounts for each MM posting without user input. Configuration is in **OBYC** and simulation in **OMWB**.
+
+## Lookup chain
+```mermaid
+flowchart TD
+    A["Goods movement or invoice"] --> B["Plant gives valuation area and chart of accounts"]
+    B --> C["Movement type gives transaction key and account modifier"]
+    C --> D["Material gives valuation class"]
+    D --> E["OBYC entry for chart, key, modifier and class"]
+    E --> F["G/L account"]
+    F --> G["Accounting document line"]
+```
+
+## Keys used in the lookup
+| Key | Source |
+|---|---|
+| Chart of accounts | From the company code of the plant |
+| Valuation grouping code | Optional, groups valuation areas that share accounts |
+| Transaction key | From the movement type and event (BSX, WRX, GBB, PRD and others) |
+| Account modifier | From the movement type, separates uses of one key (for example GBB) |
+| Valuation class | From the material master |
+
+## Configuration (OBYC)
+| Step | Action |
+|---|---|
+| 1 | Select the transaction key |
+| 2 | Maintain the table of accounts by class (and modifier) |
+| 3 | Save and test with OMWB |
+
+## Simulation
+**OMWB** lets you enter a plant, valuation class and movement type, and shows the accounts that would be posted. Use it for every new class, plant or movement type.
+
+## Valuation grouping code
+If several plants must use different accounts, the valuation grouping code (activated for the chart) separates them. In most projects it is left inactive.
+
+## Checks before go-live
+| Check | Why |
+|---|---|
+| Every valuation class has accounts for each transaction key | Posting errors otherwise |
+| Plants are assigned to company codes | Chart of accounts is found |
+| Account modifiers exist for each movement type | GBB depends on them |
+| Test postings for each process | Confirms results |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not defined message | Missing OBYC entry |
+| Posting to unexpected account | Wrong class or modifier |

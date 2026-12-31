@@ -1,0 +1,51 @@
+---
+title: Financial Statement Fundamentals
+description: Purpose of financial reporting
+---
+
+# Financial Statement Fundamentals
+
+## Purpose
+Financial statements communicate the company's financial position and performance to owners, lenders, tax authorities, auditors and management. In SAP FI they are produced from the posted accounting documents.
+
+## Main statements
+| Statement | Question it answers |
+|---|---|
+| Balance Sheet | What does the company own and owe at a date? |
+| Profit and Loss | What did it earn and spend over a period? |
+| Cash Flow Statement | How did cash move over the period? |
+| Statement of changes in equity | How did equity change? |
+| Notes | Policies and details behind the numbers |
+
+## Statutory and management reporting
+| Statutory reporting | Management reporting |
+|---|---|
+| Follows IFRS, US GAAP or local GAAP | Follows internal needs |
+| By legal entity (company code) | By profit center, segment, cost center |
+| Fixed formats and deadlines | Flexible and frequent |
+| Audited | Not always audited |
+
+## Data in S/4HANA
+All statements are based on the **Universal Journal (ACDOCA)**. Balances are calculated in real time from line items, by ledger, currency and dimension. There is no separate totals table to keep in line.
+
+## Building blocks
+| Block | Role |
+|---|---|
+| Chart of accounts | Accounts and their type (balance sheet or P&L) |
+| Financial statement version | Structure of the report |
+| Ledgers | Accounting principles |
+| Posting periods | Period selection and closing |
+| Document splitting | Balance sheet by profit center and segment |
+| Reports and Fiori apps | Output |
+
+## Reporting cycle
+1. Post all transactions of the period.
+2. Run closing activities (depreciation, accruals, valuation).
+3. Reconcile subledgers and check the trial balance.
+4. Produce and review the statements.
+5. Approve, publish and archive.
+
+## Principles
+- Reports reflect posted documents only; parked documents are not included.
+- Every statement must be reproducible for audit with its selection parameters.
+- Changes to structure are controlled and documented.

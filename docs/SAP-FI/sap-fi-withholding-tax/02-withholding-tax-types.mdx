@@ -1,0 +1,65 @@
+---
+title: Withholding Tax Types
+description: Extended and classic WHT concepts
+---
+
+# Withholding Tax Types
+
+## Classic and extended
+| Feature | Classic WHT | Extended WHT |
+|---|---|---|
+| WHT per supplier | One code | Several types per supplier |
+| Calculation | Simple, limited options | Flexible base amounts and rates |
+| Time of calculation | Limited | Invoice or payment, set per type |
+| Thresholds and accumulation | Not supported | Supported |
+| Exemption certificates | Limited | Per supplier and type |
+| Recommended | Legacy | Yes, for new implementations |
+
+```mermaid
+flowchart TB
+    subgraph Classic["Classic WHT"]
+        C1["One WHT code per supplier"]
+        C2["Limited calculation options"]
+        C1 --> C2
+    end
+    subgraph Extended["Extended WHT"]
+        E1["Several WHT types per supplier"]
+        E2["Invoice time or payment time per type"]
+        E3["Thresholds and accumulation"]
+        E4["Exemption certificates"]
+        E1 --> E2
+        E1 --> E3
+        E1 --> E4
+    end
+```
+
+## What a WHT type defines
+| Setting | Meaning |
+|---|---|
+| Country | Country of the WHT rules |
+| Type key and description | For example one type per tax section |
+| Posting at invoice or at payment | When the tax is calculated and posted |
+| Base amount rules | Net, gross, with or without cash discount |
+| Minimum and maximum amounts | Thresholds per document |
+| Accumulation | Per period, for annual or quarterly limits |
+| Certificate numbering | For certificates issued to suppliers |
+| Official key | Code used in reports and returns |
+| Rounding and manual entry | Whether users may change the amount |
+
+## Configuration
+Activate extended WHT in the company code (global parameters, OBY6), then maintain types, codes, accounts and company code assignments in the IMG under Financial Accounting Global Settings, Withholding Tax, Extended Withholding Tax.
+
+## Examples of types
+| Type | Use |
+|---|---|
+| Contractor payments | Payments to contractors |
+| Professional fees | Fees to consultants and advisers |
+| Rent | Rent paid |
+| Commission | Brokerage and commission |
+
+Names and sections follow local law.
+
+## Design guidelines
+- One type for each legal category that is reported separately.
+- Keep types aligned with the return structure.
+- Document the legal basis for each type.

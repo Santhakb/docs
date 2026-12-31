@@ -1,0 +1,43 @@
+---
+title: Partial Payments
+description: Part-payment processing
+---
+
+# Partial Payments
+
+## Concept
+A **partial payment** settles only part of an invoice. The invoice **stays open with its full amount**, and the payment is posted with a reference to the invoice.
+
+## When used
+- The supplier agreed to be paid in installments.
+- A dispute covers part of the invoice, and the rest is paid.
+- The company wants to pay part of the invoice now and the rest later, while keeping one invoice open.
+
+## Process in F-53
+1. Select the vendor and process open items.
+2. Open the **Partial payments** tab.
+3. Enter the paid amount against the invoice.
+4. Post the payment.
+
+## Result
+| Item | Status |
+|---|---|
+| Original invoice, 100,000 | Open, still 100,000 |
+| Payment, 40,000 | Posted with the invoice reference, open as a payment item |
+| Total effect | Net open balance is 60,000 |
+
+The invoice and the partial payment items are cleared together when the remaining amount is paid.
+
+## Difference to a residual item
+| Partial payment | Residual item |
+|---|---|
+| Invoice stays open in full | Invoice is cleared, a new item for the rest is created |
+| Payment item references the invoice | Residual item references the invoice |
+| Easier to track when many part-payments follow | Cleaner open item list |
+
+## Reporting
+FBL1N shows the invoice and the payment item. Aging shows the invoice at the full amount, so check aging results when using partial payments.
+
+## Controls
+- Use partial payments only when the business case is documented.
+- Review them each month, since they leave open items on the account.

@@ -1,0 +1,68 @@
+---
+title: Payment Monitoring
+description: Monitor payment processing
+---
+
+# Payment Monitoring
+
+## Purpose
+Monitoring shows the state of all payments and highlights those that need action: late approvals, missing bank confirmation, rejections and unreconciled items.
+
+## Monitoring flow
+```mermaid
+flowchart LR
+    A["Payment data and status"] --> B["Monitor dashboard"]
+    B --> C["Exceptions list"]
+    C --> D["Alerts to owners"]
+    D --> E["Action and resolution"]
+    E --> A
+```
+
+## What to monitor
+| Area | Indicator |
+|---|---|
+| Requests | Number and value received, rejected at entry |
+| Approval | Batches waiting, age of waiting batches |
+| Sending | Batches sent, failed transmissions |
+| Bank response | Accepted, rejected, pending |
+| Execution | Booked, not booked after the expected date |
+| Reconciliation | Open items on clearing accounts |
+
+## Key figures
+| KPI | Meaning |
+|---|---|
+| Straight-through rate | Share of payments needing no manual action |
+| Rejection rate | Share of payments rejected by banks |
+| Time to execution | From request to booking |
+| Payments past cut-off | Missed deadlines |
+| Value in transit | Cash waiting at the bank |
+
+## Tools
+Use the status monitoring apps of BCM and APM, Fiori analytical apps and reports on payment documents. App names depend on your release.
+
+## Alerts
+| Alert | Trigger |
+|---|---|
+| Approval overdue | Batch not approved before a time |
+| No bank status | No response after a set time |
+| Rejection received | Any payment rejected |
+| Large payment | Above a threshold |
+
+## Roles
+| Role | Task |
+|---|---|
+| Payment operator | Daily monitoring and first line action |
+| Treasury | Liquidity impact and bank contact |
+| Accounts payable | Corrections to payment data |
+| IT | Technical errors in channels |
+
+## Controls
+- Daily review, with documented sign-off.
+- Weekly review of KPIs and root causes.
+- Escalation rules for old items.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Items without status | Bank report not processed |
+| Too many alerts | Thresholds set too low |

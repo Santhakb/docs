@@ -1,0 +1,55 @@
+---
+title: Valuation Grouping Code
+description: Grouping valuation areas
+---
+
+# Valuation Grouping Code
+
+## Concept
+The **valuation grouping code** lets you use **different account determination for different valuation areas** (plants) that share the same chart of accounts. Without it, all plants in the chart use the same accounts for a given class.
+
+## When it is needed
+| Case | Example |
+|---|---|
+| Different accounts for plants of the same company code | Plant A inventory in one account, Plant B in another |
+| Different accounts by region within a chart | Regional reporting needs |
+
+If all plants share the same accounts, leave the grouping code inactive (the default for most projects).
+
+## How it works
+```mermaid
+flowchart TD
+    A["Plant 1000"] --> B["Valuation grouping code 0001"]
+    C["Plant 2000"] --> B
+    D["Plant 3000"] --> E["Valuation grouping code 0002"]
+    B --> F["OBYC accounts set 1"]
+    E --> G["OBYC accounts set 2"]
+```
+
+## Setup
+| Step | Description |
+|---|---|
+| 1 | Activate valuation grouping code for the chart or client in the IMG (OMWM) |
+| 2 | Assign a grouping code to each valuation area (OMWD) |
+| 3 | Maintain OBYC with the grouping code as an extra column |
+| 4 | Test for each grouping code |
+
+Check the exact IMG nodes in your release.
+
+## Effects
+- OBYC tables get a column for the valuation grouping code.
+- Every key must be maintained for each code in use.
+- Existing entries must be copied for the new codes.
+
+## Risks
+| Risk | Control |
+|---|---|
+| Missing entries after activation | Copy and test before go-live |
+| More maintenance | Use only when needed |
+| Changing the code after postings | Not recommended |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not found for a plant | No entry for its grouping code |
+| Unexpected account | Plant assigned to the wrong code |

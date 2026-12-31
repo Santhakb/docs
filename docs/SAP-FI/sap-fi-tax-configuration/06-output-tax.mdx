@@ -1,0 +1,58 @@
+---
+title: Output Tax
+description: Tax on sales
+---
+
+# Output Tax
+
+## Concept
+Output tax is the tax the company charges on sales. It is a liability to the tax authority and is posted to an **output tax account**.
+
+## Posting example
+Customer invoice for 100,000 plus 18 percent tax:
+| Line | Account | Debit | Credit |
+|---|---|---|---|
+| 1 | Customer | 118,000 | |
+| 2 | Revenue | | 100,000 |
+| 3 | Output tax | | 18,000 |
+
+## How output tax is determined
+| Source | How |
+|---|---|
+| SD billing | Tax condition in pricing, using country, customer tax classification and material tax classification |
+| Direct FI invoice | Tax code of type A entered in FB70 |
+| Credit memos | Same tax code, reversed amounts |
+| Advance receipts | Tax point rules of the country |
+
+## Tax classification
+| Object | Classification |
+|---|---|
+| Customer | Taxable, exempt, zero rated |
+| Material | Taxable, exempt, zero rated |
+
+The combination of both classifications decides the tax code in sales documents.
+
+## Tax point
+The tax point is the date on which tax becomes due: invoice date, delivery date or payment date, depending on the country and the scheme. It decides the return period.
+
+## Accounts
+Output tax accounts are found through the output tax process key and the tax code. They are liability accounts, reconciled with the tax return.
+
+## Reports
+| Report | Purpose |
+|---|---|
+| Tax reports for sales | Output tax by tax code and period |
+| Billing reports | Compare to tax totals |
+| Line items on output tax accounts | Documents behind the balance |
+
+## Controls
+- Check customer tax data (registration number, classification).
+- Review billing documents with zero tax for correctness.
+- Reconcile output tax to the sales ledger and return.
+- Keep evidence of exports and exemptions.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Tax missing in billing | No condition record or classification |
+| Wrong rate | Tax code or validity date |

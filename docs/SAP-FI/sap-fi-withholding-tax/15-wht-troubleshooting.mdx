@@ -1,0 +1,60 @@
+---
+title: WHT Troubleshooting
+description: Missing or incorrect WHT
+---
+
+# WHT Troubleshooting
+
+## Diagnosis tree
+```mermaid
+flowchart TD
+    A["WHT missing or wrong"] --> B{"Withholding Tax tab visible?"}
+    B -->|No| C["Activate extended WHT for the company code"]
+    B -->|Yes| D{"Supplier subject to WHT?"}
+    D -->|No| E["Maintain WHT type, code and flag in supplier data"]
+    D -->|Yes| F{"WHT code and rate valid on date?"}
+    F -->|No| G["Fix code or rate validity"]
+    F -->|Yes| H{"Threshold reached?"}
+    H -->|No| I["Expected result, check limits"]
+    H -->|Yes| J{"Exemption certificate valid?"}
+    J -->|Yes| K["Check certificate rate and limit"]
+    J -->|No| L["Check base amount and WHT type timing"]
+```
+
+## Common problems
+| Symptom | Likely cause |
+|---|---|
+| Withholding Tax tab not shown | Extended WHT not active in the company code |
+| No WHT on the invoice | Subject to WHT not set, or the type is for payment time |
+| WHT not in the payment run | Type set for invoice posting only |
+| Wrong rate | Validity date, recipient type or certificate |
+| Tax calculated on gross | Base amount setting of the type |
+| Tax zero on a large invoice | Single transaction or annual threshold not met |
+| Cannot post, account missing | WHT account assignment missing for type and code |
+| Certificate amounts wrong | Master data or reversal issues |
+| WHT on credit memo is wrong sign | Credit memo handling in the type |
+
+## Tools
+| Tool | Use |
+|---|---|
+| Simulate the document | Shows WHT lines before posting |
+| Supplier master, WHT tab (table LFBW) | Types, codes, exemptions |
+| WHT codes (table T059Z) | Code settings |
+| WHT items (table WITH_ITEM) | Calculated items per document |
+| Document display | WHT information of a posting |
+| WHT report | Totals by period |
+
+## Step-by-step
+1. Simulate the invoice and open the Withholding Tax tab.
+2. Check that the expected type and code are present.
+3. Open the supplier and check the WHT data and exemption dates.
+4. Check the type settings: invoice or payment, base, thresholds.
+5. Check the rate and validity of the code.
+6. Check account assignment for the type and code.
+7. Repeat the test with a second document to check accumulation.
+
+## Prevention
+- Test new types and codes with invoice, partial payment, payment run, credit memo and reversal.
+- Review suppliers with payments and no WHT data every quarter.
+- Update rates before the effective date.
+- Keep a mapping of types to the return lines.

@@ -1,0 +1,57 @@
+---
+title: EBS Fundamentals
+description: Purpose and architecture
+---
+
+# EBS Fundamentals
+
+## Purpose
+The **electronic bank statement (EBS)** imports the statement file of the bank, interprets each line and posts it automatically. Where possible it also clears open customer and vendor items, so manual bank accounting is reduced.
+
+## Architecture
+```mermaid
+flowchart LR
+    A["Bank sends statement file"] --> B["Import FF_5"]
+    B --> C["Header and item checks"]
+    C --> D["Interpretation: codes, search strings, algorithms"]
+    D --> E["Posting area 1: G/L postings"]
+    D --> F["Posting area 2: subledger clearing"]
+    E --> G["Bank and clearing accounts"]
+    F --> H["Customers and vendors cleared"]
+    D --> I["Unmatched items to post-processing FEBA"]
+```
+
+## Statement structure
+| Level | Content |
+|---|---|
+| Header | Bank, account, statement number and date, opening and closing balance |
+| Items | Amount, value date, external transaction code, reference, note to payee |
+
+## Components of the configuration
+| Component | Role |
+|---|---|
+| Account symbols | Placeholders for G/L accounts |
+| Posting rules | Debit and credit entries for each type of line |
+| External transaction codes | Bank codes mapped to posting rules |
+| Transaction types | Link between the bank account and its mapping |
+| Interpretation algorithms | Methods to find customers, vendors and documents |
+| Search strings | Patterns in the note to payee |
+
+## Two posting areas
+| Area | What it does |
+|---|---|
+| Area 1 | Posts to G/L accounts, for example Dr Bank / Cr Incoming clearing |
+| Area 2 | Posts to customers or vendors and clears open items against the clearing account |
+
+## Transactions
+| Task | T-code |
+|---|---|
+| Import and post a statement | FF_5 |
+| Post-processing | FEBA |
+| Manual statement entry | FF67 |
+
+## Benefits
+Fewer manual entries, faster cash application, a reliable bank reconciliation and a clear audit trail from bank line to document.
+
+## Prerequisites
+House banks and accounts, G/L bank accounts, EBS configuration and a bank that delivers a supported format.

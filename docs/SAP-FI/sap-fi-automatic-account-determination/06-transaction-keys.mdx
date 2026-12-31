@@ -1,0 +1,70 @@
+---
+title: Transaction Keys
+description: Identifying accounting transaction types
+---
+
+# Transaction Keys
+
+## Concept
+A **transaction key** (also process key or account key) tells the system what kind of posting is needed, so that it can choose the account from a table. Different modules use different key sets.
+
+## Overview by module
+```mermaid
+flowchart TD
+    A["Transaction keys"] --> B["Materials: BSX, WRX, GBB, PRD, UMB, KDM, KON"]
+    A --> C["Sales: ERL, ERS, ERF and others"]
+    A --> D["Tax: output, input, non-deductible"]
+    A --> E["Finance: realized and valuation differences"]
+    A --> F["Assets: account determination key from the class"]
+```
+
+## Main keys
+| Area | Key | Meaning |
+|---|---|---|
+| MM | BSX | Inventory postings |
+| MM | WRX | GR/IR clearing |
+| MM | GBB | Offsetting entry for stock postings, with modifiers |
+| MM | PRD | Price differences |
+| MM | UMB | Revaluation |
+| MM | KDM | Exchange rate differences in invoice verification |
+| MM | KON | Consignment liabilities |
+| SD | ERL | Revenue |
+| SD | ERS | Sales deductions |
+| SD | ERF | Freight revenue |
+| Tax | Output tax key | Output tax |
+| Tax | Input tax key | Input tax |
+| Tax | Non-deductible key | Tax not recoverable |
+
+The delivered keys vary by release and country.
+
+## Where keys are used
+| Table | Keys |
+|---|---|
+| OBYC | MM and some FI keys |
+| VKOA | Account keys in SD pricing |
+| OB40 | Tax process keys |
+| OBA1 | Exchange difference keys |
+
+## Using keys in design
+- List every key used in your processes and define its accounts for each class.
+- Keep a mapping document: process, key, class, account.
+- Add new keys only through standard configuration.
+
+## Example
+Goods issue to cost center:
+| Line | Key | Account |
+|---|---|---|
+| Debit consumption | GBB with modifier VBR | Material consumption |
+| Credit inventory | BSX | Raw materials |
+
+## Checks
+| Check | Reason |
+|---|---|
+| Every key has an entry for each class in use | Prevent errors |
+| Keys and modifiers match the movement types | Right accounts |
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not defined for key | Missing table entry |
+| Posting to wrong account | Wrong key or modifier in the movement type |

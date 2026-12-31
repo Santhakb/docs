@@ -1,0 +1,52 @@
+---
+title: FI-MM Integration
+description: Goods receipt and invoice receipt
+---
+
+# FI-MM Integration
+
+## Three-way match
+For purchases with a purchase order, the system compares the **purchase order**, the **goods receipt** and the **supplier invoice**.
+
+## Accounting flow
+| Step | Transaction | Accounting entry |
+|---|---|---|
+| Purchase order | ME21N | None |
+| Goods receipt | MIGO | Dr Inventory or consumption / Cr GR/IR clearing |
+| Invoice verification | MIRO | Dr GR/IR clearing / Cr Vendor |
+| Payment | F110 or F-53 | Dr Vendor / Cr Bank |
+
+## Account determination
+MM postings use automatic account determination (configuration OBYC) with transaction keys such as BSX (stock), WRX (GR/IR) and PRD (price differences), valuation class and movement type.
+
+## Price and quantity differences
+| Difference | Treatment |
+|---|---|
+| Invoice price differs from PO | Variance posted to price difference account, or blocked for release |
+| Quantity differs from goods received | Invoice may be blocked |
+| Standard price material | Difference to price difference account |
+| Moving average price material | Difference may adjust stock value |
+
+## Tolerances
+Tolerance keys in invoice verification decide when a variance blocks the invoice or is posted automatically.
+
+## Blocked invoices
+Invoices outside tolerance are blocked for payment (block R). Release them with **MRBR** after review.
+
+## GR/IR clearing
+The GR/IR account holds goods received but not invoiced. Clear it with the GR/IR clearing programs and review it at period-end together with accruals.
+
+## Service procurement
+Service entry sheets replace goods receipts; invoice verification works in the same way.
+
+## Controls
+- Review GR/IR balances and old items monthly.
+- Limit invoice posting to authorized roles.
+- Match invoice and goods receipt dates and quantities.
+
+## Troubleshooting
+| Issue | Check |
+|---|---|
+| Wrong accounts in the GR/IR posting | Valuation class and account determination |
+| Period closed in MM | MMPV and the posting date |
+| Invoice blocked | Tolerance key and variance |

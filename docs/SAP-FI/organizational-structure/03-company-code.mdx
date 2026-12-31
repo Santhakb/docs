@@ -1,0 +1,63 @@
+---
+title: Company Code
+description: Independent financial accounting entity
+---
+
+# Company Code
+
+## Definition
+The **company code** is the central organizational unit in FI. It is the smallest unit for which a **complete, self-contained set of accounts** can be drawn up, including a Balance Sheet and Profit and Loss statement.
+
+It typically represents a legal entity (a separate registered company) in a country.
+
+## What is defined at company code level
+- Country and local currency
+- Chart of accounts
+- Fiscal year variant
+- Posting period variant
+- Field status variant
+- Document number ranges (per company code and fiscal year)
+- Tax settings, withholding tax, vendor and customer settings
+- Company assignment (for consolidation)
+- Controlling area assignment
+
+## Configuration steps
+| Step | T-code |
+|---|---|
+| Define company code (edit, copy, delete) | OX02 |
+| Copy company code with settings | EC01 |
+| Global parameters (currency, language, COA, FYV, PPV, field status variant) | OBY6 |
+| Assign company code to company | OX16 |
+| Assign company code to controlling area | OX19 |
+| Assign chart of accounts | OB62 |
+| Assign fiscal year variant | OB37 |
+| Assign posting period variant | OBBP |
+
+## Key properties
+| Property | Meaning |
+|---|---|
+| Company code ID | 4-character key |
+| Local (company code) currency | Used for all postings, other currencies are additional |
+| Country | Drives tax and legal settings |
+| Language | Default language for documents |
+
+## Rules and best practices
+- Create one company code per legal entity.
+- Use **EC01** with copy to inherit existing settings, then adjust.
+- Do not change currency or chart of accounts once postings exist.
+- Company code currency must align with the country unless a legal exception applies.
+
+## Dependency
+```text
+Company Code
+ ├── Chart of Accounts
+ ├── Fiscal Year Variant
+ ├── Posting Period Variant
+ ├── Field Status Variant
+ ├── Controlling Area
+ ├── Company (consolidation)
+ └── Ledgers and currencies
+```
+
+## Related areas
+Logistics units (plants, sales organizations, purchasing organizations) are assigned to a company code so that logistics postings create accounting entries in the right legal entity.

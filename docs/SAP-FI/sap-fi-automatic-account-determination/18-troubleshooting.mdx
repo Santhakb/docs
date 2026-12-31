@@ -1,0 +1,69 @@
+---
+title: Troubleshooting
+description: Incorrect or missing G/L determination
+---
+
+# Troubleshooting
+
+## General diagnosis
+```mermaid
+flowchart TD
+    A["Wrong or missing account in a posting"] --> B{"Which process?"}
+    B -->|"Inventory or GR/IR"| C["Check material valuation class, OBYC, movement type modifier, OMWB"]
+    B -->|"Billing"| D["Check assignment groups and VKOA entry"]
+    B -->|"Tax"| E["Check tax code and OB40"]
+    B -->|"Assets"| F["Check class key and AO90 for the area"]
+    B -->|"Bank"| G["Check FBZP, account symbols and OT84"]
+    B -->|"Exchange difference"| H["Check OBA1 and valuation method"]
+    C --> I["Fix and repost"]
+    D --> I
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+```
+
+## Common problems
+| Symptom | Likely cause |
+|---|---|
+| Account not defined | Table entry missing for the key and context |
+| Wrong account | Wrong class, group, modifier or code in master data |
+| Account not found in the company code | Not extended to the company code |
+| Account blocked for posting | Master data status |
+| Posting rejected for field status | Required field not filled by the system |
+| Different accounts in two plants | Different valuation grouping code |
+| Clearing account does not clear | Different accounts in payment run and statement setup |
+| Tax account missing | No OB40 entry |
+| Revenue account missing in billing | No VKOA entry |
+
+## Step by step
+1. Read the message and note the key, class or group named.
+2. Open the **accounting document preview** or the error log of the posting.
+3. Identify the **process** and the **table** used (OBYC, VKOA, OB40, AO90, FBZP, OBA1).
+4. Check the **master data** that supplies the context: valuation class, assignment groups, tax code, asset class, bank account.
+5. Check that the **account exists** in the chart and company code and is not blocked.
+6. Use the **simulation tool** of the area where available (for example OMWB for MM).
+7. Fix the table or the master data, and test with a new document.
+
+## Tools by area
+| Area | Tools |
+|---|---|
+| MM | OMWB, OBYC, material master accounting view |
+| SD | VKOA, pricing analysis, billing preview |
+| Tax | OB40, FTXP, document simulation |
+| Assets | AO90, asset class |
+| Bank | FBZP, account symbol assignment |
+| FX | OBA1, valuation method |
+
+## Corrections
+| Problem | Fix |
+|---|---|
+| Wrong accounts in posted documents | Reverse and repost, or post a correction |
+| Master data error | Correct the master data (with controls) |
+| Missing table entry | Add via a transport, test and release |
+
+## Prevention
+- Keep a determination matrix: process, key, context, account.
+- Test every new class, plant, company code, customer group or bank account.
+- Include account determination checks in the go-live checklist.
+- Review the tables when charts or company codes change.

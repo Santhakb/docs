@@ -1,0 +1,51 @@
+---
+title: Document Validation
+description: Validate business rules at posting
+---
+
+# Document Validation
+
+## Purpose
+**Validation** checks entered data against business rules before the document is posted. If the rule is violated, the system shows a message and can block the posting.
+
+## Call-up points
+| Call-up point | Checked at |
+|---|---|
+| 1 | Document header |
+| 2 | Line item |
+| 3 | Complete document |
+
+## Rule structure
+A validation step has:
+1. **Prerequisite**: when the rule applies (for example account range 400000 to 499999).
+2. **Check**: the condition that must be true (for example cost center is not initial).
+3. **Message**: type (error, warning, information) and text shown when the check fails.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Define validation | GGB0 |
+| Activate validation for company code and call-up point | OB28 |
+
+Complex checks use user exits or boolean classes in the validation.
+
+## Examples
+| Rule | Message |
+|---|---|
+| Expense accounts require a cost center | Error |
+| Posting date must not be more than 60 days before document date | Warning |
+| Document type KR needs a reference | Error |
+| Profit center required on revenue accounts | Error |
+
+## Validation vs field status
+| Validation | Field status |
+|---|---|
+| Checks combinations and conditions | Controls field visibility and required entry |
+| Can use logic across fields | Static per account or posting key |
+| Shows custom messages | Standard messages |
+
+## Good practices
+- Keep rules simple and documented.
+- Test in a quality system with sample documents, including interface postings.
+- Check the effect on automatic postings, because errors in background jobs can block payment runs or logistics postings.
+- Review and retire outdated rules during year-end.

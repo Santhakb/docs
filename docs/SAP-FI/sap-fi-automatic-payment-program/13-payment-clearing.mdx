@@ -1,0 +1,44 @@
+---
+title: Payment Clearing
+description: Clearing supplier open items
+---
+
+# Payment Clearing
+
+## How clearing works in the run
+When the payment run posts a payment document, it **clears** the paid invoices and credit memos in the same step. Each cleared item receives the clearing document number and clearing date.
+
+## Posting
+Payment of an invoice for 118,000 with 2,360 discount:
+
+| Account | Debit | Credit |
+|---|---|---|
+| Vendor | 118,000 | |
+| Bank clearing | | 115,640 |
+| Cash discount received | | 2,360 |
+
+## Credit memos in the same run
+Open credit memos of the supplier are netted with invoices so that the payment equals the difference. If the net balance is a debit (credit memos exceed invoices), the program does not pay and shows the item in the exception list.
+
+## Bank clearing account
+The payment credits a **bank clearing account** (outgoing payments). When the bank statement arrives, the electronic bank statement posts Dr Bank clearing / Cr Bank main account, so the clearing account returns to zero.
+
+## Other effects
+| Effect | Posting |
+|---|---|
+| Withholding tax at payment | Credit to WHT payable |
+| Foreign currency | Realized exchange gain or loss |
+| Special G/L items | Down payments cleared with the invoice |
+| Differences within tolerance | Posted to a difference account |
+
+## Review
+- Reconcile the payment list with the vendor line items (FBL1N, cleared items).
+- Check the bank clearing account for old items.
+- Check that all payment documents have a bank statement counterpart.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Item cleared but bank did not pay | Payment rejected or file not sent, see Payment Reversals |
+| Clearing account has aged items | Bank statement not imported or not matching |
+| Differences after payment | Exchange rate or tolerance posting |

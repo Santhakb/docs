@@ -1,0 +1,62 @@
+---
+title: Dunning Fundamentals
+description: Purpose of customer reminders
+---
+
+# Dunning Fundamentals
+
+## Purpose
+**Dunning** is the automated process that reminds customers of overdue invoices, with increasing urgency. It supports cash collection, reduces days sales outstanding and documents the steps taken before legal action.
+
+## How dunning works in SAP
+1. The system finds **open customer items** that are overdue.
+2. The **dunning procedure** decides if the customer is dunned and at which **dunning level**.
+3. A **dunning notice** (letter, e-mail) is produced for each customer.
+4. The **dunning history** is updated, so the next run knows the last level and date.
+
+## Overview
+```mermaid
+flowchart LR
+    A["Open overdue customer items"] --> B["Dunning procedure rules"]
+    B --> C["Dunning run F150"]
+    C --> D["Dunning proposal"]
+    D --> E["Review and edit"]
+    E --> F["Dunning notice"]
+    F --> G["Dunning history updated"]
+    G --> H["Next run uses level and date"]
+```
+
+## Main elements
+| Element | Role |
+|---|---|
+| Dunning procedure | Rules: levels, intervals, grace periods, minimum amounts, charges |
+| Dunning levels | Stages from reminder to final notice |
+| Customer master data | Procedure, dunning block, clerk, area |
+| Dunning run (F150) | Selection, proposal and printout |
+| Dunning forms | Letters or e-mails per level |
+| Dunning history | Last dunned date and level |
+
+## Sample procedure used in this section
+| Setting | Value |
+|---|---|
+| Dunning interval | 14 days |
+| Grace period for items | 3 days |
+| Level 1 | 5 days in arrears |
+| Level 2 | 15 days in arrears |
+| Level 3 | 30 days in arrears |
+| Minimum amount for a notice | 500 |
+
+These values are only an illustration.
+
+## Related processes
+| Process | Link |
+|---|---|
+| Credit management | Overdue items affect credit decisions |
+| Dispute management | Disputed items get a dunning block |
+| Bad debt | Late levels lead to provisions or legal steps |
+| Cash application | Payments clear items before the next run |
+
+## Controls
+- Approve procedures and forms with finance and legal.
+- Review the proposal before printing.
+- Keep dunning history for audit and for disputes.

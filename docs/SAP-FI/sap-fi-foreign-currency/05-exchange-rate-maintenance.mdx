@@ -1,0 +1,60 @@
+---
+title: Exchange Rate Maintenance
+description: Maintaining currency conversion rates
+---
+
+# Exchange Rate Maintenance
+
+## Where rates are stored
+Rates are stored in table **TCURR** by exchange rate type, from currency, to currency and valid-from date. Conversion factors are stored in **TCURF**.
+
+## Maintenance
+| Activity | T-code |
+|---|---|
+| Enter exchange rates | OB08 |
+| Define exchange rate types | OB07 |
+| Translation ratios | OB11 |
+| Automatic upload | Interface or program that loads rates from a provider |
+
+## Fields in OB08
+| Field | Meaning |
+|---|---|
+| Exchange rate type | For example M |
+| Valid from | First date the rate is valid |
+| From currency and to currency | Currency pair |
+| Direct quotation | Rate shown as foreign currency in local currency |
+| Indirect quotation | Rate shown as local currency in foreign currency |
+| Ratios | From and to factors, for example 100 JPY to 1 INR |
+
+## Validity
+A rate is valid from its date until the next rate for the same pair and type is entered. For a posting date, the system takes the latest rate with a valid-from date on or before that date.
+
+## Maintenance process
+```mermaid
+flowchart TD
+    A["Rate source such as central bank or treasury feed"] --> B["Load or enter rates"]
+    B --> C["Check for gaps and outliers"]
+    C --> D["Approve"]
+    D --> E["Release in TCURR"]
+    E --> F["Postings and valuation use the rates"]
+```
+
+## Frequency
+| Rate use | Usual frequency |
+|---|---|
+| Daily postings | Daily |
+| Month-end valuation | Closing rate on the last day |
+| Planning | Annual or quarterly |
+
+## Controls
+- Authorization to change rates is limited to treasury and a backup.
+- Rates are reviewed against an independent source.
+- Rate changes are logged and kept as evidence.
+- Missing rates for weekends and holidays are handled with the last valid rate.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| No rate found for the posting date | Rate not loaded |
+| Wrong amount in documents | Wrong factors or inverse quotation |
+| Different valuation result | Valuation uses another rate type |

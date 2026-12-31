@@ -1,0 +1,45 @@
+---
+title: Bank Accounts
+description: Bank account configuration
+---
+
+# Bank Accounts
+
+## Definition
+A **bank account** is an account of a house bank, defined by an account ID, the external account number and currency, and linked to a G/L account.
+
+## Account types
+| Type | Notes |
+|---|---|
+| Current account | Daily payments and receipts |
+| Savings or deposit account | Interest-bearing |
+| Overdraft or cash credit account | Negative balance allowed up to a limit |
+| Foreign currency account | Balances in the account currency |
+| Collection account | Customer receipts only |
+| Payroll account | Salary payments |
+
+## Configuration steps
+1. Create the bank master record (FI01) if it does not exist.
+2. Create the house bank and the account ID (FI12).
+3. Create the **bank main G/L account** and the **clearing accounts** (FS00).
+4. Link the G/L account to the account ID and fill house bank and account ID in the G/L master.
+5. Maintain bank determination if the account is used for payments (FBZP).
+6. Configure the electronic bank statement for the account.
+
+## Account settings
+| Setting | Description |
+|---|---|
+| Account number and IBAN | Used in files and statements |
+| Currency | Same as the G/L account for foreign currency accounts |
+| G/L account | Reconciled to the bank statement |
+| Bank charges and interest accounts | Used by statement posting rules |
+| Bank statement settings | Format, account assignment and posting rules |
+
+## Bank Account Management
+Where the Bank Account Management function is used, accounts are maintained with the **Manage Bank Accounts** app, including opening, change and closing workflows, signatories and connectivity data.
+
+## Controls
+- Approval for opening and closing accounts.
+- Regular review of signatories and account list.
+- Check that every active G/L bank account has a statement process.
+- Overdraft limits are documented and monitored.

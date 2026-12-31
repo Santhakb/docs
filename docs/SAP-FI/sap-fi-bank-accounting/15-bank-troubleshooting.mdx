@@ -1,0 +1,57 @@
+---
+title: Bank Troubleshooting
+description: Unmatched and incorrect transactions
+---
+
+# Bank Troubleshooting
+
+## Typical problems
+| Problem | Likely cause |
+|---|---|
+| Statement cannot be imported | Wrong format, wrong account, file damaged |
+| Opening balance error | Previous statement missing or posted out of order |
+| Duplicate statement | Same statement number already imported |
+| Items not posted | External transaction code not mapped to a posting rule |
+| Items posted but not cleared | Search string or algorithm does not find the open item |
+| Wrong customer or vendor | Reference or bank account points to another partner |
+| Posting period closed | Posting date in a closed period |
+| Account symbol has no account | Missing account assignment |
+| Wrong clearing account balance | Mismatch between SAP posting date and bank value date |
+
+## Diagnosis steps
+1. Open the **import log** and read the messages.
+2. Check the statement header: account, number, opening and closing balance.
+3. Display the statement items in **post-processing (FEBA)** and note the status.
+4. For unposted items: check the external transaction code and the posting rule.
+5. For uncleared items: check the note to payee, reference and the search strings.
+6. For wrong matches: check the algorithm and the master data used to find the partner.
+7. Check the posting period and authorization.
+
+## Post-processing
+In FEBA the user can:
+- Post items to a customer, vendor or G/L account.
+- Clear items against selected open items.
+- Complete incomplete items and release them for posting.
+
+## Corrections
+| Case | Action |
+|---|---|
+| Wrong posting | Reverse the document and repost |
+| Statement posted to the wrong account | Reverse the statement posting and import again after correction |
+| Missing statement | Request it from the bank and import in sequence |
+| Wrong clearing | Reset clearing with FBRA and clear again |
+
+## Prevention
+- Test with a sample file after every bank format change.
+- Monitor the statement import jobs daily.
+- Keep search strings and references aligned with customer behavior.
+- Train users in post-processing and set a target for the manual items rate.
+- Review unmatched items weekly and update configuration where patterns repeat.
+
+## Useful checks
+| Check | Tool |
+|---|---|
+| Statement overview and items | FEBA |
+| Customer and vendor open items | FBL5N, FBL1N |
+| Clearing account items | FBL3N |
+| Payment run references | F110 logs |

@@ -1,0 +1,58 @@
+---
+title: Financial Statement Version
+description: Balance Sheet and P&L structure
+---
+
+# Financial Statement Version
+
+## Definition
+The **financial statement version (FSV)** groups G/L accounts into the nodes of the Balance Sheet and P&L. It is the structure behind statutory and management financial statements.
+
+## Configuration
+| Activity | T-code |
+|---|---|
+| Maintain FSV | OB58 |
+| Display financial statement | F.01 |
+| Fiori | Balance Sheet / Income Statement apps (with FSV selection) |
+
+## Typical hierarchy
+```text
+FSV
+ ├── Assets
+ │    ├── Non-current assets
+ │    └── Current assets
+ ├── Equity and Liabilities
+ │    ├── Equity
+ │    ├── Non-current liabilities
+ │    └── Current liabilities
+ ├── Profit and Loss
+ │    ├── Revenue
+ │    ├── Expenses
+ │    └── Net result
+ └── Unassigned
+```
+
+## Rules
+- A version belongs to one chart of accounts.
+- Each account can be assigned once per version.
+- Use account ranges and set the debit or credit balance side so that, for example, a credit balance on a bank account appears under liabilities.
+- Mark the nodes for **profit or loss result** and **retained earnings** correctly.
+- Include a node for **unassigned accounts** to catch new accounts.
+
+## Multiple versions
+| Version | Purpose |
+|---|---|
+| IFRS | Group reporting |
+| Local GAAP | Statutory filings |
+| Management | Analysis and internal dashboards |
+| Cost of sales | P&L by function with functional area |
+
+## Reporting by dimension
+Run the same version for a ledger, profit center, segment or period range, and compare periods.
+
+## Validation
+- Balance sheet total of assets must equal total of equity and liabilities.
+- Review the unassigned node each month.
+- Update the version when creating new accounts.
+
+See the Chart of Accounts section for design guidance.

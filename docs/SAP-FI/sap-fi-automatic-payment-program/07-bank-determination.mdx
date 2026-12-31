@@ -1,0 +1,51 @@
+---
+title: Bank Determination
+description: Selecting the correct bank account
+---
+
+# Bank Determination
+
+## Purpose
+Bank determination tells the program **which house bank and account** pays each item, based on payment method and currency, and which accounts to post to.
+
+## Configuration in FBZP: Bank determination
+| Step | Content |
+|---|---|
+| Ranking order | Priority of house banks per payment method and currency |
+| Bank accounts | Which account of the house bank is used per payment method and currency, with the G/L and clearing accounts |
+| Available amounts | Funds available per account and day, optionally per payment method |
+| Value date | Days between payment date and bank value date |
+| Expenses and charges | Bank charges per payment |
+
+## Selection logic
+1. If the item or vendor names a **house bank**, the program tries it first.
+2. Otherwise it follows the **ranking order** for the payment method and currency.
+3. It checks the **bank account** definition for that method and currency.
+4. It checks the **available amounts**; if the account lacks funds, it tries the next bank in the ranking.
+5. If no bank is found, the item is not paid and appears in the exception list.
+
+## Example
+| Rank | House bank | Currency | Available amount |
+|---|---|---|---|
+| 1 | Bank A, account MAIN | INR | 10,000,000 |
+| 2 | Bank B, account SEC | INR | 5,000,000 |
+
+Payments are made from Bank A until the available amount is used up, then from Bank B.
+
+## Postings
+| Posting | Accounts |
+|---|---|
+| Payment document | Dr Vendor / Cr bank clearing (outgoing payment) |
+| Bank statement | Dr Bank clearing / Cr Bank main account |
+
+## Common issues
+| Message idea | Cause |
+|---|---|
+| No bank determined | Missing ranking or account for method and currency |
+| Available amount exceeded | Increase the amount or add another bank |
+| Wrong clearing account | Account assignment in the bank account setup |
+
+## Controls
+- Update available amounts at least weekly.
+- Test determination for every new payment method or currency.
+- Document the ranking order approved by treasury.

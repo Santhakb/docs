@@ -1,0 +1,53 @@
+---
+title: WHT Thresholds
+description: Minimum amounts and accumulation
+---
+
+# WHT Thresholds
+
+## Concept
+Many laws apply WHT only when payments to a supplier exceed a limit. Limits may apply to a **single transaction** or to the **total in a period**. Extended WHT supports both.
+
+## Settings in the WHT type
+| Setting | Meaning |
+|---|---|
+| Minimum base per document | No WHT if the base is below this amount |
+| Maximum base per document | Cap on the base, where the law has one |
+| Accumulation period | Year, quarter or other period for totals |
+| Cumulative threshold | WHT starts when the total passes the limit |
+| Calculation on the whole amount | After the threshold, tax is due on the total, including earlier payments |
+
+## Flow
+```mermaid
+flowchart TD
+    A["New invoice for supplier"] --> B{"Base below single transaction limit?"}
+    B -->|Yes| C{"Total for period above annual limit?"}
+    B -->|No| E["Calculate WHT on the base"]
+    C -->|No| D["No WHT now"]
+    C -->|Yes| F["Calculate WHT on total for period"]
+    F --> G["Deduct tax not yet deducted"]
+```
+
+## Example
+Single transaction limit 30,000 and annual limit 100,000. Rate 2 percent.
+| Invoice | Base | Cumulative | WHT deducted |
+|---|---|---|---|
+| 1 | 40,000 | 40,000 | 0 (annual limit not reached) |
+| 2 | 40,000 | 80,000 | 0 |
+| 3 | 40,000 | 120,000 | 2,400 (2 percent of 120,000) |
+
+The third invoice carries the tax for all three, because the total passed the limit. The rules differ by country, so confirm the logic with the tax team.
+
+## Tracking
+The WHT item table stores base amounts by supplier, type and period. Reports show the cumulative amounts used for the threshold test.
+
+## Controls
+- Test the cumulative case with sample invoices.
+- Review suppliers close to the annual limit before year-end.
+- Make sure the accumulation period matches the fiscal or tax year.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| WHT not deducted on a large invoice | Below the single document limit and the annual total not reached |
+| Catch-up amount looks high | Cumulative deduction after the limit is passed |

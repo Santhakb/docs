@@ -1,0 +1,69 @@
+---
+title: WHT Posting
+description: Tax liability accounting
+---
+
+# WHT Posting
+
+## Accounts
+| Account | Use |
+|---|---|
+| WHT payable | Liability for tax deducted from suppliers, by type or code |
+| WHT receivable | Tax deducted by customers from your receipts |
+| Tax authority settlement | Account used when depositing the tax |
+| Expense or cost | The expense or asset of the invoice, unchanged |
+
+Accounts are assigned per WHT type and code in the extended WHT configuration. Use separate payable accounts for types reported separately.
+
+## Money flow
+```mermaid
+flowchart LR
+    A["Expense or asset"] --> B["Vendor account net"]
+    A --> C["WHT payable account"]
+    B --> D["Bank payment to supplier"]
+    C --> E["Deposit to tax authority"]
+    E --> F["WHT payable cleared"]
+```
+
+## Posting from the supplier side
+Invoice-time example:
+| Account | Debit | Credit |
+|---|---|---|
+| Expense | 100,000 | |
+| Vendor | | 98,000 |
+| WHT payable | | 2,000 |
+
+## Deposit to the authority
+| Account | Debit | Credit |
+|---|---|---|
+| WHT payable | 2,000 | |
+| Bank | | 2,000 |
+
+The payment can be posted with a manual payment, a G/L posting or a payment to a tax authority vendor, according to the process.
+
+## Customer side
+When customers deduct tax from payments to your company:
+| Account | Debit | Credit |
+|---|---|---|
+| Bank | 98,000 | |
+| WHT receivable | 2,000 | |
+| Customer | | 100,000 |
+
+The receivable is claimed against your own tax liability using the certificate from the customer.
+
+## WHT item data
+Each deduction creates a WHT item (table WITH_ITEM) with base, rate, amount, type and code. This data feeds reports and certificates.
+
+## Document view
+In the document display, the WHT lines are shown in the line items, and the details appear under the WHT information of the document.
+
+## Controls
+- Block manual posting to WHT accounts.
+- Reconcile payable balances to the WHT report.
+- Deposit by the legal due date and keep the proof.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Account not found | Missing account assignment for the type and code |
+| Balance does not tie to the report | Manual postings or reversals not matched |

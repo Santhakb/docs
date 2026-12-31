@@ -1,0 +1,60 @@
+---
+title: Ledger-Specific Postings
+description: Posting adjustments to selected ledgers
+---
+
+# Ledger-Specific Postings
+
+## Purpose
+Ledger-specific postings record adjustments that apply to only one accounting principle, for example a provision required only under local GAAP.
+
+## How to post
+| Tool | How |
+|---|---|
+| FB50L | G/L posting with a ledger group |
+| General posting transactions and Fiori | Enter the ledger group in the header, where the app offers it |
+| Reversal | Use the same ledger group as the original posting |
+
+```mermaid
+sequenceDiagram
+    participant U as Accountant
+    participant S as SAP
+    participant L0 as Ledger 0L
+    participant L2 as Ledger L2
+    U->>S: Post with ledger group LGAAP
+    S->>S: Check accounts and period for L2
+    S->>L2: Write document lines
+    S--xL0: No lines written
+    S-->>U: Document posted for L2 only
+```
+
+## Example
+Local GAAP requires an extra provision of 25,000.
+| Ledger group | Account | Debit | Credit |
+|---|---|---|---|
+| LGAAP | Provision expense | 25,000 | |
+| LGAAP | Provisions | | 25,000 |
+
+The leading ledger shows no change.
+
+## Rules
+| Rule | Detail |
+|---|---|
+| Only G/L accounts | Customer, vendor and asset accounts and reconciliation accounts are not posted ledger-specifically |
+| Same accounts | Ledger-specific postings use the shared chart of accounts |
+| Period check | The posting period must be valid for each ledger in the group |
+| Document splitting | Applies as configured for the ledger |
+| Reversal | Must use the ledger group of the original |
+
+## Controls
+- Special document type for ledger-specific adjustments, such as a code that auditors can filter.
+- Approval of every ledger-specific entry.
+- Monthly list of ledger-specific documents with explanation.
+- Restrict who may use ledger groups other than blank.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Posting appears in all ledgers | Ledger group left blank |
+| Posting rejected | Ledger not assigned to the company code |
+| Reversal affects the wrong ledgers | Different ledger group used |

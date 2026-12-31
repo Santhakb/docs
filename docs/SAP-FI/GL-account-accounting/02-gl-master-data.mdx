@@ -1,0 +1,61 @@
+---
+title: G/L Master Data
+description: Account creation and maintenance
+---
+
+# G/L Master Data
+
+## Structure
+A G/L account is maintained at two levels:
+- **Chart of accounts level** (account number, group, type, texts)
+- **Company code level** (currency, tax, reconciliation, open item management, field status)
+
+## Transactions and apps
+| Activity | T-code | Fiori |
+|---|---|---|
+| Create | FS00 (central), FSP0 (chart level only), FSS0 (company code only) | Manage G/L Account Master Data |
+| Change | FS00 | Manage G/L Account Master Data |
+| Display | FS03 | Manage G/L Account Master Data |
+| Block, mark for deletion | FS00 or FS06 | Manage G/L Account Master Data |
+
+You can create an account with reference to another account to copy its settings.
+
+## Key fields
+### Type/Description tab
+- Chart of accounts, account number, account group
+- G/L account type (balance sheet, primary costs or revenue, secondary costs, non-operating)
+- P&L statement account type (for P&L accounts)
+- Short and long text
+- Group account number
+
+### Control data tab
+- Account currency, only balances in local currency
+- Tax category, posting without tax allowed
+- Reconciliation account for account type
+- Open item management, line item display
+- Post automatically only
+
+### Create/bank/interest tab
+- Field status group
+- Sort key
+- Authorization group
+- House bank and account ID (for bank accounts)
+- Interest indicator
+
+## Block and delete
+| Action | Effect |
+|---|---|
+| Blocked for posting | No new postings, existing items remain |
+| Blocked for planning | Excluded from planning |
+| Marked for deletion | Flagged; deletion by archiving only when no postings exist |
+
+## Rules
+- Fields that affect posted data (account type, currency, recon type) cannot be changed once postings exist.
+- Create accounts in the chart first, then extend to each company code.
+- Use mass maintenance (transaction MASS) for large-scale changes.
+- Use change documents to see who changed an account.
+
+## Best practices
+- Apply a creation workflow and approval.
+- Standardize account texts and groups.
+- Review blocked and unused accounts every year.

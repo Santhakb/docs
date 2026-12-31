@@ -1,0 +1,64 @@
+---
+title: Payment Factory
+description: Centralized payment operations
+---
+
+# Payment Factory
+
+## Concept
+A **payment factory** is a central entity that makes and receives payments **on behalf of** other group companies. It is the technical and organizational basis of centralized payment operations.
+
+| Term | Meaning |
+|---|---|
+| POBO | Payments on behalf of: the factory pays suppliers of the subsidiaries |
+| ROBO | Receivables on behalf of: the factory collects from customers of the subsidiaries |
+| In-house cash | Internal accounts for the intercompany settlement |
+
+## Flow for a supplier payment (POBO)
+```mermaid
+sequenceDiagram
+    participant S as Subsidiary
+    participant F as Payment factory
+    participant B as Bank
+    participant V as Supplier
+    S->>F: Payment request for supplier invoice 100,000
+    F->>B: Payment instruction from factory bank account
+    B->>V: Pays supplier
+    F->>S: Intercompany settlement through in-house cash
+    Note over S,F: Subsidiary vendor cleared, intercompany payable to the factory
+```
+
+## Accounting
+| Step | Subsidiary | Payment factory |
+|---|---|---|
+| Payment | Dr Vendor, Cr Intercompany payable to factory | Dr Intercompany receivable from subsidiary, Cr Bank |
+| Internal settlement | Dr Intercompany payable, Cr In-house cash | Dr In-house cash, Cr Intercompany receivable |
+
+Details depend on the in-house cash design.
+
+## Setup elements
+| Element | Description |
+|---|---|
+| Payment factory company code | Holds the bank accounts |
+| Sending company codes | Subsidiaries that send requests |
+| Intercompany accounts | For settlement between entities |
+| Routing and approval | Defined centrally |
+| Legal and tax review | Rules for payments on behalf of others |
+
+## Benefits and risks
+| Benefit | Risk |
+|---|---|
+| Fewer accounts and banks | Single point of failure |
+| Better control and visibility | Complex intercompany accounting |
+| Lower bank charges | Legal limits in some countries |
+
+## Controls
+- Reconcile intercompany balances every month.
+- Agree service and settlement terms between entities.
+- Confirm legal and tax treatment before roll-out.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Subsidiary vendor not cleared | Settlement accounts not defined |
+| Payment under the wrong name | Name of the ordering party in the format |

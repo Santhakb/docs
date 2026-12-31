@@ -1,0 +1,46 @@
+---
+title: AR Reconciliation
+description: Subledger versus G/L
+---
+
+# AR Reconciliation
+
+## Goal
+Show that the total of customer balances equals the balance of the receivables reconciliation accounts, and that the open items are valid and complete.
+
+## Steps
+1. Run the **trial balance** or FAGLB03 for the reconciliation accounts at the key date.
+2. Run the **customer balances** report (S_ALR_87012172) for the same key date and currency type.
+3. Compare totals per reconciliation account.
+4. Investigate differences with FBL5N and the G/L line items.
+5. Document the result and obtain sign-off.
+
+## Why differences can appear
+| Cause | Note |
+|---|---|
+| Migration or conversion | Items loaded without a proper link |
+| Direct changes to tables | Not allowed in production |
+| Different dates, ledgers or currency types | Report parameters differ |
+| Special G/L balances | Compared against alternative reconciliation accounts |
+| Foreign currency valuation | Valuation postings change the G/L view |
+
+## Content review
+| Check | Why |
+|---|---|
+| Credit balances on customers | Overpayments, unapplied cash or credit memos |
+| Old open items | Disputes or uncollected receivables |
+| On-account payments | Cash not applied to invoices |
+| Cut-off | Invoices billed after period-end that belong to it |
+| Billing documents not released to accounting | Revenue and receivable missing |
+
+## Reclassification
+Run **F101** at the balance sheet date to show credit balances on customers as liabilities and to classify receivables by remaining term.
+
+## Related reconciliations
+- Revenue and output tax accounts against billing
+- Bank clearing against the bank statement
+- Intercompany receivables against partner payables
+- Provision accounts against the aging calculation
+
+## Documentation
+Keep the reports, the reconciliation sheet and the sign-off for the audit.

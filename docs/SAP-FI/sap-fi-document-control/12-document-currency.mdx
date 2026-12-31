@@ -1,0 +1,51 @@
+---
+title: Document Currency
+description: Currency of the transaction
+---
+
+# Document Currency
+
+## Definition
+The **document currency** (transaction currency) is the currency in which the business transaction takes place, for example the currency of a supplier invoice.
+
+## In every document
+| Currency | Description |
+|---|---|
+| Document currency | Entered by the user in the header |
+| Company code (local) currency | Always stored |
+| Group and other currencies | Stored depending on the ledger and currency type settings |
+
+All items of a document share one document currency (except for special cross-currency functions).
+
+## Exchange rate
+- Taken from the exchange rate table (OB08) for the **exchange rate type** and **translation date**.
+- Default exchange rate type is **M**, but the document type can override it.
+- Users can enter a manual exchange rate in the header, or a fixed amount in local currency.
+- Translation date is normally the posting date but can be set to the document date through configuration.
+
+## Rules
+| Rule | Effect |
+|---|---|
+| Account currency in G/L | If the account has a foreign currency, only that currency can be posted |
+| Local currency only | Foreign currency postings are converted and only local balances kept |
+| Customer or vendor currency | Master data can suggest the document currency |
+
+## Direct vs indirect quotation
+Quotation settings determine how rates are entered (for example 1 USD equals 83.5 INR in direct quotation). Check the factors in OB08.
+
+## Example
+Vendor invoice USD 1,000 at rate 83.50:
+
+| Account | Debit INR | Credit INR | Document currency |
+|---|---|---|---|
+| Expense | 83,500 | | USD 1,000 |
+| Vendor | | 83,500 | USD 1,000 |
+
+## Revaluation
+Open foreign currency items are revalued at period-end with the foreign currency valuation program, which creates unrealized exchange differences.
+
+## Troubleshooting
+| Message | Cause |
+|---|---|
+| No exchange rate found | Rate missing for the type and date, maintain OB08 |
+| Account only managed in currency xxx | Account currency does not match the document currency |

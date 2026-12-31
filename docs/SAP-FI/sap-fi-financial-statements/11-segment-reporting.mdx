@@ -1,0 +1,55 @@
+---
+title: Segment Reporting
+description: Financial reporting by segment
+---
+
+# Segment Reporting
+
+## Purpose
+Segment reporting publishes financial information for the **operating segments** of a company, as required by IFRS 8 and similar standards. It shows profit and assets by business or region.
+
+## How segments work in SAP
+| Element | Description |
+|---|---|
+| Segment | Master data object defined in the system |
+| Profit center | Each profit center is assigned to one segment |
+| Universal Journal | The segment is stored on each line item |
+| Document splitting | Distributes balance sheet items so each segment balances |
+
+## Setup
+1. Define the segments.
+2. Assign each profit center to a segment.
+3. Activate **segment as a splitting characteristic** in document splitting.
+4. Define a default segment for items without one.
+5. Test with sample postings and reports.
+
+## Reports
+| Report | Use |
+|---|---|
+| Trial balance by segment | Balances per segment |
+| Financial statements by segment | Balance sheet and P&L per segment |
+| Fiori reports with segment filter | Drill-down to line items |
+
+## Example
+| Item | Consumer | Business | Total |
+|---|---|---|---|
+| Revenue | 6,000,000 | 4,000,000 | 10,000,000 |
+| Operating profit | 900,000 | 700,000 | 1,600,000 |
+| Segment assets | 4,500,000 | 4,000,000 | 8,500,000 |
+
+## Intersegment transactions
+Sales between segments are shown separately and eliminated in the total. Use profit centers and trading partners to identify them.
+
+## Reconciliation
+Total of all segments must agree with the company statements. Differences arise from unallocated items, which are presented in a separate column.
+
+## Controls
+- Keep the profit center to segment assignment stable during the year.
+- Review the default segment postings every month.
+- Agree the disclosure with auditors.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Postings with no segment | Missing profit center or splitting setup |
+| Balance sheet by segment does not balance | Document splitting incomplete |

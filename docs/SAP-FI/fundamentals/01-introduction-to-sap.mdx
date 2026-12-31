@@ -1,0 +1,62 @@
+---
+title: Introduction to SAP
+description: SAP ERP, SAP S/4HANA and SAP ECC differences
+---
+
+
+## SAP Introduction – Video Tutorial
+
+Watch this video for a visual introduction to SAP and its ERP concepts.
+
+<div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: '8px', marginBottom: '24px' }}>
+  <iframe
+    src="https://www.youtube.com/embed/JG1801WbBpI"
+    title="Introduction to SAP - Video Tutorial"
+    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+    frameBorder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowFullScreen
+  />
+</div>
+
+
+# Introduction to SAP
+
+## What is SAP?
+SAP (Systems, Applications and Products in Data Processing) is enterprise software that integrates business functions such as finance, procurement, sales, manufacturing and HR on **one shared database**. A transaction in one module (for example a goods receipt) automatically creates data in another (an accounting document).
+
+## Main product generations
+| Product | Description |
+|---|---|
+| **SAP R/3** | Classic client-server ERP (1990s). |
+| **SAP ERP / ECC** | ERP Central Component, last major release ECC 6.0 with enhancement packs. Runs on any supported database (Oracle, SQL Server, DB2, HANA). |
+| **SAP S/4HANA** | Next-generation ERP, runs only on the SAP HANA in-memory database, with a simplified data model and the Fiori user experience. |
+
+## ECC vs S/4HANA (finance view)
+| Area | SAP ECC | SAP S/4HANA |
+|---|---|---|
+| Database | Any supported DB | SAP HANA only |
+| Accounting data | Separate tables for FI (BKPF/BSEG), CO (COEP), Asset Accounting (ANEP), ML | **Universal Journal (ACDOCA)** as single source of truth |
+| Customer / vendor master | Separate customer (XD01) and vendor (XK01) masters | **Business Partner (BP)** as the single entry point |
+| Aggregates / totals tables | GLT0, index tables such as BSIS, BSAS, BSID, BSAD, BSIK, BSAK | Totals calculated on the fly; old tables replaced by compatibility views |
+| Asset Accounting | Classic AA | New Asset Accounting, always integrated with Universal Journal |
+| Ledgers | Classic G/L or New G/L (optional) | Universal Journal with ledger concept always on |
+| Material Ledger | Optional | Mandatory (actual costing optional) |
+| User interface | SAP GUI | SAP Fiori Launchpad (SAP GUI still available) |
+| Reporting | Mainly batch / extract based | Real-time embedded analytics on CDS views |
+
+## Why it matters for FI consultants
+- Fewer reconciliation steps because FI and CO share one document.
+- Many classic transactions are deprecated; use the Fiori app or the successor transaction.
+- Configuration is still done in SPRO (IMG), mostly unchanged.
+
+## Deployment options
+- **On-premise** (full control, customer manages upgrades)
+- **Private cloud edition** (hosted, customizable)
+- **Public cloud edition** (standardized, quarterly releases)
+
+## Key terms
+- **Client**: highest organizational level in a system.
+- **SPRO / IMG**: Implementation Guide used for configuration.
+- **Transport**: mechanism to move configuration between Dev, Quality and Production systems.
+- **T-code**: transaction code, shortcut to a program (e.g. FB50).

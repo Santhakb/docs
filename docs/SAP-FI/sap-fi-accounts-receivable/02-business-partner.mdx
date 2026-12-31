@@ -1,0 +1,51 @@
+---
+title: Business Partner
+description: Customer master data
+---
+
+# Business Partner
+
+## Concept
+In S/4HANA the **Business Partner (BP)** is the single master data object for customers and suppliers. A customer is a BP with a **customer role**. **Customer-Vendor Integration (CVI)** keeps the classic customer tables (KNA1, KNB1, KNVV) in sync.
+
+## Transaction
+| Activity | T-code |
+|---|---|
+| Create, change, display Business Partner | BP |
+| Fiori | Business Partner apps for customer maintenance |
+
+## Roles
+| Role | Use |
+|---|---|
+| FI customer (FLCU00) | Accounting data at company code level |
+| Customer (FLCU01) | Sales area data for SD |
+| Credit management role | Credit profile for SAP Credit Management |
+| Business Partner (general) | General data, address, bank |
+
+## Data levels
+| Level | Examples |
+|---|---|
+| General | Name, address, tax numbers, bank details |
+| Company code | Reconciliation account, payment terms, dunning, payment methods, tolerance group |
+| Sales area | Sales organization, distribution channel, division, pricing, shipping, partner functions, taxes |
+
+## Key company code fields
+| Field | Purpose |
+|---|---|
+| Reconciliation account | Links the customer to the G/L |
+| Sort key | Fills assignment in line items |
+| Payment terms | Default for invoices |
+| Payment methods | For automatic collection by direct debit |
+| Dunning procedure and clerk | Collection process |
+| Interest calculation | Optional interest on overdue items |
+| Tolerance group | Clearing differences |
+| Clearing with vendor | Netting for partners who are also suppliers |
+
+## One partner with several roles
+A company can be both customer and supplier. One BP carries both roles, which supports netting of receivables against payables.
+
+## Governance
+- Approval for new customers and changes to credit data, payment terms and bank details.
+- Duplicate checks by name, tax number and address.
+- Block customers instead of deleting them.
+- Review change logs for sensitive fields.

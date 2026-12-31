@@ -1,0 +1,48 @@
+---
+title: Currency Configuration
+description: Local, group and additional currencies
+---
+
+# Currency Configuration
+
+## Currency types in SAP
+| Currency | Description |
+|---|---|
+| **Transaction (document) currency** | Currency of the original document (for example a USD invoice) |
+| **Company code (local) currency** | Currency of the legal entity, set on the company code. All documents are also stored in it |
+| **Group currency** | Common currency of the controlling area or client for group reporting |
+| **Additional currencies** | Up to 10 currencies in total are available in the Universal Journal (for example hard currency, global currency, index-based) |
+
+## Currency types (keys)
+Common currency types are: **10** company code currency, **30** group currency, **40** hard currency, **50** global company currency. Additional types exist for index-based and other specific needs.
+
+## Configuration
+| Activity | T-code / path |
+|---|---|
+| Set company code currency | OBY6 or OX02 |
+| Define currencies (ISO codes, decimals) | OY04, OY03 |
+| Set currencies for the ledger | FINSC_LEDGER (currency settings of the ledger) |
+| Group currency | Controlling area (OKKP) and client settings |
+| Exchange rate types | OB07 |
+| Maintain exchange rates | OB08 |
+| Translation ratios | OB11 |
+
+## Exchange rate types
+| Type | Usage |
+|---|---|
+| M | Average rate, standard translation for postings |
+| B | Bank selling rate |
+| G | Bank buying rate |
+| Custom | Corporate rates, budget rates |
+
+Rates are stored in table **TCURR** and are valid from a date. Direct or indirect quotation depends on the factors maintained.
+
+## Ledger-specific currencies
+- Leading ledger inherits the company code currency and group currency.
+- Non-leading ledgers can use different currencies, for example a local statutory currency.
+- Different ledgers can use different exchange rate types for valuation.
+
+## Key points
+- Local currency cannot be changed once postings exist.
+- Decide the group currency before go-live, because it drives group reporting.
+- Reports can show amounts in transaction, local, group or other currencies.

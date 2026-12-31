@@ -1,0 +1,57 @@
+---
+title: Month-End Valuation
+description: Period-end foreign currency accounting
+---
+
+# Month-End Valuation
+
+## Timeline
+```mermaid
+flowchart LR
+    A["Last day of month"] --> B["Load closing rates"]
+    B --> C["All foreign currency postings completed"]
+    C --> D["Valuation test run"]
+    D --> E["Review and approve"]
+    E --> F["Valuation run with posting"]
+    F --> G["Reports and reconciliations"]
+    G --> H["Reversal on first day of next month"]
+```
+
+## Checklist
+| Step | Owner |
+|---|---|
+| Closing rates loaded and approved | Treasury |
+| Invoices, payments and bank statements posted | AP, AR, bank accounting |
+| Open item and bank accounts reviewed | Accountants |
+| Valuation test run checked | G/L accounting |
+| Valuation run posted for every ledger | G/L accounting |
+| Gain and loss accounts reconciled | Controller |
+| Reversal confirmed in the new period | G/L accounting |
+
+## Dependencies
+- All foreign currency postings must be final.
+- Bank statements must be imported to value bank accounts correctly.
+- Subledger reconciliations come after valuation, since adjustment postings change G/L views.
+- Reports and consolidation use the valued balances.
+
+## Parallel ledgers
+Run the valuation for each ledger using its method, rate type and key date. Check that differences between ledgers are explained by different methods.
+
+## Results to review
+| Item | Check |
+|---|---|
+| Total unrealized gain and loss | Compare to prior month and currency exposure |
+| Adjustment accounts | Balance equals the valuation total |
+| Open item list | Large items valued correctly |
+| Group currency | Translation consistent with group rates |
+
+## Common issues
+| Issue | Action |
+|---|---|
+| Late posting after valuation | Rerun the valuation |
+| Reversal missing | Run or schedule the reversal |
+| Rates changed after the run | Rerun and note the reason |
+| Valuation not repeated for a new ledger | Add the ledger to the run |
+
+## Evidence
+Keep the rate list, the test and update logs, and the review sign-off with the month-end file.

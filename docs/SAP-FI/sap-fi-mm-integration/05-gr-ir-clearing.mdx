@@ -1,0 +1,54 @@
+---
+title: GR/IR Clearing
+description: Goods receipt/invoice receipt clearing
+---
+
+# GR/IR Clearing
+
+## Concept
+The **GR/IR clearing account** (goods receipt / invoice receipt) is a balance sheet account that holds the value of goods received but not yet invoiced, or invoiced but not yet received. It is posted with the transaction key **WRX**.
+
+## Lifecycle of an item
+```mermaid
+flowchart LR
+    A["Goods receipt Cr GR/IR 1,000"] --> B{"Invoice received?"}
+    B -->|Yes| C["Invoice Dr GR/IR 1,000"]
+    C --> D["Balance zero, item cleared"]
+    B -->|No| E["Credit balance stays open"]
+    F["Invoice first Dr GR/IR 1,000"] --> G{"Goods received?"}
+    G -->|Yes| H["Receipt Cr GR/IR 1,000, cleared"]
+    G -->|No| I["Debit balance stays open"]
+```
+
+## Balance meaning
+| Balance | Meaning |
+|---|---|
+| Credit | Goods received, invoice awaited |
+| Debit | Invoice received, goods awaited |
+
+## Clearing methods
+| Method | Tool |
+|---|---|
+| Automatic clearing of matched items | F.13 on the GR/IR account |
+| Analysis by purchase order item | MB5S |
+| Clearing of remaining balances after analysis | MR11 |
+| Display of items proposed for clearing | MR11SHOW |
+
+## Rules for clearing
+- Items are cleared per purchase order item, when quantity and value match.
+- Differences that remain after analysis are cleared with MR11 under approval.
+- Manual G/L clearing without PO reference is not recommended.
+
+## Month-end treatment
+Credit balances (goods received not invoiced) stay as a liability and can be reported as accrued liabilities. Debit balances are investigated: missing receipts, wrong postings or invoices without order.
+
+## Controls
+- Monthly review of aged items.
+- Owner for every large item.
+- Reconcile the report total to the G/L balance.
+
+## Common issues
+| Issue | Cause |
+|---|---|
+| Item does not clear automatically | Quantity or value differences remain |
+| Old balances grow | Undelivered goods, missing invoices, wrong account assignment |

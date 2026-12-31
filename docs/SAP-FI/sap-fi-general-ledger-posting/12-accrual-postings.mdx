@@ -1,0 +1,43 @@
+---
+title: Accrual Postings
+description: Expenses incurred but not yet invoiced
+---
+
+# Accrual Postings
+
+## Purpose
+Record expenses that belong to a period even though the invoice has not yet arrived, so that period results are complete.
+
+## Process
+1. At period-end, estimate the amount (contract, goods received, services delivered).
+2. Post the accrual in the period with FBS1, with a **reversal date** in the next period.
+3. At the start of the next period run **F.81** to reverse the accrual.
+4. Post the actual invoice in the next period.
+
+## Example: December services, invoice in January
+| Date | Entry |
+|---|---|
+| 31 Dec | Dr Consulting expense 40,000 / Cr Accrued liabilities 40,000 |
+| 1 Jan | Reversal: Dr Accrued liabilities 40,000 / Cr Consulting expense 40,000 |
+| Jan | Invoice: Dr Consulting expense 40,000 / Cr Vendor 40,000 |
+
+Net effect: the cost is in December and January shows no extra cost.
+
+## Rules
+- Do not post tax on the accrual unless the law requires it; the tax is booked with the invoice.
+- Use cost centers and profit centers on the accrual, so reports by dimension are correct.
+- The accrual account is a balance sheet account; it should be zero after reversals.
+- If the invoice differs from the estimate, the difference is in the new period.
+
+## Other accrual methods
+| Method | Use |
+|---|---|
+| Accrual engine | Contract-based and rule-driven accruals |
+| GR/IR | Goods received not invoiced is already recorded by MM |
+| Recurring entries | Fixed monthly accruals |
+| Provisions | Estimated liabilities, with uncertain timing or amount |
+
+## Controls
+- Maintain an accrual list with owner, estimate basis and approval.
+- Review old accrual balances for items that did not reverse.
+- Reconcile the accrual account to the list at month-end.

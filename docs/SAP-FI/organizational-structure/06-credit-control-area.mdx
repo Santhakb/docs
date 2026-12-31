@@ -1,0 +1,40 @@
+---
+title: Credit Control Area
+description: Credit management organizational structure
+---
+
+# Credit Control Area
+
+## Definition
+A **credit control area** is an organizational unit that defines and monitors customer credit limits. It can cover one or several company codes.
+
+## Classic design (ECC)
+- One credit control area can serve several company codes, but a company code is assigned to **one** credit control area.
+- Credit limit is maintained per customer and credit control area (FD32).
+- Sales orders, deliveries and billing check the credit exposure against the limit.
+
+## Configuration (classic)
+| Activity | T-code |
+|---|---|
+| Define credit control area | OB45 |
+| Assign company code to credit control area | OB38 |
+| Define risk categories and credit groups | OB01, OVA8 |
+| Maintain customer credit data | FD32 |
+
+## S/4HANA
+- The classic credit management is **not available as the strategic solution**.
+- Use **SAP Credit Management (FIN-FSCM-CR)**, which is part of S/4HANA, with the **credit segment** as the organizational unit.
+- Credit data is maintained on the Business Partner (credit profile, rules, scoring).
+- A credit segment can cover several credit control areas or company codes depending on design.
+
+## Classic vs SAP Credit Management
+| Aspect | Classic | SAP Credit Management |
+|---|---|---|
+| Organizational unit | Credit control area | Credit segment |
+| Master | Customer (FD32) | Business Partner |
+| Features | Static limit checks | Scoring, rules, external credit info, case management |
+
+## Key points
+- Decide early whether credit is managed per company code or across several.
+- Credit exposure includes open orders, open deliveries, open billing items and receivables.
+- Link credit control area or segment with sales area, SD credit checks and dunning.
