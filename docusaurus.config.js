@@ -21,11 +21,11 @@ const config = {
   // GITHUB PAGES
   // ==============================
 
-  url: 'https://Santhakb.github.io',
-  baseUrl: '/doc/',
+  url: 'https://santhakb.github.io',
+  baseUrl: '/docs/',
 
   organizationName: 'Santhakb',
-  projectName: 'doc',
+  projectName: 'docs',
 
   onBrokenLinks: 'throw',
 
